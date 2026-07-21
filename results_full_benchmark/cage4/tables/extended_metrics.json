@@ -1,0 +1,524 @@
+{
+  "PPO IRS": {
+    "attacker_success_rate__in_dist": [
+      99.4375,
+      0.6878155841341325
+    ],
+    "attacker_success_rate__misspecified": [
+      56.25,
+      5.682575707077439
+    ],
+    "mission_completion_rate__in_dist": [
+      0.0625,
+      0.19764235376052372
+    ],
+    "mission_completion_rate__misspecified": [
+      34.75,
+      7.7683474576142775
+    ],
+    "safety_coverage__in_dist": [
+      0.0,
+      0.0
+    ],
+    "safety_coverage__misspecified": [
+      0.0,
+      0.0
+    ],
+    "mean_time_to_defense__in_dist": [
+      47.454375000000006,
+      7.41038887517045
+    ],
+    "mean_time_to_defense__misspecified": [
+      97.86999999999999,
+      10.445611784646964
+    ],
+    "deception_efficacy__in_dist": [
+      0.0,
+      0.0
+    ],
+    "deception_efficacy__misspecified": [
+      0.0,
+      0.0
+    ],
+    "mean_defender_return__in_dist": [
+      -5.360203125,
+      1.4029993210580403
+    ],
+    "mean_defender_return__misspecified": [
+      -7.452937500000004,
+      2.0026135087558434
+    ],
+    "mean_attacker_return__in_dist": [
+      0.045287499999999495,
+      0.15318025703671267
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.3949000000000011,
+      0.2636203920623577
+    ]
+  },
+  "Hierarchical MARL": {
+    "attacker_success_rate__in_dist": [
+      99.75,
+      0.4370036867375631
+    ],
+    "attacker_success_rate__misspecified": [
+      56.25,
+      9.592387027684449
+    ],
+    "mission_completion_rate__in_dist": [
+      0.0625,
+      0.19764235376052372
+    ],
+    "mission_completion_rate__misspecified": [
+      36.5,
+      7.3786478737262176
+    ],
+    "safety_coverage__in_dist": [
+      0.0,
+      0.0
+    ],
+    "safety_coverage__misspecified": [
+      0.0,
+      0.0
+    ],
+    "mean_time_to_defense__in_dist": [
+      44.67750000000001,
+      5.009710362552579
+    ],
+    "mean_time_to_defense__misspecified": [
+      96.055,
+      19.227193560741572
+    ],
+    "deception_efficacy__in_dist": [
+      0.0,
+      0.0
+    ],
+    "deception_efficacy__misspecified": [
+      0.0,
+      0.0
+    ],
+    "mean_defender_return__in_dist": [
+      -4.499234375,
+      0.7811835512366198
+    ],
+    "mean_defender_return__misspecified": [
+      -5.770825000000005,
+      1.5142599553907536
+    ],
+    "mean_attacker_return__in_dist": [
+      0.10394999999999954,
+      0.1036774713018965
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.3586000000000014,
+      0.4795632735451429
+    ]
+  },
+  "Hypergame": {
+    "attacker_success_rate__in_dist": [
+      97.75,
+      2.3236405822664477
+    ],
+    "attacker_success_rate__misspecified": [
+      46.5,
+      13.291601358251256
+    ],
+    "mission_completion_rate__in_dist": [
+      0.6875,
+      0.6878155841341325
+    ],
+    "mission_completion_rate__misspecified": [
+      43.75,
+      11.257713405088579
+    ],
+    "safety_coverage__in_dist": [
+      26.666666666666664,
+      13.449651769322854
+    ],
+    "safety_coverage__misspecified": [
+      25.833333333333332,
+      16.466389261421032
+    ],
+    "mean_time_to_defense__in_dist": [
+      1.6131250000000001,
+      4.949276962134638
+    ],
+    "mean_time_to_defense__misspecified": [
+      5.015,
+      15.727502450590599
+    ],
+    "deception_efficacy__in_dist": [
+      0.0,
+      0.0
+    ],
+    "deception_efficacy__misspecified": [
+      0.0,
+      0.0
+    ],
+    "mean_defender_return__in_dist": [
+      -4.359821875,
+      1.5514860777622257
+    ],
+    "mean_defender_return__misspecified": [
+      1.6316625000000016,
+      6.578807604475243
+    ],
+    "mean_attacker_return__in_dist": [
+      -0.16757500000000067,
+      0.20884170640303962
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.8133000000000012,
+      0.6285620803778171
+    ]
+  },
+  "Static Honeypot": {
+    "attacker_success_rate__in_dist": [
+      86.5625,
+      8.134342918897765
+    ],
+    "attacker_success_rate__misspecified": [
+      53.25,
+      8.744045593049783
+    ],
+    "mission_completion_rate__in_dist": [
+      2.5,
+      2.224391302506523
+    ],
+    "mission_completion_rate__misspecified": [
+      38.0,
+      7.888106377466157
+    ],
+    "safety_coverage__in_dist": [
+      29.833333333333332,
+      19.51890504923336
+    ],
+    "safety_coverage__misspecified": [
+      53.83333333333333,
+      12.863240764401596
+    ],
+    "mean_time_to_defense__in_dist": [
+      8.965,
+      14.978508388409933
+    ],
+    "mean_time_to_defense__misspecified": [
+      11.195000000000002,
+      19.295148353925658
+    ],
+    "deception_efficacy__in_dist": [
+      3.1254806581437613,
+      1.4107742432611172
+    ],
+    "deception_efficacy__misspecified": [
+      1.7957373832712988,
+      0.9269077833518167
+    ],
+    "mean_defender_return__in_dist": [
+      -4.372709375000001,
+      1.3897563851710488
+    ],
+    "mean_defender_return__misspecified": [
+      0.12322499999999632,
+      5.38633703605448
+    ],
+    "mean_attacker_return__in_dist": [
+      -0.36626250000000066,
+      0.378140348402915
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.4906000000000013,
+      0.41345998059734357
+    ]
+  },
+  "Reactive MTD": {
+    "attacker_success_rate__in_dist": [
+      53.0,
+      14.76905548774193
+    ],
+    "attacker_success_rate__misspecified": [
+      46.25,
+      14.349312798102138
+    ],
+    "mission_completion_rate__in_dist": [
+      9.9375,
+      11.382132989422013
+    ],
+    "mission_completion_rate__misspecified": [
+      41.5,
+      14.634434279010128
+    ],
+    "safety_coverage__in_dist": [
+      53.79166666666667,
+      20.168273581525494
+    ],
+    "safety_coverage__misspecified": [
+      59.166666666666664,
+      19.39676694455121
+    ],
+    "mean_time_to_defense__in_dist": [
+      8.282500000000002,
+      13.392982718987998
+    ],
+    "mean_time_to_defense__misspecified": [
+      7.3199999999999985,
+      12.390300866224175
+    ],
+    "deception_efficacy__in_dist": [
+      6.5703253063866525,
+      12.595044353127074
+    ],
+    "deception_efficacy__misspecified": [
+      2.233365797356061,
+      2.2861325711196243
+    ],
+    "mean_defender_return__in_dist": [
+      -9.657575000000003,
+      5.878756408070107
+    ],
+    "mean_defender_return__misspecified": [
+      -1.330762499999997,
+      5.86084583997018
+    ],
+    "mean_attacker_return__in_dist": [
+      -1.6171250000000015,
+      0.664973237243425
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.8033500000000013,
+      0.6836449716206672
+    ]
+  },
+  "Bayesian-Stackelberg": {
+    "attacker_success_rate__in_dist": [
+      42.25,
+      10.257957615648666
+    ],
+    "attacker_success_rate__misspecified": [
+      42.0,
+      9.11348207632821
+    ],
+    "mission_completion_rate__in_dist": [
+      20.125,
+      11.843159066172618
+    ],
+    "mission_completion_rate__misspecified": [
+      43.25,
+      11.1834451062472
+    ],
+    "safety_coverage__in_dist": [
+      63.729166666666664,
+      13.287119708737515
+    ],
+    "safety_coverage__misspecified": [
+      63.416666666666664,
+      12.481158639631753
+    ],
+    "mean_time_to_defense__in_dist": [
+      2.6681250000000003,
+      5.4118162979134015
+    ],
+    "mean_time_to_defense__misspecified": [
+      2.7199999999999998,
+      5.369406650438926
+    ],
+    "deception_efficacy__in_dist": [
+      4.263130666522448,
+      3.2882026867712
+    ],
+    "deception_efficacy__misspecified": [
+      3.139346784082551,
+      3.9865940704955425
+    ],
+    "mean_defender_return__in_dist": [
+      -7.488865625000001,
+      2.0408757563544704
+    ],
+    "mean_defender_return__misspecified": [
+      0.2775624999999999,
+      4.015057271475607
+    ],
+    "mean_attacker_return__in_dist": [
+      -2.0644500000000017,
+      0.4743679098430764
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.9984500000000014,
+      0.42600113784407273
+    ]
+  },
+  "DefenderToM (K=1)": {
+    "attacker_success_rate__in_dist": [
+      30.375,
+      4.095220791768538
+    ],
+    "attacker_success_rate__misspecified": [
+      44.25,
+      9.43177254461394
+    ],
+    "mission_completion_rate__in_dist": [
+      27.375,
+      4.185374667949228
+    ],
+    "mission_completion_rate__misspecified": [
+      43.5,
+      9.143911149563467
+    ],
+    "safety_coverage__in_dist": [
+      70.89583333333334,
+      5.076621631691495
+    ],
+    "safety_coverage__misspecified": [
+      57.25,
+      10.038890426120524
+    ],
+    "mean_time_to_defense__in_dist": [
+      13.023750000000001,
+      9.723462728398538
+    ],
+    "mean_time_to_defense__misspecified": [
+      11.4125,
+      8.297859914861581
+    ],
+    "deception_efficacy__in_dist": [
+      11.101440584172481,
+      22.226202088979026
+    ],
+    "deception_efficacy__misspecified": [
+      1.1882438578543997,
+      1.03750675219529
+    ],
+    "mean_defender_return__in_dist": [
+      -11.694912500000003,
+      5.113324663220765
+    ],
+    "mean_defender_return__misspecified": [
+      -4.19545,
+      4.92127368803036
+    ],
+    "mean_attacker_return__in_dist": [
+      -2.5690000000000017,
+      0.1924525374388884
+    ],
+    "mean_attacker_return__misspecified": [
+      -1.8790500000000017,
+      0.4474028417184876
+    ]
+  },
+  "DefenderToM (K=2)": {
+    "attacker_success_rate__in_dist": [
+      12.75,
+      3.3747427885527643
+    ],
+    "attacker_success_rate__misspecified": [
+      33.25,
+      5.407042732502777
+    ],
+    "mission_completion_rate__in_dist": [
+      48.1875,
+      3.7086844403073416
+    ],
+    "mission_completion_rate__misspecified": [
+      45.75,
+      5.779513628133234
+    ],
+    "safety_coverage__in_dist": [
+      88.14583333333334,
+      3.512886879532994
+    ],
+    "safety_coverage__misspecified": [
+      68.0,
+      5.681896744686931
+    ],
+    "mean_time_to_defense__in_dist": [
+      7.673124999999999,
+      5.336872238974705
+    ],
+    "mean_time_to_defense__misspecified": [
+      7.1625,
+      4.993137651929006
+    ],
+    "deception_efficacy__in_dist": [
+      15.369803014611744,
+      25.01752226286689
+    ],
+    "deception_efficacy__misspecified": [
+      2.495011010830949,
+      3.5949610810996226
+    ],
+    "mean_defender_return__in_dist": [
+      -9.510546875000003,
+      3.43199438138599
+    ],
+    "mean_defender_return__misspecified": [
+      -1.4165375000000016,
+      3.5833258764699534
+    ],
+    "mean_attacker_return__in_dist": [
+      -3.3824875000000025,
+      0.16449846387749517
+    ],
+    "mean_attacker_return__misspecified": [
+      -2.391350000000002,
+      0.25895216739776494
+    ]
+  },
+  "DefenderToM (K=3)": {
+    "attacker_success_rate__in_dist": [
+      0.0625,
+      0.19764235376052372
+    ],
+    "attacker_success_rate__misspecified": [
+      0.0,
+      0.0
+    ],
+    "mission_completion_rate__in_dist": [
+      96.3125,
+      1.5152580454973485
+    ],
+    "mission_completion_rate__misspecified": [
+      97.75,
+      2.188987589427283
+    ],
+    "safety_coverage__in_dist": [
+      99.97916666666666,
+      0.06588078458684424
+    ],
+    "safety_coverage__misspecified": [
+      100.0,
+      0.0
+    ],
+    "mean_time_to_defense__in_dist": [
+      0.0,
+      0.0
+    ],
+    "mean_time_to_defense__misspecified": [
+      0.0,
+      0.0
+    ],
+    "deception_efficacy__in_dist": [
+      41.549760375235,
+      42.48865608125462
+    ],
+    "deception_efficacy__misspecified": [
+      12.164447302800319,
+      13.463602001441782
+    ],
+    "mean_defender_return__in_dist": [
+      -9.282234374999998,
+      7.434569668272533
+    ],
+    "mean_defender_return__misspecified": [
+      9.524987499999998,
+      5.3899093379853245
+    ],
+    "mean_attacker_return__in_dist": [
+      -3.9969000000000023,
+      0.00980306074652188
+    ],
+    "mean_attacker_return__misspecified": [
+      -4.000000000000002,
+      9.362222582871203e-16
+    ]
+  }
+}

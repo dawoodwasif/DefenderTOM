@@ -1,0 +1,155 @@
+{
+  "can_defender": {
+    "Attacker success (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 0.0625,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 0.0625
+    },
+    "Mission completion (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 99.9375,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 99.9375
+    },
+    "Safety coverage (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 99.97916666666666,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 99.97916666666666
+    },
+    "Time-to-defense (steps)": {
+      "pass": true,
+      "core": true,
+      "dtm": 0.0,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 0.0
+    },
+    "Deception efficacy (%)": {
+      "pass": false,
+      "core": false,
+      "dtm": 10.485913044521096,
+      "best_method": "DefenderToM (K=2)",
+      "best_value": 12.580385196781032
+    },
+    "Defender return": {
+      "pass": true,
+      "core": false,
+      "dtm": 22.017521875000018,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 22.017521875000018
+    },
+    "Attacker return": {
+      "pass": true,
+      "core": false,
+      "dtm": -7.269212499999978,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": -7.269212499999978
+    }
+  },
+  "cage4": {
+    "Attacker success (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 0.0625,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 0.0625
+    },
+    "Mission completion (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 96.3125,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 96.3125
+    },
+    "Safety coverage (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 99.97916666666666,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 99.97916666666666
+    },
+    "Time-to-defense (steps)": {
+      "pass": true,
+      "core": true,
+      "dtm": 0.0,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 0.0
+    },
+    "Deception efficacy (%)": {
+      "pass": true,
+      "core": false,
+      "dtm": 41.549760375235,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 41.549760375235
+    },
+    "Defender return": {
+      "pass": false,
+      "core": false,
+      "dtm": -9.282234374999998,
+      "best_method": "Hypergame",
+      "best_value": -4.359821875
+    },
+    "Attacker return": {
+      "pass": true,
+      "core": false,
+      "dtm": -3.9969000000000023,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": -3.9969000000000023
+    }
+  },
+  "ics_grid": {
+    "Attacker success (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 0.0,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 0.0
+    },
+    "Mission completion (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 94.625,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 94.625
+    },
+    "Safety coverage (%)": {
+      "pass": true,
+      "core": true,
+      "dtm": 100.0,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 100.0
+    },
+    "Time-to-defense (steps)": {
+      "pass": true,
+      "core": true,
+      "dtm": 0.0,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 0.0
+    },
+    "Deception efficacy (%)": {
+      "pass": false,
+      "core": false,
+      "dtm": 12.426565467192017,
+      "best_method": "DefenderToM (K=1)",
+      "best_value": 28.90840266056266
+    },
+    "Defender return": {
+      "pass": true,
+      "core": false,
+      "dtm": 17.272046875000008,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": 17.272046875000008
+    },
+    "Attacker return": {
+      "pass": true,
+      "core": false,
+      "dtm": -7.308081249999977,
+      "best_method": "DefenderToM (K=3)",
+      "best_value": -7.308081249999977
+    }
+  }
+}

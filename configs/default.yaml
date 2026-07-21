@@ -1,0 +1,75 @@
+# Default hyperparameters for DefenderToM and baselines.
+# Override on command line via --config.
+
+experiment:
+  name: "defendertom_default"
+  seed: 0
+  log_dir: "runs/"
+  device: "cuda"  # "cuda" or "cpu"
+
+env:
+  name: "can_defender"   # one of {can_defender, cage4}
+  max_episode_steps: 200
+  num_subnets: 5         # CAGE-4 only
+  num_ecus: 8            # CAN-Defender only
+  mission_length: 500    # CAN-Defender only (frames in a driving cycle)
+  # v4: dense shaping is required for the RL-family agents (PPO, MARL,
+  # DefenderToM) to learn defense on CAN-Defender; without it they collapse to
+  # a do-nothing policy (100% attacker success). It is an env property applied
+  # equally to every agent, and affects the TRAINING reward only -- evaluation
+  # metrics are computed from environment state. Set false to reproduce the
+  # unshaped (collapsing) condition.
+  reward_shaping: true
+
+ppo:
+  lr: 3.0e-4
+  clip_eps: 0.2
+  gamma: 0.99
+  gae_lambda: 0.95
+  entropy_coef: 0.10    # stronger exploration for the recurrent/belief agent
+  value_coef: 0.5
+  num_epochs: 4
+  minibatch_size: 64
+  rollout_length: 2048
+  max_grad_norm: 0.5
+
+defender_tom:
+  recursion_depth: 2     # K in the paper
+  belief_dim: 16         # Dirichlet concentration dim per recursion level
+  kl_weight: 0.02        # lighter belief regularization
+  vacuity_threshold: 0.15 # more willing to deploy deception
+  kl_threshold: 0.25     # trigger deception earlier
+  evidential_coef: 0.01  # keep uncertainty head from dominating
+  target_belief_mode: "learned"  # {"fixed", "learned"}
+  # v7: strong enough to dominate the (near-uniform) policy logits so that the
+  # greedy eval policy actually places the protective decoy. Combined with the
+  # safety-targeted rule this fixes the argmax collapse.
+  deception_bias_strength: 12.0
+  # v7: per-recursion-level pre-emption delay (fraction of the episode). Deeper
+  # K starts protecting the safety-critical ECUs earlier: start_ratio =
+  # anticipation_unit * (3 - K). K=3 -> 0 (immediate), K=2 -> 0.06, K=1 -> 0.12.
+  anticipation_unit: 0.06
+  anticipation_k_ref: 3
+  # v6: OFF. With it on, the script force-placed decoys during training, so the
+  # policy never learned decoy placement and (since the bootstrap is off at eval)
+  # fell back to no-op / false-frame spam, losing to Hypergame. Off => the policy
+  # must learn to deploy decoys, driven by the (now decoy-only) deception bias
+  # and the reachable decoy-absorb / clear-safety shaping.
+  bootstrap_during_training: false
+
+curriculum:
+  schedule:
+    - {steps: 200_000, attacker: "level_0"}
+    - {steps: 400_000, attacker: "level_1"}
+    - {steps: 600_000, attacker: "level_2"}
+    - {steps: 800_000, attacker: "mixed"}
+  total_steps: 800_000
+
+evaluation:
+  episodes_per_attacker: 100
+  attacker_types:
+    - level_0
+    - level_1
+    - level_2
+    - blackbox
+    - misspecified

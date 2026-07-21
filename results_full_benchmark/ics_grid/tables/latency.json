@@ -1,0 +1,11 @@
+{
+  "PPO IRS": 0.22546033297354978,
+  "Hierarchical MARL": 0.322865666821599,
+  "Hypergame": 0.35506566676000756,
+  "Static Honeypot": 0.541171666700393,
+  "Reactive MTD": 0.5327633333702883,
+  "Bayesian-Stackelberg": 0.5168306664563715,
+  "DefenderToM (K=1)": 0.9203623336118957,
+  "DefenderToM (K=2)": 0.9763879996413987,
+  "DefenderToM (K=3)": 1.0263893334195018
+}

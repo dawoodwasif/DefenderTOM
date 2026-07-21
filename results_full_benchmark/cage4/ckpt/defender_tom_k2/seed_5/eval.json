@@ -1,0 +1,67 @@
+{
+  "level_0": {
+    "attacker_success_rate": 37.5,
+    "mission_completion_rate": 57.49999999999999,
+    "mean_defender_return": -4.868125000000008,
+    "std_defender_return": 5.58006907299319,
+    "mean_episode_length": 127.55,
+    "deception_efficacy": 12.565476190476193,
+    "obs_shaping_frac": 40.74722222222222,
+    "n_episodes": 40,
+    "mean_attacker_return": -2.176000000000002,
+    "safety_coverage": 62.5,
+    "mean_time_to_defense": 10.05
+  },
+  "level_1": {
+    "attacker_success_rate": 12.5,
+    "mission_completion_rate": 42.5,
+    "mean_defender_return": -14.188875000000014,
+    "std_defender_return": 8.416335491731255,
+    "mean_episode_length": 176.175,
+    "deception_efficacy": 19.568764568764568,
+    "obs_shaping_frac": 18.20288461538462,
+    "n_episodes": 40,
+    "mean_attacker_return": -3.398500000000002,
+    "safety_coverage": 90.0,
+    "mean_time_to_defense": 11.6
+  },
+  "level_2": {
+    "attacker_success_rate": 0.0,
+    "mission_completion_rate": 50.0,
+    "mean_defender_return": -16.507500000000004,
+    "std_defender_return": 6.522710996970516,
+    "mean_episode_length": 200.0,
+    "deception_efficacy": 22.193535631035626,
+    "obs_shaping_frac": 7.362500000000001,
+    "n_episodes": 40,
+    "mean_attacker_return": -4.000000000000003,
+    "safety_coverage": 100.0,
+    "mean_time_to_defense": 11.95
+  },
+  "blackbox": {
+    "attacker_success_rate": 7.5,
+    "mission_completion_rate": 42.5,
+    "mean_defender_return": -15.310750000000004,
+    "std_defender_return": 7.779938106276941,
+    "mean_episode_length": 185.55,
+    "deception_efficacy": 21.311775234569353,
+    "obs_shaping_frac": 14.1125,
+    "n_episodes": 40,
+    "mean_attacker_return": -3.636000000000003,
+    "safety_coverage": 92.5,
+    "mean_time_to_defense": 11.6
+  },
+  "misspecified": {
+    "attacker_success_rate": 40.0,
+    "mission_completion_rate": 47.5,
+    "mean_defender_return": -6.112500000000006,
+    "std_defender_return": 11.87232738345774,
+    "mean_episode_length": 123.6,
+    "deception_efficacy": 1.3851765065000359,
+    "obs_shaping_frac": 42.851100288600286,
+    "n_episodes": 40,
+    "mean_attacker_return": -2.072000000000002,
+    "safety_coverage": 62.5,
+    "mean_time_to_defense": 10.7
+  }
+}

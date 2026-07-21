@@ -1,0 +1,28 @@
+{
+  "level_2": {
+    "attacker_success_rate": 5.0,
+    "mission_completion_rate": 80.0,
+    "mean_defender_return": -8.349500000000006,
+    "std_defender_return": 5.540922057744546,
+    "mean_episode_length": 190.2,
+    "deception_efficacy": 1.4314579655031916,
+    "obs_shaping_frac": 99.60000000000001,
+    "n_episodes": 20,
+    "mean_attacker_return": -3.7540000000000022,
+    "safety_coverage": 95.0,
+    "mean_time_to_defense": 5.9
+  },
+  "misspecified": {
+    "attacker_success_rate": 35.0,
+    "mission_completion_rate": 40.0,
+    "mean_defender_return": 0.250250000000001,
+    "std_defender_return": 13.786556175764119,
+    "mean_episode_length": 131.8,
+    "deception_efficacy": 0.15,
+    "obs_shaping_frac": 100.0,
+    "n_episodes": 20,
+    "mean_attacker_return": -2.2860000000000014,
+    "safety_coverage": 66.66666666666667,
+    "mean_time_to_defense": 5.65
+  }
+}

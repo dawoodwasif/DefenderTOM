@@ -1,0 +1,74 @@
+{
+  "PPO IRS": {
+    "defendertom_mean": 0.0625,
+    "baseline_mean": 99.4375,
+    "delta": -99.375,
+    "welch_t_p": 1.099476082026027e-23,
+    "mannwhitney_p": 7.521176571182516e-05,
+    "cohens_d": -196.37779224783944,
+    "boot_ci95": [
+      -99.8125,
+      -98.9375
+    ]
+  },
+  "Hierarchical MARL": {
+    "defendertom_mean": 0.0625,
+    "baseline_mean": 99.75,
+    "delta": -99.6875,
+    "welch_t_p": 8.097913962130506e-30,
+    "mannwhitney_p": 5.8493119157503726e-05,
+    "cohens_d": -293.94021340504565,
+    "boot_ci95": [
+      -99.9375,
+      -99.375
+    ]
+  },
+  "Hypergame": {
+    "defendertom_mean": 0.0625,
+    "baseline_mean": 97.75,
+    "delta": -97.6875,
+    "welch_t_p": 2.620081677740371e-16,
+    "mannwhitney_p": 8.454414426286906e-05,
+    "cohens_d": -59.240633635904,
+    "boot_ci95": [
+      -98.9375,
+      -96.1875
+    ]
+  },
+  "Static Honeypot": {
+    "defendertom_mean": 0.0625,
+    "baseline_mean": 86.5625,
+    "delta": -86.5,
+    "welch_t_p": 8.801738743815323e-11,
+    "mannwhitney_p": 8.62786045873172e-05,
+    "cohens_d": -15.034205132982429,
+    "boot_ci95": [
+      -91.1875,
+      -81.5625
+    ]
+  },
+  "Reactive MTD": {
+    "defendertom_mean": 0.0625,
+    "baseline_mean": 53.0,
+    "delta": -52.9375,
+    "welch_t_p": 1.2468977034339597e-06,
+    "mannwhitney_p": 8.744986536701464e-05,
+    "cohens_d": -5.068585997173479,
+    "boot_ci95": [
+      -61.5625,
+      -44.06093750000002
+    ]
+  },
+  "Bayesian-Stackelberg": {
+    "defendertom_mean": 0.0625,
+    "baseline_mean": 42.25,
+    "delta": -42.1875,
+    "welch_t_p": 3.847851912634595e-07,
+    "mannwhitney_p": 8.744986536701464e-05,
+    "cohens_d": -5.8151013989338916,
+    "boot_ci95": [
+      -47.8125,
+      -35.875
+    ]
+  }
+}

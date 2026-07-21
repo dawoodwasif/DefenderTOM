@@ -1,0 +1,67 @@
+{
+  "level_0": {
+    "attacker_success_rate": 100.0,
+    "mission_completion_rate": 0.0,
+    "mean_defender_return": -4.479625,
+    "std_defender_return": 4.750579094634147,
+    "mean_episode_length": 44.55,
+    "deception_efficacy": 0.0,
+    "obs_shaping_frac": 0.0,
+    "n_episodes": 40,
+    "mean_attacker_return": 0.1089999999999995,
+    "safety_coverage": 0.0,
+    "mean_time_to_defense": 44.55
+  },
+  "level_1": {
+    "attacker_success_rate": 97.5,
+    "mission_completion_rate": 0.0,
+    "mean_defender_return": -5.611375,
+    "std_defender_return": 4.471620509879498,
+    "mean_episode_length": 50.2,
+    "deception_efficacy": 0.0,
+    "obs_shaping_frac": 0.0,
+    "n_episodes": 40,
+    "mean_attacker_return": -0.029000000000000525,
+    "safety_coverage": 0.0,
+    "mean_time_to_defense": 50.2
+  },
+  "level_2": {
+    "attacker_success_rate": 100.0,
+    "mission_completion_rate": 0.0,
+    "mean_defender_return": -4.995499999999999,
+    "std_defender_return": 3.377972357790986,
+    "mean_episode_length": 46.05,
+    "deception_efficacy": 0.0,
+    "obs_shaping_frac": 0.0,
+    "n_episodes": 40,
+    "mean_attacker_return": 0.07899999999999953,
+    "safety_coverage": 0.0,
+    "mean_time_to_defense": 46.05
+  },
+  "blackbox": {
+    "attacker_success_rate": 100.0,
+    "mission_completion_rate": 0.0,
+    "mean_defender_return": -6.139374999999999,
+    "std_defender_return": 4.6811271596032284,
+    "mean_episode_length": 52.4,
+    "deception_efficacy": 0.0,
+    "obs_shaping_frac": 0.0,
+    "n_episodes": 40,
+    "mean_attacker_return": -0.04800000000000056,
+    "safety_coverage": 0.0,
+    "mean_time_to_defense": 52.4
+  },
+  "misspecified": {
+    "attacker_success_rate": 62.5,
+    "mission_completion_rate": 35.0,
+    "mean_defender_return": -5.445625000000001,
+    "std_defender_return": 5.240372385086294,
+    "mean_episode_length": 87.125,
+    "deception_efficacy": 0.0,
+    "obs_shaping_frac": 0.0,
+    "n_episodes": 40,
+    "mean_attacker_return": -1.117500000000001,
+    "safety_coverage": 0.0,
+    "mean_time_to_defense": 87.125
+  }
+}
