@@ -84,6 +84,32 @@ def lines(df, x, xs, col, methods, xlabel, ylabel, d, name, panels):
     save(fig, d, name)
 
 
+def response_gain(df, methods, d, name):
+    """Paired change in the CAGE-4 score against the same playbook without decoys. Each column has its own scale."""
+    atts, resp = ["official", "avoider"], [("none", "No response"), ("alert", "Alert-driven response"), ("full", "Response and sweeps")]
+    fig, ax = plt.subplots(2, 3, figsize=(7.4, 2.9), sharey=True)
+    for i, a in enumerate(atts):
+        for j, (r, t) in enumerate(resp):
+            g = df[(df.attacker == a) & (df.response == r)]
+            base = g[g.method == "nodecoy"].set_index("seed").reward
+            for y, m in enumerate(methods):
+                x = (g[g.method == m].set_index("seed").reward - base).dropna()
+                if len(x) > 1:
+                    lo, hi = boot_ci(x)
+                    ax[i, j].plot([lo, hi], [y, y], color=GROUP[m], lw=1.6)
+                    ax[i, j].plot(x.mean(), y, "o" if SPECS[m].deployable else "D", ms=4.2, color=GROUP[m], mfc=GROUP[m] if SPECS[m].deployable else "white")
+            ax[i, j].axvline(0, color="#999999", lw=0.7, ls=":")
+            if i == 0:
+                ax[i, j].set_title(t, fontsize=8.5)
+            else:
+                ax[i, j].set_xlabel("Score gained by decoys")
+        ax[i, 0].set_yticks(range(len(methods)), [label(m) for m in methods])
+        ax[i, 0].set_ylim(len(methods) - 0.5, -0.5)
+        ax[i, 2].annotate(ATT[a], (1.04, 0.5), xycoords="axes fraction", rotation=270, va="center", fontsize=8.5)
+    fig.tight_layout()
+    save(fig, d, name)
+
+
 def reliability(records, d, name):
     """Observed frequency against stated probability, shared histories (E4)."""
     acc = {}

@@ -10,20 +10,6 @@ experiments:
     seeds_llm: [10000, 60]
     models: [primary]
     methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterhyb, oracle0, oracle1, oracle2, direct, llm1, llm2, hybrid]
-  - id: C1
-    env: cage
-    attackers: [official, avoider]
-    budgets: [5]
-    seeds: [0, 80]
-    seeds_llm: [0, 30]
-    models: [primary]
-    methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterhyb, oracle1, oracle2, direct, llm1, llm2, hybrid]
-  - id: C1R        # the official agent with its decoy lookup repaired, nothing else changed
-    env: cage
-    attackers: [repaired]
-    budgets: [5]
-    seeds: [0, 60]
-    methods: [nodecoy, heuristic, filter1, filter2]
   # ---- E4 belief accuracy on identical histories (the policy is fixed; estimators only watch)
   - id: C4
     env: cage
@@ -40,6 +26,21 @@ experiments:
     models: [primary, second, third]
     methods: [heuristic]
     shadow: [llm2, filter2]
+  # ---- E1 and E2 on CAGE-4
+  - id: C1
+    env: cage
+    attackers: [official, avoider]
+    budgets: [5]
+    seeds: [0, 80]
+    seeds_llm: [0, 30]
+    models: [primary]
+    methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterhyb, oracle1, oracle2, direct, llm1, llm2, hybrid]
+  - id: C1R        # the official agent with its decoy lookup repaired, nothing else changed
+    env: cage
+    attackers: [repaired]
+    budgets: [5]
+    seeds: [0, 60]
+    methods: [nodecoy, heuristic, filter1, filter2]
   # ---- E6 other language models
   - id: A6
     env: alloc

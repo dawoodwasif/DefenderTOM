@@ -189,8 +189,7 @@ def stage_analysis(a):
     r.lines(n, "drop", [0.0, 0.3, 0.6], "breach", ["heuristic", "eu0", "filter1", "filter2", "llm2"], "Share of alerts lost", "Breach probability", out,
             "fig_noise_alloc", [(r.ATT["L2"], n)])
     c = df[(df.env == "cage") & ((df.exp == "C8") | ((df.exp == "C1") & (df.seed < 30))) & df.method.isin(["nodecoy", "heuristic", "filter2", "oracle2"])]
-    r.lines(c, "response", ["none", "alert", "full"], "reward", ["nodecoy", "heuristic", "filter2", "oracle2"], "Response playbook", "CAGE-4 score", out,
-            "fig_response_cage", [(r.ATT[x], c[c.attacker == x]) for x in ("official", "avoider")])
+    r.response_gain(c, ["heuristic", "filter2", "oracle2"], out, "fig_response_cage")
     c1 = pd.concat([df[df.exp == "C1"], df[df.exp == "C1R"].assign(exp="C1")])
     tabs = {
         "tab_main_alloc": r.main_table(df, "alloc", "A1", [("breach", 3), ("crit_covered", 2)], "CAN-Alloc, budget 1. Mean $\\pm$ 95\\% half-width.", "tab:alloc"),
