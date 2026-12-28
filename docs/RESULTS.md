@@ -34,7 +34,7 @@ In CAN-Alloc and CAGE-4 the average Brier score is no better than always saying 
 | Fixed K = 2 | 0.372 | 0.598 | **0.570** | 0.409 | **0.364** |
 | phi fixed at 0.5 | 0.375 | 0.585 | 0.577 | 0.378 | 0.375 |
 | **Adaptive** | 0.375 | 0.581 | 0.578 | 0.360 | 0.373 |
-| Heuristic + adaptive | 0.377 | 0.575 | 0.578 | 0.313 | 0.403 |
+| Heuristic + adaptive | 0.377 | 0.575 | 0.578 | 0.312 | 0.403 |
 | *True beliefs, K = 1* | 0.420 | 0.539 | 0.686 | | |
 | *True beliefs, K = 2* | 0.417 | 0.561 | 0.474 | | |
 
@@ -74,6 +74,7 @@ In CAN-Alloc and CAGE-4 the average Brier score is no better than always saying 
 | **Planner, adaptive** | **-33.7** | -39.3 | -39.6 | **0** |
 
 - This is the restraint test: red never reacts to decoys. Assuming that it does (K = 2) costs about 20 points on both line networks. Adaptive recovers all of that on line 5 and most of it on line 10, where it stays 5.9 [2.4, 9.6] behind K = 1.
+- Fixing phi at 0.5 does as well as adaptive in all of these (-33.7, -38.7, -38.0).
 - With blue first, one rule (always decoy the entry node) is perfect. PPO, K = 1, K = 2 and adaptive all find it, so these settings cannot separate methods.
 - **PPO is better on its own training reward** (100 against 75 to 82 with red first). The planners optimise the repository's ground-truth score, PPO the published reward.
 
