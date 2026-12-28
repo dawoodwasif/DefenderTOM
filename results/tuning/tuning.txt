@@ -1,0 +1,23 @@
+attacker                     L0     L1     L2   mean
+tag                                                 
+alloc heuristic=alerts    0.376  0.563  0.626  0.522
+alloc heuristic=static    0.408  0.717  0.697  0.607
+alloc heuristic=sticky    0.405  0.671  0.793  0.623
+alloc hybrid margin=0.0   0.376  0.563  0.618  0.519
+alloc hybrid margin=0.1   0.375  0.563  0.619  0.519
+alloc hybrid margin=0.25  0.375  0.563  0.618  0.519
+alloc hybrid margin=0.5   0.376  0.562  0.619  0.519
+alloc hybrid margin=1.0   0.376  0.561  0.621  0.519
+                                     reward  op_root  op_impacts  decoy_hits  exploit_success  restores
+tag                        attacker                                                                    
+cage heuristic=alerts      avoider  -289.08     0.82        6.58        3.38            81.35     44.35
+                           official -164.32     0.85        1.48        8.30           112.72     51.22
+cage heuristic=postrestore avoider  -299.00     0.72        5.78        4.68            67.00     37.90
+                           official -156.07     0.82        1.35       10.38           108.88     50.58
+cage heuristic=static      avoider  -254.60     0.78        5.75        3.08            74.50     43.48
+                           official -156.70     0.72        1.72        6.22           108.85     52.05
+                             mean    std  count
+tag                                            
+cage heuristic=alerts      -226.7  145.9     80
+cage heuristic=postrestore -227.5  127.9     80
+cage heuristic=static      -205.6   96.0     80

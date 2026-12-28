@@ -1,0 +1,5 @@
+.env
+results/llm_cache.sqlite*
+results/mock/
+__pycache__/
+*.pyc

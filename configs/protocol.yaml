@@ -1,0 +1,12 @@
+# Frozen before the report runs. Any change alters the protocol hash and invalidates old results.
+cage: {horizon: 500, epoch: 25}
+alloc:
+  params: {horizon: 60, epoch: 5, exploit_success: 0.10}
+method:
+  omega: 0.7            # weight of a new language-model estimate when pooled with the carried belief
+  phi: 1.0              # effect of attacker awareness on a decoy's value
+  margin: 0.25          # hybrid: relative gain needed to leave the heuristic plan
+  repair_attempts: 2
+  alert_decay: 0.9
+  heuristic_cage: static
+  heuristic_alloc: alerts

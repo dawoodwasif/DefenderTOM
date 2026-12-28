@@ -1,0 +1,12 @@
+# Model identifiers change on the gateway. `python run_all.py --stage connect` lists what is live.
+# Each id can also be overridden by the environment variable named in `env`.
+gateway:
+  base_url: https://llm-api.arc.vt.edu/api/v1
+  timeout: 300
+  max_retries: 6
+  per_minute: 50        # per model
+  per_hour: 950         # per model; raise it if ARC allows more
+models:
+  primary: {env: LLM_MODEL_PRIMARY, id: gpt-oss-120b, temperature: 0.0, seed: 7, max_tokens: 7500, extra: {reasoning_effort: low}}
+  second:  {env: LLM_MODEL_SECOND, id: DeepSeek-V4.1-Flash-thinking-low, temperature: 0.0, seed: 7, max_tokens: 7500}
+  third:   {env: LLM_MODEL_THIRD, id: GLM-5.3-thinking-high, temperature: 0.0, seed: 7, max_tokens: 7500}

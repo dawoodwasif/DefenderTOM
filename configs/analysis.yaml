@@ -1,0 +1,22 @@
+# Fixed before the report runs.
+primary_outcome:
+  alloc: {column: breach, better: lower, label: "Breach probability"}
+  cage: {column: reward, better: higher, label: "CAGE-4 score"}
+secondary:
+  alloc: [exploits, absorbed, crit_covered, plan_ms]
+  cage: [op_root, op_impacts, exploit_success, decoy_hits, root_steps, restores, decoys_placed, plan_ms]
+# (family, experiment, method A, method B): tests A against B on every attacker of the experiment.
+# Holm correction runs within a family and environment. A family's tests are its whole claim.
+comparisons:
+  - {family: RQ1, a: llm2, b: heuristic}
+  - {family: RQ1, a: llm2, b: filter2}
+  - {family: RQ1, a: llm2, b: direct}
+  - {family: RQ1, a: hybrid, b: heuristic}
+  - {family: RQ2, a: llm2, b: llm1}
+  - {family: RQ2-filter, a: filter2, b: filter1}
+  - {family: Headroom, a: heuristic, b: nodecoy}
+  - {family: Headroom, a: oracle2, b: heuristic}
+  - {family: Headroom, a: filter2, b: heuristic}
+  - {family: Headroom, a: filterhyb, b: heuristic}
+alpha: 0.05
+bootstrap: 10000
