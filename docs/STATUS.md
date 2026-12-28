@@ -1,6 +1,6 @@
 # Status, protocol v2
 
-**Done:** v1 archived unchanged; prompt sentence removed; false identification in filter and prompt; adaptive phi with five variants; GT-Engage, DECEPT-RL and YAWNING TITAN running as released; KEEP reference; all non-LLM runs on fresh seeds; statistics, figures, tables; 66 tests.
+**Done:** v1 archived unchanged; prompt sentence removed; false identification in filter and prompt; adaptive phi with five variants; GT-Engage, DECEPT-RL and YAWNING TITAN running as released; KEEP reference; all non-LLM runs on fresh seeds; statistics, figures, tables; 64 tests (two need the YAWNING TITAN environment).
 
 **Yours to run:** the language-model stage. Nothing here says anything about language models yet.
 

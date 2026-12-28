@@ -32,6 +32,7 @@ All three run as released, in their own Python environment. Nothing in them is e
 4. **YAWNING TITAN, Blue_Red order:** `step()` returns the observation taken *before* the defender's action, so all defenders see the network one step late. We left this and let the planners predict the missing step.
 5. **PPO in YAWNING TITAN** uses the repository's reward (`simple_positive`), network and hyperparameters, with three training seeds and 100,000 to 300,000 steps instead of the published 1 to 2 million. Its ground-truth score did not change after the first 50,000 steps in any run (`models/yt/*.json`). With red moving first, always restoring already earns the maximum training reward, while the ground-truth score counts the compromise in between. That gap between reward and ground truth is the subject of the repository's own paper.
 6. **PPO in DECEPT-RL** was trained with the repository's three scripts unchanged, one seed each as published.
+7. **Replays.** 60 stored YAWNING TITAN episodes per method were run again: ten of the eleven methods reproduce exactly. The *random* baseline does not (scores shift by a few points of about -350 to -900), because the released red agent goes through a Python set whose order changes from process to process. This does not touch any other number. 40 sampled episodes each of GT-Engage and DECEPT-RL reproduced exactly.
 
 ## Blockers and what was done instead
 
