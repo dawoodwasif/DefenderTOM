@@ -15,3 +15,19 @@ All earlier report results were deleted and every experiment was rerun under tag
 
 Later, without touching any protocol file: the order of experiments in `configs/experiments.yaml` was changed (same jobs), and the
 response figure was redrawn as paired differences.
+
+# Protocol v2 (28 December 2026)
+
+v1 is kept unchanged as `archive/DefenderToM_v1_frozen.zip` (its results also in `results/v1`). v1 numbers are not mixed with v2 numbers anywhere.
+
+Changes from v1, all made before any v2 report seed was run (tag `protocol-v2-frozen`):
+
+- **Prompt:** the sentence "Most hosts are quiet most of the time" is gone. The false identification rate of a probe (0.1) is stated. Depth-2 prompts also ask for "acts". No language model had been called before this change.
+- **Filter:** awareness now includes false identification. The hazard constant was checked again and stayed at 0.01.
+- **New methods:** `filterA`, `filterhybA`, `filterH`, `llmA`, `hybridA`.
+- **Fresh seeds:** CAGE-4 from 200, CAN-Alloc from 20000, external environments from 800000.
+- **Smaller CAGE-4 grid:** `random`, K = 0 and the response-strength study C8 are not repeated. They do not use the corrected filter, except for the one filter row in C8.
+
+Made while developing the phi estimator, on tuning seeds only: (1) separate awareness under M1, (2) averaging over attacker activity and targeting style. Both were added because the first version was wrong in a visible way (phi = 0.99 for every CAGE-4 attacker, phi below 0.3 for the CAN-Alloc attacker that does act on suspicion).
+
+After the freeze, no protocol file was changed. The external runner first failed to save the 1,200 adaptive YAWNING TITAN episodes because of a number format; the save was fixed and the same episodes were run. The regret summary and the phi-prior sensitivity were added after seeing results and are marked descriptive.

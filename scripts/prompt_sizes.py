@@ -12,7 +12,7 @@ if __name__ == "__main__":
     out, ex = {}, {}
     for env, at, B, s in (("cage", "official", 5, 1004), ("alloc", "L2", 1, 5004)):
         out[env] = {}
-        for kind, m in (("belief", "llm2"), ("direct", "direct")):
+        for kind, m in (("belief", "llmA"), ("direct", "direct")):
             c = MockClient("ok")
             inp, ans, orig = [], [], c.chat
 

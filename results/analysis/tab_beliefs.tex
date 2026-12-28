@@ -1,0 +1,60 @@
+\begin{table}[t]
+\centering\small
+\caption{Belief accuracy. Skill is relative to the best constant forecast.}\label{tab:beliefs}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllrrrrr}
+\toprule
+Estimator & Exp. & Attacker & Quantity & Base rate & Brier & Skill & ECE & AUC \\
+\midrule
+Bayes filter, K=1 (B3) & A1 & L0 & interest & 0.266 & 0.246 [0.243, 0.248] & -0.26 & 0.195 & 0.56 \\
+Bayes filter, K=1 (B3) & A1 & L1 & interest & 0.308 & 0.206 [0.202, 0.209] & 0.04 & 0.147 & 0.71 \\
+Bayes filter, K=1 (B3) & A1 & L2 & interest & 0.324 & 0.255 [0.251, 0.258] & -0.16 & 0.197 & 0.61 \\
+Bayes filter, K=2 (B3) & A1 & L0 & aware & 0.061 & 0.027 [0.025, 0.028] & 0.53 & 0.013 & 0.98 \\
+Bayes filter, K=2 (B3) & A1 & L0 & interest & 0.266 & 0.237 [0.234, 0.239] & -0.21 & 0.182 & 0.56 \\
+Bayes filter, K=2 (B3) & A1 & L1 & aware & 0.106 & 0.026 [0.024, 0.027] & 0.73 & 0.016 & 0.99 \\
+Bayes filter, K=2 (B3) & A1 & L1 & interest & 0.308 & 0.239 [0.236, 0.241] & -0.12 & 0.189 & 0.65 \\
+Bayes filter, K=2 (B3) & A1 & L2 & aware & 0.142 & 0.054 [0.053, 0.055] & 0.56 & 0.053 & 0.97 \\
+Bayes filter, K=2 (B3) & A1 & L2 & interest & 0.327 & 0.256 [0.253, 0.259] & -0.16 & 0.193 & 0.58 \\
+Adaptive Bayes DefenderToM & A1 & L0 & aware & 0.060 & 0.026 [0.025, 0.028] & 0.53 & 0.012 & 0.99 \\
+Adaptive Bayes DefenderToM & A1 & L0 & interest & 0.266 & 0.240 [0.237, 0.242] & -0.23 & 0.189 & 0.56 \\
+Adaptive Bayes DefenderToM & A1 & L1 & aware & 0.103 & 0.023 [0.022, 0.024] & 0.75 & 0.015 & 0.99 \\
+Adaptive Bayes DefenderToM & A1 & L1 & interest & 0.308 & 0.208 [0.204, 0.212] & 0.02 & 0.144 & 0.68 \\
+Adaptive Bayes DefenderToM & A1 & L2 & aware & 0.139 & 0.053 [0.051, 0.054] & 0.56 & 0.052 & 0.97 \\
+Adaptive Bayes DefenderToM & A1 & L2 & interest & 0.326 & 0.252 [0.249, 0.255] & -0.15 & 0.189 & 0.58 \\
+Bayes filter, phi fixed at 0.5 & A1 & L0 & aware & 0.059 & 0.026 [0.025, 0.027] & 0.53 & 0.012 & 0.99 \\
+Bayes filter, phi fixed at 0.5 & A1 & L0 & interest & 0.266 & 0.239 [0.237, 0.242] & -0.23 & 0.188 & 0.56 \\
+Bayes filter, phi fixed at 0.5 & A1 & L1 & aware & 0.105 & 0.024 [0.022, 0.025] & 0.75 & 0.016 & 0.99 \\
+Bayes filter, phi fixed at 0.5 & A1 & L1 & interest & 0.308 & 0.213 [0.210, 0.217] & -0.00 & 0.153 & 0.67 \\
+Bayes filter, phi fixed at 0.5 & A1 & L2 & aware & 0.140 & 0.053 [0.051, 0.054] & 0.56 & 0.052 & 0.97 \\
+Bayes filter, phi fixed at 0.5 & A1 & L2 & interest & 0.325 & 0.250 [0.247, 0.253] & -0.14 & 0.185 & 0.58 \\
+Heuristic + adaptive Bayes & A1 & L0 & aware & 0.057 & 0.025 [0.024, 0.026] & 0.53 & 0.011 & 0.99 \\
+Heuristic + adaptive Bayes & A1 & L0 & interest & 0.266 & 0.240 [0.238, 0.243] & -0.23 & 0.189 & 0.56 \\
+Heuristic + adaptive Bayes & A1 & L1 & aware & 0.102 & 0.022 [0.021, 0.023] & 0.76 & 0.014 & 0.99 \\
+Heuristic + adaptive Bayes & A1 & L1 & interest & 0.308 & 0.208 [0.204, 0.211] & 0.03 & 0.144 & 0.68 \\
+Heuristic + adaptive Bayes & A1 & L2 & aware & 0.139 & 0.052 [0.051, 0.053] & 0.56 & 0.051 & 0.97 \\
+Heuristic + adaptive Bayes & A1 & L2 & interest & 0.324 & 0.249 [0.246, 0.252] & -0.14 & 0.186 & 0.59 \\
+Heuristic + Bayes filter & A1 & L0 & aware & 0.059 & 0.026 [0.025, 0.028] & 0.53 & 0.012 & 0.98 \\
+Heuristic + Bayes filter & A1 & L0 & interest & 0.266 & 0.237 [0.235, 0.240] & -0.21 & 0.182 & 0.56 \\
+Heuristic + Bayes filter & A1 & L1 & aware & 0.107 & 0.026 [0.024, 0.027] & 0.73 & 0.016 & 0.99 \\
+Heuristic + Bayes filter & A1 & L1 & interest & 0.308 & 0.239 [0.237, 0.242] & -0.12 & 0.190 & 0.65 \\
+Heuristic + Bayes filter & A1 & L2 & aware & 0.142 & 0.054 [0.052, 0.055] & 0.56 & 0.052 & 0.97 \\
+Heuristic + Bayes filter & A1 & L2 & interest & 0.326 & 0.254 [0.251, 0.256] & -0.15 & 0.191 & 0.58 \\
+Bayes filter, K=1 (B3) & C4 & official & mapped & 0.635 & 0.144 [0.137, 0.151] & 0.38 & 0.098 & 0.76 \\
+Bayes filter, K=2 (B3) & C4 & official & mapped & 0.635 & 0.144 [0.137, 0.151] & 0.38 & 0.098 & 0.76 \\
+Bayes filter, K=2 (B3) & C4 & official & aware & 0.224 & 0.173 [0.169, 0.177] & 0.01 & 0.141 & 0.60 \\
+Adaptive Bayes DefenderToM & C4 & official & mapped & 0.635 & 0.144 [0.137, 0.151] & 0.38 & 0.098 & 0.76 \\
+Adaptive Bayes DefenderToM & C4 & official & aware & 0.224 & 0.173 [0.169, 0.177] & 0.01 & 0.141 & 0.60 \\
+Bayes filter, K=1 (B3) & C4 & official & interest & 0.296 & 0.202 [0.198, 0.206] & 0.03 & 0.056 & 0.62 \\
+Bayes filter, K=2 (B3) & C4 & official & interest & 0.296 & 0.214 [0.210, 0.219] & -0.03 & 0.095 & 0.61 \\
+Adaptive Bayes DefenderToM & C4 & official & interest & 0.296 & 0.203 [0.199, 0.207] & 0.03 & 0.052 & 0.62 \\
+Bayes filter, K=1 (B3) & C4 & avoider & mapped & 0.701 & 0.119 [0.113, 0.125] & 0.43 & 0.100 & 0.77 \\
+Bayes filter, K=2 (B3) & C4 & avoider & mapped & 0.701 & 0.119 [0.113, 0.125] & 0.43 & 0.100 & 0.77 \\
+Bayes filter, K=2 (B3) & C4 & avoider & aware & 0.489 & 0.157 [0.151, 0.163] & 0.37 & 0.116 & 0.62 \\
+Adaptive Bayes DefenderToM & C4 & avoider & mapped & 0.701 & 0.119 [0.113, 0.125] & 0.43 & 0.100 & 0.77 \\
+Adaptive Bayes DefenderToM & C4 & avoider & aware & 0.489 & 0.157 [0.151, 0.163] & 0.37 & 0.116 & 0.62 \\
+Bayes filter, K=1 (B3) & C4 & avoider & interest & 0.219 & 0.183 [0.179, 0.187] & -0.07 & 0.105 & 0.60 \\
+Bayes filter, K=2 (B3) & C4 & avoider & interest & 0.219 & 0.172 [0.168, 0.176] & -0.00 & 0.064 & 0.60 \\
+Adaptive Bayes DefenderToM & C4 & avoider & interest & 0.219 & 0.171 [0.167, 0.175] & 0.00 & 0.061 & 0.60 \\
+\bottomrule
+\end{tabular}
+\end{table}

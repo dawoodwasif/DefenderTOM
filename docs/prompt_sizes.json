@@ -1,18 +1,18 @@
 {
  "cage": {
   "belief": {
-   "prompt_tokens": 2864,
-   "answer_tokens": 707
+   "prompt_tokens": 2988,
+   "answer_tokens": 712
   },
   "direct": {
-   "prompt_tokens": 2544,
+   "prompt_tokens": 2563,
    "answer_tokens": 33
   }
  },
  "alloc": {
   "belief": {
-   "prompt_tokens": 760,
-   "answer_tokens": 77
+   "prompt_tokens": 818,
+   "answer_tokens": 82
   },
   "direct": {
    "prompt_tokens": 566,

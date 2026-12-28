@@ -15,7 +15,7 @@ from .stats import boot_ci  # noqa: E402
 plt.rcParams.update({"font.family": "serif", "font.size": 8.5, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.linewidth": 0.7, "pdf.fonttype": 42, "figure.dpi": 150, "savefig.bbox": "tight", "legend.frameon": False})
 GROUP = {"nodecoy": "#777777", "random": "#777777", "heuristic": "#B8860B", "eu0": "#B8860B", "filter1": "#1F6F8B", "filter2": "#1F6F8B",
-         "filterhyb": "#1F6F8B", "direct": "#A23B72", "llm1": "#A23B72", "llm2": "#A23B72", "hybrid": "#A23B72",
+         "filterhyb": "#1F6F8B", "filterH": "#1F6F8B", "filterA": "#C0392B", "filterhybA": "#C0392B", "llmA": "#C0392B", "hybridA": "#C0392B", "direct": "#A23B72", "llm1": "#A23B72", "llm2": "#A23B72", "hybrid": "#A23B72",
          "oracle0": "#222222", "oracle1": "#222222", "oracle2": "#222222"}
 ATT = {"L0": "L0: random", "L1": "L1: value belief", "L2": "L2: suspects decoys", "official": "Official", "repaired": "Official, lookup repaired",
        "avoider": "Decoy avoider"}
@@ -126,11 +126,11 @@ def reliability(records, d, name):
         return False
     qs = [("interest", "Attack within the next epoch"), ("mapped", "Attacker has mapped the host"), ("aware", "Attacker suspects a decoy")]
     fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.5))
-    mk = {"filter1": "o", "filter2": "s", "llm2": "^"}
+    mk = {"filter1": "o", "filter2": "s", "filterA": "s", "llm2": "^", "llmA": "^"}
     for i, (q, t) in enumerate(qs):
         ax[i].plot([0, 1], [0, 1], color="#999999", lw=0.7, ls=":")
         for (qq, est, mdl), b in sorted(acc.items()):
-            if qq != q or (est == "filter1" and q != "interest"):
+            if qq != q or est == "filterA" and q != "interest" and ("filter2", "none") in {(e, m) for _, e, m in acc} or (est == "filter1" and q != "interest"):
                 continue
             m = b[:, 0] >= 50
             ax[i].plot(b[m, 1] / b[m, 0], b[m, 2] / b[m, 0], marker=mk[est], ms=4, lw=1, color=GROUP[est],

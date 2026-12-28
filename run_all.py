@@ -57,7 +57,7 @@ def stage_check(a):
     shutil.rmtree(d, ignore_errors=True)
     jobs = []
     for env, at, B in (("alloc", "L2", 1), ("cage", "official", 5)):
-        for m in ("heuristic", "filter2", "direct", "llm1", "llm2", "hybrid"):
+        for m in ("heuristic", "filter2", "filterA", "direct", "llm1", "llm2", "llmA", "hybridA"):
             jobs.append(dict(exp="mock", env=env, attacker=at, method=m, model="MOCK", budget=B, noise=[0, 0], response="full", seed=1))
     if execute(jobs, d, min(a.workers, 4), mock="repair", log=say):
         return 1
@@ -183,25 +183,38 @@ def stage_analysis(a):
     }
     g = df[df.env == "alloc"]
     b = g[g.exp.isin(["A1", "A3"]) & (g["drop"] == 0) & g.model.isin(["none", "primary"])]
-    r.lines(b, "budget", [1, 2, 3], "breach", ["random", "heuristic", "filter1", "filter2", "llm2", "oracle0"], "Decoy budget B", "Breach probability", out,
+    r.lines(b, "budget", [1, 2, 3], "breach", ["random", "heuristic", "filter1", "filter2", "filterA", "oracle0"], "Decoy budget B", "Breach probability", out,
             "fig_budget_alloc", [(r.ATT[x], b[b.attacker == x]) for x in ("L1", "L2")])
-    n = g[((g.exp == "A5") | ((g.exp == "A1") & (g.attacker == "L2"))) & g.model.isin(["none", "primary"])]
-    r.lines(n, "drop", [0.0, 0.3, 0.6], "breach", ["heuristic", "eu0", "filter1", "filter2", "llm2"], "Share of alerts lost", "Breach probability", out,
-            "fig_noise_alloc", [(r.ATT["L2"], n)])
-    c = df[(df.env == "cage") & ((df.exp == "C8") | ((df.exp == "C1") & (df.seed < 30))) & df.method.isin(["nodecoy", "heuristic", "filter2", "oracle2"])]
-    r.response_gain(c, ["heuristic", "filter2", "oracle2"], out, "fig_response_cage")
+    n = g[((g.exp == "A5") | (g.exp == "A1")) & g.model.isin(["none", "primary"])]
+    r.lines(n, "drop", [0.0, 0.3, 0.6], "breach", ["heuristic", "eu0", "filter1", "filter2", "filterA"], "Share of alerts lost", "Breach probability", out,
+            "fig_noise_alloc", [(r.ATT[x], n[n.attacker == x]) for x in ("L1", "L2")])
     c1 = pd.concat([df[df.exp == "C1"], df[df.exp == "C1R"].assign(exp="C1")])
+    keep = RES / "v2" / "keep.jsonl"
+    if keep.exists():
+        k = pd.DataFrame([json.loads(x) for x in keep.read_text(encoding="utf-8").splitlines()])
+        rows = []
+        for at, h in k.groupby("attacker"):
+            m = h.set_index("seed")
+            for meth in ("nodecoy", "heuristic", "filterA"):
+                y = df[(df.exp == "C1") & (df.attacker == at) & (df.method == meth)].set_index("seed").reward
+                e = (m.reward - y).dropna()
+                if len(e) > 5:
+                    lo, hi = stats.boot_ci(e)
+                    rows.append(dict(attacker=at, other=meth, n=len(e), keep=m.reward.loc[e.index].mean(), other_mean=y.loc[e.index].mean(), diff=e.mean(), lo=lo, hi=hi))
+        pd.DataFrame(rows).to_csv(out / "keep_reference.csv", index=False)
     tabs = {
         "tab_main_alloc": r.main_table(df, "alloc", "A1", [("breach", 3), ("crit_covered", 2)], "CAN-Alloc, budget 1. Mean $\\pm$ 95\\% half-width.", "tab:alloc"),
         "tab_main_cage": r.main_table(c1[c1.attacker != "repaired"], "cage", "C1", [("reward", 1), ("op_root", 2), ("decoy_hits", 1)],
                                       "CAGE-4, budget 5 decoys per 25 steps, shared response playbook. OT root: share of episodes with root on an operational server.", "tab:cage"),
-        "tab_tests_llm": r.comparison_table(cmp_, ["RQ1", "RQ2"], "Pre-specified comparisons, language-model methods (paired by seed).", "tab:llm"),
-        "tab_tests_nonllm": r.comparison_table(cmp_[cmp_.exp.isin(["A1", "C1", "C1R"])], ["RQ2-filter", "Headroom"], "Pre-specified comparisons without a language model (paired by seed).", "tab:nonllm"),
+        "tab_tests_llm": r.comparison_table(cmp_, ["Adaptive-LLM", "Baselines-LLM", "Depth-LLM"], "Pre-specified comparisons, language-model methods (paired by seed).", "tab:llm"),
+        "tab_tests_nonllm": r.comparison_table(cmp_[cmp_.exp.isin(["A1", "C1", "C1R"])], ["Adaptive-Bayes", "Baselines", "Depth-Bayes", "Headroom"], "Pre-specified comparisons without a language model (paired by seed).", "tab:nonllm"),
         "tab_beliefs": r.belief_table(bel[bel.exp.isin(["C4", "C4L", "A1"])], "Belief accuracy. Skill is relative to the best constant forecast.", "tab:beliefs"),
     }
     for k, t in tabs.items():
         if t:
             (out / f"{k}.tex").write_text(t, encoding="utf-8")
+    from dtom.ext import analysis as ext
+    ext.run(recs, out, say, df)
     use = df[df.llm_calls > 0]
     if len(use):
         u = use.groupby(["exp", "method", "model"])[[x for x in use.columns if x.startswith("llm_")]].sum()

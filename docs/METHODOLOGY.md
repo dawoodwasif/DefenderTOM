@@ -1,4 +1,6 @@
-# DefenderToM: method, exactly as implemented
+# DefenderToM: method, exactly as implemented (protocol v2)
+
+The adaptive part (phi) is derived in `ADAPTIVE_DEPTH.md`, the external environments are described in `EXTERNAL_ENVIRONMENTS.md`.
 
 ## 1. Problem
 
@@ -30,6 +32,7 @@ w(h) is the public loss weight and n_h the number of live decoys. D is the gain 
 - **K = 0**: no opponent model. Only w and D matter.
 - **K = 1**: adds r and m.
 - **K = 2**: adds a. When a = 0, K = 2 equals K = 1.
+- **Adaptive**: phi = phi_t, the inferred probability that this opponent acts on its suspicion. Fixed K = 1 and K = 2 are its limits.
 
 With phi = 1, a host the attacker surely believes to be decoyed is worth nothing: the attacker already stays away. **This is right only for attackers that act on their suspicion.** If they do not, K = 2 withholds decoys from hosts that are still under attack. The experiments test both cases.
 
@@ -37,7 +40,7 @@ A depth-1 method predicts an attack on h with probability r(h), a depth-2 method
 
 ## 4. Belief estimators
 
-**Language model.** At each epoch start the model gets a fixed description of public mechanics and one line per host with its event history. It returns JSON with whole percentages for every host. The K = 1 prompt asks for r and m, the K = 2 prompt also for a. Output is validated strictly. Invalid output gets at most two repair requests; after that the previous belief stays and the event is counted.
+**Language model.** At each epoch start the model gets a fixed description of public mechanics and one line per host with its event history. It returns JSON with whole percentages for every host. The K = 1 prompt asks for r and m, the K = 2 prompt also for a and for one number for the attacker as a whole, "acts" (its phi). Output is validated strictly. Invalid output gets at most two repair requests; after that the previous belief stays and the event is counted.
 
 **Temporal update (language model).** The new estimate is pooled with the carried belief in log-odds:
 
@@ -45,20 +48,20 @@ A depth-1 method predicts an attack on h with probability r(h), a depth-2 method
 
 Between calls only the defender's own actions change the belief: a completed Restore sets m(h) to about 0. No filter output enters this path.
 
-**Bayes filter (B3).** CAGE-4: a factored filter. m(h) grows with a scan hazard that rises with recent confirmed activity in the zone and after a restore, and is updated by Bayes' rule from connection and process alerts using published sensor rates. a(h) grows with the chance that a mapped decoy host was probed. CAN-Alloc: recursive Bayes over the attacker's current target with a fixed switching rate, plus an awareness track driven by decoy hits. Its four hazard constants were calibrated offline on tuning seeds 1100-1111 against simulator ground truth, which makes B3 a strong baseline; the language models get no such calibration. At run time the filter reads alerts only. In CAN-Alloc the posterior pi(h) over the current target becomes a forecast for the epoch as r(h) = 1 - (1 - pi(h))^(1 + W/3).
+**Bayes filter (B3).** CAGE-4: a factored filter. m(h) grows with a scan hazard that rises with recent confirmed activity in the zone and after a restore, and is updated by Bayes' rule from connection and process alerts using published sensor rates. a(h) grows with the chance that a mapped host was probed and flagged: 1 - 0.5^n x 0.9^2.5 for n decoys next to about 2.5 ordinary services, because a probe finds a decoy with probability 0.5 and mistakes an ordinary service for one with probability 0.1. CAN-Alloc: recursive Bayes over the attacker's current target with a fixed switching rate, plus an awareness track driven by decoy hits. Its four hazard constants were calibrated offline on tuning seeds 1100-1111 against simulator ground truth, which makes B3 a strong baseline; the language models get no such calibration. At run time the filter reads alerts only. In CAN-Alloc the posterior pi(h) over the current target becomes a forecast for the epoch as r(h) = 1 - (1 - pi(h))^(1 + W/3).
 
 **Reference controllers.** They read the attacker's own records and use the same rule. They bound what better beliefs could buy *with this decision rule*; they are not optimal policies and are never compared as deployable methods.
 
-## 5. Hybrid (B7)
+## 5. Hybrid (B7, and `hybridA`)
 
-Let P_H and P_B be the heuristic and belief plans for the epoch. Use P_B only if U_2(P_B) > (1 + margin) U_2(P_H), with margin = 0.25; otherwise keep the heuristic plan.
+Let P_H and P_B be the heuristic and belief plans for the epoch. Use P_B only if U(P_B) > (1 + margin) U(P_H), with margin = 0.25; otherwise keep the heuristic plan.
 
 ## 6. What keeps the comparison fair
 
 - One response playbook (firewall policy, confirm alerts, restore, sweep) runs under every CAGE-4 method. Methods differ only in decoy placement.
 - All methods share the observation, budget, allocator, horizon and seeds. The filter and the language model get the same sensor rates.
 - Belief quality and decision quality are separated in two ways: every belief source feeds the same rule, and experiment C4 scores all estimators on identical histories produced by one fixed policy.
-- Tuning used seeds 1000-1039 and 1100-1111 (CAGE-4) and 5000-5299 (CAN-Alloc), no language model, and no report seeds. It chose the heuristics ("static" for CAGE-4, "alerts" for CAN-Alloc). The hybrid margin made almost no difference and stayed at its initial 0.25.
+- Tuning used seeds 1000-1039 and 1100-1111 (CAGE-4), 5000-5299 (CAN-Alloc) and 700000-702499 (external), no language model, and no report seeds. It chose the heuristics ("static" for CAGE-4, "alerts" for CAN-Alloc). The hybrid margin made almost no difference and stayed at its initial 0.25.
 - The defender's inputs are plain data built from the official blue observation vector. Tests walk that object and scan the policy code for any access to ground truth.
 
 ## 7. Environments
@@ -81,8 +84,8 @@ Attackers:
 ## 9. Known limits
 
 1. Greedy one-epoch planning. It does not value luring an attacker toward harmless hosts.
-2. The decision rule assumes phi = 1. Whether the attacker acts on suspicion is not inferred.
-3. The filter and the prompt do not account for the 10% chance per service that the attacker mistakes a real service for a decoy.
-4. The belief prompt contains the sentence "Most hosts are quiet most of the time". That is right for r but not for m, and may push the language model's m too low.
+2. phi is one number per opponent and episode. It is not host-specific, and its estimate is only as good as the two behaviour models it compares.
+3. In CAGE-4 the alerts carry almost no information about phi (`RESULTS.md`, section 2).
+4. The number of ordinary services per host (2.5) is a public average, not what the defender observed on that host.
 5. The avoider attacker and CAN-Alloc were built by us. Only the official attacker is an external test.
 6. Simulation only: no human or language-model attackers.

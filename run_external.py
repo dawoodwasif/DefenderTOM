@@ -138,7 +138,7 @@ def main():
         fs = [ex.submit(one, j) for j in J]
         for i, x in enumerate(fs, 1):
             try:
-                fh.write(json.dumps(x.result()) + "\n")
+                fh.write(json.dumps(x.result(), default=float) + "\n")
                 fh.flush()
             except Exception as e:  # noqa: BLE001
                 bad += 1

@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\small
+\caption{Can $\phi$ be inferred? Bayesian estimate at the end of the episode. A constant 0.5 has Brier score 0.250. AUC: opponents that act on suspicion against those that do not.}\label{tab:phi}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Environment & Opponent & $\phi^*$ & $n$ & Final $\phi_t$ & Brier & AUC \\
+\midrule
+CAGE-4 & repaired & 1 & 40 & 0.62 [0.61, 0.63] & 0.147 & -- \\
+CAGE-4 & avoider & 1 & 40 & 0.65 [0.64, 0.65] & 0.126 & 0.75 \\
+CAGE-4 & official & 0 & 40 & 0.62 [0.61, 0.63] & 0.382 & 0.75 \\
+CAN-Alloc & L0 & 0 & 500 & 0.58 [0.57, 0.60] & 0.371 & 0.63 \\
+CAN-Alloc & L1 & 0 & 500 & 0.23 [0.21, 0.25] & 0.098 & 0.63 \\
+CAN-Alloc & L2 & 1 & 500 & 0.52 [0.50, 0.54] & 0.287 & 0.63 \\
+DECEPT-RL & random & 0 & 500 & 0.19 [0.17, 0.21] & 0.104 & 0.98 \\
+DECEPT-RL & shortest & 0 & 500 & 0.09 [0.07, 0.10] & 0.039 & 0.98 \\
+DECEPT-RL & stealthy & 1 & 500 & 0.91 [0.90, 0.93] & 0.038 & 0.98 \\
+GT-Engage & suspicion idle & 0 & 725 & 0.50 [0.49, 0.50] & 0.252 & 0.78 \\
+GT-Engage & suspicion matters & 1 & 275 & 0.66 [0.64, 0.68] & 0.157 & 0.78 \\
+YAWNING TITAN & diamond4 Blue Red & 0 & 200 & 0.50 [0.50, 0.50] & 0.250 & -- \\
+YAWNING TITAN & diamond4 Red Blue & 0 & 200 & 0.08 [0.06, 0.10] & 0.031 & -- \\
+YAWNING TITAN & linear10 Blue Red & 0 & 200 & 0.50 [0.50, 0.50] & 0.250 & -- \\
+YAWNING TITAN & linear10 Red Blue & 0 & 200 & 0.12 [0.09, 0.15] & 0.062 & -- \\
+YAWNING TITAN & linear5 Blue Red & 0 & 200 & 0.50 [0.50, 0.50] & 0.250 & -- \\
+YAWNING TITAN & linear5 Red Blue & 0 & 200 & 0.11 [0.08, 0.14] & 0.062 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

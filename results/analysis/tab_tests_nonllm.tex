@@ -1,0 +1,61 @@
+\begin{table}[t]
+\centering\small
+\caption{Pre-specified comparisons without a language model (paired by seed).}\label{tab:nonllm}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrrrrr}
+\toprule
+Comparison & Exp. & Attacker & $n$ & Diff. & 95\% CI & $p_{\mathrm{Holm}}$ & $d_z$ \\
+\midrule
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=1 (B3) & A1 & L0 & 500 & 0.000 & [-0.004, 0.004] & 1.000 & 0.00 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=2 (B3) & A1 & L0 & 500 & 0.003 & [0.001, 0.005] & 0.006 & 0.15 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, phi fixed at 0.5 & A1 & L0 & 500 & 0.000 & [-0.001, 0.002] & 1.000 & 0.02 \\
+Adaptive Bayes DefenderToM vs.\ Heuristic (B2) & A1 & L0 & 500 & -0.026 & [-0.032, -0.019] & $<$0.001 & -0.36 \\
+Heuristic + adaptive Bayes vs.\ Heuristic (B2) & A1 & L0 & 500 & -0.024 & [-0.029, -0.018] & $<$0.001 & -0.37 \\
+Bayes filter, K=2 (B3) vs.\ Bayes filter, K=1 (B3) & A1 & L0 & 500 & -0.003 & [-0.007, 0.001] & 0.195 & -0.06 \\
+Heuristic (B2) vs.\ No deception & A1 & L0 & 500 & -0.143 & [-0.149, -0.137] & $<$0.001 & -2.04 \\
+True beliefs, K=2 vs.\ True beliefs, K=1 & A1 & L0 & 500 & -0.003 & [-0.010, 0.004] & 0.302 & -0.04 \\
+True beliefs, K=2 vs.\ Heuristic (B2) & A1 & L0 & 500 & 0.016 & [0.007, 0.025] & 0.006 & 0.15 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=1 (B3) & A1 & L1 & 500 & 0.003 & [0.001, 0.006] & 0.036 & 0.12 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=2 (B3) & A1 & L1 & 500 & -0.017 & [-0.023, -0.012] & $<$0.001 & -0.27 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, phi fixed at 0.5 & A1 & L1 & 500 & -0.004 & [-0.007, -0.000] & 0.146 & -0.10 \\
+Adaptive Bayes DefenderToM vs.\ Heuristic (B2) & A1 & L1 & 500 & 0.011 & [0.004, 0.018] & 0.008 & 0.13 \\
+Heuristic + adaptive Bayes vs.\ Heuristic (B2) & A1 & L1 & 500 & 0.005 & [-0.003, 0.013] & 0.107 & 0.05 \\
+Bayes filter, K=2 (B3) vs.\ Bayes filter, K=1 (B3) & A1 & L1 & 500 & 0.021 & [0.015, 0.027] & $<$0.001 & 0.30 \\
+Heuristic (B2) vs.\ No deception & A1 & L1 & 500 & -0.268 & [-0.281, -0.255] & $<$0.001 & -1.87 \\
+True beliefs, K=2 vs.\ True beliefs, K=1 & A1 & L1 & 500 & 0.022 & [0.012, 0.031] & $<$0.001 & 0.21 \\
+True beliefs, K=2 vs.\ Heuristic (B2) & A1 & L1 & 500 & -0.009 & [-0.020, 0.002] & 0.161 & -0.07 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=1 (B3) & A1 & L2 & 500 & -0.007 & [-0.011, -0.003] & 0.004 & -0.14 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=2 (B3) & A1 & L2 & 500 & 0.008 & [0.004, 0.012] & $<$0.001 & 0.17 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, phi fixed at 0.5 & A1 & L2 & 500 & 0.001 & [-0.002, 0.003] & 1.000 & 0.02 \\
+Adaptive Bayes DefenderToM vs.\ Heuristic (B2) & A1 & L2 & 500 & -0.050 & [-0.059, -0.040] & $<$0.001 & -0.47 \\
+Heuristic + adaptive Bayes vs.\ Heuristic (B2) & A1 & L2 & 500 & -0.049 & [-0.058, -0.041] & $<$0.001 & -0.50 \\
+Bayes filter, K=2 (B3) vs.\ Bayes filter, K=1 (B3) & A1 & L2 & 500 & -0.015 & [-0.021, -0.009] & $<$0.001 & -0.22 \\
+Heuristic (B2) vs.\ No deception & A1 & L2 & 500 & -0.210 & [-0.218, -0.202] & $<$0.001 & -2.25 \\
+True beliefs, K=2 vs.\ True beliefs, K=1 & A1 & L2 & 500 & -0.212 & [-0.224, -0.201] & $<$0.001 & -1.60 \\
+True beliefs, K=2 vs.\ Heuristic (B2) & A1 & L2 & 500 & -0.154 & [-0.166, -0.142] & $<$0.001 & -1.17 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=1 (B3) & C1 & avoider & 60 & -15.117 & [-52.635, 23.136] & 1.000 & -0.10 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=2 (B3) & C1 & avoider & 60 & -10.767 & [-49.269, 26.667] & 1.000 & -0.07 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, phi fixed at 0.5 & C1 & avoider & 60 & -2.317 & [-22.767, 18.034] & 1.000 & -0.03 \\
+Adaptive Bayes DefenderToM vs.\ Heuristic (B2) & C1 & avoider & 60 & 7.917 & [-37.234, 54.453] & 1.000 & 0.04 \\
+Heuristic + adaptive Bayes vs.\ Heuristic (B2) & C1 & avoider & 60 & 14.800 & [-34.617, 65.635] & 1.000 & 0.08 \\
+Bayes filter, K=2 (B3) vs.\ Bayes filter, K=1 (B3) & C1 & avoider & 60 & -4.350 & [-41.917, 33.417] & 1.000 & -0.03 \\
+Heuristic (B2) vs.\ No deception & C1 & avoider & 60 & -55.883 & [-100.400, -12.148] & 0.097 & -0.32 \\
+True beliefs, K=2 vs.\ True beliefs, K=1 & C1 & avoider & 60 & -3.417 & [-29.083, 20.900] & 0.679 & -0.03 \\
+True beliefs, K=2 vs.\ Heuristic (B2) & C1 & avoider & 60 & 44.217 & [0.266, 90.885] & 0.297 & 0.25 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=1 (B3) & C1 & official & 60 & 2.250 & [-9.100, 14.667] & 1.000 & 0.05 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=2 (B3) & C1 & official & 60 & 0.450 & [-9.167, 9.867] & 1.000 & 0.01 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, phi fixed at 0.5 & C1 & official & 60 & 0.367 & [-2.433, 3.317] & 1.000 & 0.03 \\
+Adaptive Bayes DefenderToM vs.\ Heuristic (B2) & C1 & official & 60 & 0.533 & [-12.934, 13.417] & 1.000 & 0.01 \\
+Heuristic + adaptive Bayes vs.\ Heuristic (B2) & C1 & official & 60 & -3.267 & [-18.517, 10.700] & 1.000 & -0.06 \\
+Bayes filter, K=2 (B3) vs.\ Bayes filter, K=1 (B3) & C1 & official & 60 & 1.800 & [-11.350, 15.767] & 1.000 & 0.03 \\
+Heuristic (B2) vs.\ No deception & C1 & official & 60 & -8.150 & [-17.667, 1.150] & 0.463 & -0.21 \\
+True beliefs, K=2 vs.\ True beliefs, K=1 & C1 & official & 60 & -6.350 & [-13.084, -0.183] & 0.248 & -0.24 \\
+True beliefs, K=2 vs.\ Heuristic (B2) & C1 & official & 60 & 3.583 & [-11.084, 17.333] & 0.679 & 0.06 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=1 (B3) & C1R & repaired & 40 & -3.750 & [-13.375, 5.301] & 1.000 & -0.12 \\
+Adaptive Bayes DefenderToM vs.\ Bayes filter, K=2 (B3) & C1R & repaired & 40 & 0.425 & [-8.925, 9.850] & 1.000 & 0.01 \\
+Adaptive Bayes DefenderToM vs.\ Heuristic (B2) & C1R & repaired & 40 & 5.550 & [-13.850, 26.275] & 0.941 & 0.09 \\
+Bayes filter, K=2 (B3) vs.\ Bayes filter, K=1 (B3) & C1R & repaired & 40 & -4.175 & [-14.326, 6.651] & 0.308 & -0.12 \\
+Heuristic (B2) vs.\ No deception & C1R & repaired & 40 & -11.925 & [-30.600, 4.300] & 0.401 & -0.21 \\
+\bottomrule
+\end{tabular}
+\end{table}
