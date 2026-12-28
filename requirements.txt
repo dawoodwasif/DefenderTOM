@@ -1,0 +1,15 @@
+numpy==1.26.4
+networkx==3.2.1
+PyYAML==6.0.1
+gym==0.26.2
+gymnasium==0.28.1
+pettingzoo==1.24.3
+prettytable==3.9.0
+pygame==2.5.2
+typing_extensions>=4.9.0
+rich
+pandas>=2.0,<3
+scipy>=1.11
+matplotlib>=3.8
+requests>=2.31
+pytest>=8

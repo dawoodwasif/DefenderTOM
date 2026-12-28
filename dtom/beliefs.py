@@ -62,15 +62,16 @@ class CageFilter:
 
     Uses only published rates of the defender's own sensors and mechanisms: aggressive
     scan alert 0.75, stealth scan alert 0.25, green false alarm 0.01, exploit process
-    alert 0.95, decoy detection 0.5 per probe. Hazards are design constants, not fitted
-    to simulator ground truth.
+    alert 0.95, decoy detection 0.5 per probe. The four hazard constants were calibrated offline
+    on tuning seeds (scripts/tune_filter.py); at run time the filter sees alerts only.
     """
     P_SCAN = 0.5            # mean of 0.75 and 0.25
     P_PROC = 0.95
     F_CONN = 0.01
     F_PROC = 0.004
-    H_MAP = 0.004           # per-step hazard that an unmapped host in a quiet zone is scanned
-    H_REMAP = 0.12          # per-step hazard after a restore: the attacker knows the host exists
+    H_MAP = 0.002           # per-step hazard that an unmapped host in a quiet zone is scanned
+    H_PRESS = 4.0           # growth of that hazard with recent confirmed activity in the zone
+    H_REMAP = 0.01          # per-step hazard after a restore: the attacker knows the host exists
     H_PROBE = 0.01          # per-step hazard that a mapped decoy host is probed for deception
     P_DETECT = 0.5
     PRESS_DECAY = 0.97
@@ -114,7 +115,7 @@ class CageFilter:
             # The attacker does not forget; a restore removes the decoys, not the record.
 
     def _hazard(self, h, z):
-        base = self.H_MAP * (1 + 4 * min(3.0, self.press[z]))
+        base = self.H_MAP * (1 + self.H_PRESS * min(3.0, self.press[z]))
         return min(0.5, base + self.H_REMAP * self.re[h])
 
     def belief(self, v):
@@ -160,7 +161,13 @@ class AllocFilter:
                 self.a[h] = 1 - (1 - self.a[h]) * (1 - p.notice)
 
     def belief(self, v):
-        return Belief(dict(self.pi), {h: 0.0 for h in v.hosts}, dict(self.a))
+        """The posterior over the current target, turned into P(h is worked on within the epoch).
+
+        An epoch of W steps holds about W/3 target choices (two scans and an exploit each).
+        The map is increasing in pi, so it changes calibration and not the ranking.
+        """
+        k = 1 + self.p.epoch / 3
+        return Belief({h: clip(1 - (1 - x) ** k) for h, x in self.pi.items()}, {h: 0.0 for h in v.hosts}, dict(self.a))
 
 
 # --------------------------------------------------------------- language-model track
