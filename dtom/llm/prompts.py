@@ -6,7 +6,7 @@ it faces, how the attacker is implemented, or anything from the simulator's stat
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 ZONE = {"restricted_zone_a_subnet": "restrictedA", "operational_zone_a_subnet": "operationalA",
         "restricted_zone_b_subnet": "restrictedB", "operational_zone_b_subnet": "operationalB",
@@ -18,7 +18,7 @@ How the network works (public facts):
 - Time runs in steps. The intruder may know that a host exists without knowing its services. It must scan a host to map its services, and it then exploits one of the services on its map.
 - A decoy service on a host catches exploits aimed at it: the exploit fails and raises a connection alert. A decoy helps only if it was running when the intruder scanned that host. A decoy added after the scan is not on the intruder's map.
 - Restoring a host removes the intruder, wipes the host's decoys and voids the intruder's map of it. The intruder still knows the host exists and usually scans it again soon.
-- An intruder can probe a host for deception. A probe finds each decoy with probability 0.5 and raises no alert.
+- An intruder can probe a host for deception. A probe finds each decoy with probability 0.5, mistakes an ordinary service for a decoy with probability 0.1, and raises no alert.
 - Alerts: a fast scan raises a connection alert with probability 0.75, a slow scan 0.25. A successful exploit raises a process alert with probability 0.95. Ordinary users cause false alerts of both kinds, about one per hundred user actions.
 - "malware" means the defender's own analysis confirmed a compromise at that step. "clean" means analysis found none.
 """
@@ -36,9 +36,11 @@ How it works (public facts):
 R = '"r": probability that the intruder goes after this host (scans or exploits it) within the next {W} steps, leaving aside any suspicion it may have about decoys'
 M = '"m": probability that the intruder currently holds a service map of this host, that is, it believes it knows which services run there'
 A = '"a": probability that the intruder currently believes this host carries a decoy'
+S = ('Also give one number for the intruder as a whole, "acts": probability that its suspicion about decoys changes what it does, that is, '
+     'it tends to stay away from hosts it suspects. If nothing it did tells you, answer 50.')
 
 RULES = """Rules:
-- Give whole numbers from 0 to 100 (percent). Be calibrated: of the hosts you rate 20, about 20 percent should turn out true. Most hosts are quiet most of the time.
+- Give whole numbers from 0 to 100 (percent). Be calibrated: of the hosts you rate 20, about 20 percent should turn out true.
 - Include every host listed.
 - "confidence" (0 to 100) says how much your estimates should count against a base rate.
 - Reply with one JSON object and nothing else."""
@@ -55,7 +57,8 @@ def belief_system(env, depth, W):
     second = ("Reason in two layers: first what the intruder has learned about the hosts, then what it has concluded about "
               "YOUR deception, given where your decoys are and how it has behaved around them. ") if depth >= 2 else ""
     return ((ALLOC_FACTS if single else CAGE_FACTS) + "\n" + first + second + "For every host give:\n- " + "\n- ".join(keys)
-            + "\n\n" + RULES + f'\n\nFormat: {{"beliefs": {{"h0": {ex}, ...}}, "confidence": 60}} where each list is [{order}].')
+            + ("\n" + S if depth >= 2 else "") + "\n\n" + RULES + f'\n\nFormat: {{"beliefs": {{"h0": {ex}, ...}}, '
+            + ('"acts": 50, ' if depth >= 2 else "") + f'"confidence": 60}} where each list is [{order}].')
 
 
 def direct_system(env, W, k):

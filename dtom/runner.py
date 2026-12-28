@@ -71,8 +71,17 @@ class BeliefScore:
 
 def attack_prob(p, b):
     """What the method predicts the attacker will do, including second-order effects if it models them."""
-    f = p.cfg["phi"] if p.depth >= 2 else 0.0
+    f = p.phi() if p.depth >= 2 else 0.0
     return {h: x * (1 - f * b.aware[h]) for h, x in b.interest.items()}
+
+
+def note_phi(store, policies):
+    """Inferred phi at every planning step, by source. For scoring only."""
+    for p in policies:
+        if p.s.phi == "bayes" or p.s.phi == "llm":
+            store.setdefault(p.s.name, []).append(round(p.phi(), 4))
+        if p.track.acts is not None and p.s.phi != "llm":
+            store.setdefault(p.s.name + ":stated", []).append(round(p.track.acts, 4))
 
 
 # ------------------------------------------------------------------ episodes
@@ -88,7 +97,7 @@ def run_cage(job, cfg, client):
     resp = Containment(v, firewall=True, sweep=job["response"] == "full")
     pol = Policy(spec, "cage", v, job["budget"], W, job["seed"], cfg["method"], client)
     shadows = [Policy(SPECS[m], "cage", v, job["budget"], W, job["seed"], cfg["method"], client) for m in job.get("shadow", [])]
-    probe, score = env.probe, BeliefScore()
+    probe, score, phis = env.probe, BeliefScore(), {}
 
     def oracle(view):
         m, a = probe.attacker_beliefs()
@@ -112,6 +121,7 @@ def run_cage(job, cfg, client):
             t_plan += time.perf_counter() - t0
             for p in shadows:
                 p.epoch(v, oracle)
+            note_phi(phis, [pol] + shadows)
             tm, ta = probe.attacker_beliefs()
             for p in [pol] + shadows:
                 if p.s.source in ("filter", "llm") and p.belief(v) is not None:
@@ -140,6 +150,7 @@ def run_cage(job, cfg, client):
         env.restores = getattr(env, "restores", 0) + sum(k == "Restore" for k, _, _ in v.completed)
     out = probe.summary()
     out.update(decoys_placed=spent, restores=env.restores, plan_ms=1000 * t_plan / (c["horizon"] // W), epochs=-(-(c["horizon"] - 1) // W))
+    out["phi"] = phis
     return out, score.d, [pol] + shadows
 
 
@@ -153,7 +164,7 @@ def run_alloc(job, cfg, client):
     v = env.reset(job["seed"])
     pol = Policy(spec, "alloc", v, job["budget"], W, job["seed"], cfg["method"], client, prm)
     shadows = [Policy(SPECS[m], "alloc", v, job["budget"], W, job["seed"], cfg["method"], client, prm) for m in job.get("shadow", [])]
-    score = BeliefScore()
+    score, phis = BeliefScore(), {}
 
     def oracle(view):
         q, s, act = env.truth()
@@ -170,6 +181,7 @@ def run_alloc(job, cfg, client):
             pol.epoch(v, oracle)
             for p in shadows:
                 p.epoch(v, oracle)
+            note_phi(phis, [pol] + shadows)
             place = pol.plan(v, job["budget"])
             t_plan += time.perf_counter() - t0
             n_ep += 1
@@ -191,7 +203,7 @@ def run_alloc(job, cfg, client):
             for nm, r in pend:
                 score.add(f"{nm}/interest", r, {h: h in hit for h in v.hosts})
     out = env.summary()
-    out.update(plan_ms=1000 * t_plan / n_ep, epochs=n_ep)
+    out.update(plan_ms=1000 * t_plan / n_ep, epochs=n_ep, phi=phis)
     return out, score.d, [pol] + shadows
 
 
@@ -219,7 +231,8 @@ def run_job(job, offline=False, mock=None, override=None):
     fn = run_cage if job["env"] == "cage" else run_alloc
     out, bel, pols = fn(job, cfg, client)
     use = {k: sum(p.usage[k] for p in pols) for k in pols[0].usage}
-    return dict(key=job_key(job), **job, result=out, belief=bel, llm=use, used_belief=pols[0].used_belief,
+    phi = out.pop("phi")
+    return dict(key=job_key(job), **job, result=out, phi=phi, belief=bel, llm=use, used_belief=pols[0].used_belief,
                 wall=time.time() - t0, protocol=protocol_hash(job_uses_llm(job)))
 
 

@@ -119,6 +119,6 @@ class MockClient:
             text = json.dumps({"ranking": ids[:10]})
         else:
             rows = {h: [(int(h[1:]) * 37 + self.calls) % 60, (int(h[1:]) * 13) % 80, int(h[1:]) % 30][:n] for h in ids}
-            text = "```json\n" + json.dumps({"beliefs": rows, "confidence": 60}) + "\n```"
+            text = "```json\n" + json.dumps({"beliefs": rows, **({"acts": 30 + self.calls % 40} if n == 3 or '"acts"' in messages[0]["content"] else {}), "confidence": 60}) + "\n```"
         return dict(text=text, prompt_tokens=len(str(messages)) // 4, completion_tokens=len(text) // 4,
                     latency=0.0, cached=False, attempts=1, finish="stop")

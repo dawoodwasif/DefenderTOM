@@ -8,15 +8,32 @@ secondary:
 # (family, experiment, method A, method B): tests A against B on every attacker of the experiment.
 # Holm correction runs within a family and environment. A family's tests are its whole claim.
 comparisons:
-  - {family: RQ1, a: llm2, b: heuristic}
-  - {family: RQ1, a: llm2, b: filter2}
-  - {family: RQ1, a: llm2, b: direct}
-  - {family: RQ1, a: hybrid, b: heuristic}
-  - {family: RQ2, a: llm2, b: llm1}
-  - {family: RQ2-filter, a: filter2, b: filter1}
+  # Adaptive depth against fixed depth (central question of v2)
+  - {family: Adaptive-Bayes, a: filterA, b: filter1}
+  - {family: Adaptive-Bayes, a: filterA, b: filter2}
+  - {family: Adaptive-Bayes, a: filterA, b: filterH}
+  - {family: Adaptive-LLM, a: llmA, b: llm1}
+  - {family: Adaptive-LLM, a: llmA, b: llm2}
+  - {family: Adaptive-LLM, a: llmA, b: filterA}
+  - {family: Adaptive-LLM, a: hybridA, b: hybrid}
+  # Against strong baselines
+  - {family: Baselines, a: filterA, b: heuristic}
+  - {family: Baselines, a: filterhybA, b: heuristic}
+  - {family: Baselines-LLM, a: llm2, b: heuristic}
+  - {family: Baselines-LLM, a: llm2, b: filter2}
+  - {family: Baselines-LLM, a: llm2, b: direct}
+  - {family: Baselines-LLM, a: hybridA, b: heuristic}
+  # Fixed depth
+  - {family: Depth-Bayes, a: filter2, b: filter1}
+  - {family: Depth-LLM, a: llm2, b: llm1}
+  # Room for improvement
   - {family: Headroom, a: heuristic, b: nodecoy}
+  - {family: Headroom, a: oracle2, b: oracle1}
   - {family: Headroom, a: oracle2, b: heuristic}
-  - {family: Headroom, a: filter2, b: heuristic}
-  - {family: Headroom, a: filterhyb, b: heuristic}
+# External environments: the adaptive planner against each fixed opponent model and each published baseline.
+external:
+  gte: {column: U_D, better: higher, label: "Defender payoff (native)"}
+  decept: {column: ret, better: higher, label: "Episode return (native)"}
+  yt: {column: gt, better: higher, label: "Ground-truth score (native)"}
 alpha: 0.05
 bootstrap: 10000

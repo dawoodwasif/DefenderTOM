@@ -1,0 +1,12 @@
+forget 0.6 draw 0.0: Brier L0 0.294 (final phi 0.51, breach 0.361) L1 0.103 (final phi 0.23, breach 0.563) L2 0.349 (final phi 0.39, breach 0.584)  mean 0.2484
+forget 0.8 draw 0.0: Brier L0 0.330 (final phi 0.54, breach 0.362) L1 0.083 (final phi 0.14, breach 0.562) L2 0.381 (final phi 0.35, breach 0.585)  mean 0.2647
+forget 0.95 draw 0.0: Brier L0 0.385 (final phi 0.59, breach 0.362) L1 0.080 (final phi 0.09, breach 0.563) L2 0.403 (final phi 0.33, breach 0.585)  mean 0.2892
+forget 0.6 draw 4.0: Brier L0 0.310 (final phi 0.54, breach 0.361) L1 0.123 (final phi 0.28, breach 0.562) L2 0.292 (final phi 0.47, breach 0.584)  mean 0.2418
+forget 0.8 draw 4.0: Brier L0 0.354 (final phi 0.57, breach 0.361) L1 0.105 (final phi 0.20, breach 0.562) L2 0.301 (final phi 0.48, breach 0.585)  mean 0.2536
+forget 0.95 draw 4.0: Brier L0 0.416 (final phi 0.64, breach 0.361) L1 0.102 (final phi 0.14, breach 0.562) L2 0.312 (final phi 0.51, breach 0.584)  mean 0.2770
+forget 0.6 draw 8.0: Brier L0 0.311 (final phi 0.54, breach 0.362) L1 0.129 (final phi 0.29, breach 0.563) L2 0.275 (final phi 0.50, breach 0.584)  mean 0.2384
+forget 0.8 draw 8.0: Brier L0 0.354 (final phi 0.57, breach 0.361) L1 0.112 (final phi 0.22, breach 0.562) L2 0.277 (final phi 0.53, breach 0.584)  mean 0.2480
+forget 0.95 draw 8.0: Brier L0 0.415 (final phi 0.63, breach 0.361) L1 0.108 (final phi 0.15, breach 0.562) L2 0.289 (final phi 0.55, breach 0.583)  mean 0.2708
+forget 0.6 draw 16.0: Brier L0 0.310 (final phi 0.54, breach 0.362) L1 0.134 (final phi 0.31, breach 0.563) L2 0.263 (final phi 0.52, breach 0.583)  mean 0.2356
+forget 0.8 draw 16.0: Brier L0 0.351 (final phi 0.57, breach 0.361) L1 0.117 (final phi 0.23, breach 0.562) L2 0.264 (final phi 0.55, breach 0.582)  mean 0.2441
+forget 0.95 draw 16.0: Brier L0 0.410 (final phi 0.63, breach 0.361) L1 0.111 (final phi 0.16, breach 0.562) L2 0.276 (final phi 0.58, breach 0.583)  mean 0.2656

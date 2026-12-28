@@ -50,7 +50,12 @@ def parse_beliefs(text, ids, depth, single, prior):
         r[h] = x[0]
         m[h] = 0.0 if single else x[1]
         a[h] = x[-1] if depth >= 2 else 0.0
-    return Belief(r, m, a, _pct(o.get("confidence", 100)), prior)
+    est = Belief(r, m, a, _pct(o.get("confidence", 100)), prior)
+    if depth >= 2:
+        if "acts" not in o:
+            raise Malformed('"acts" is missing')
+        est.acts = _pct(o["acts"])
+    return est
 
 
 def parse_ranking(text, ids, k):

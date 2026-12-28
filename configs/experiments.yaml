@@ -1,91 +1,83 @@
-# Report seeds: CAGE-4 from 0, CAN-Alloc from 10000. Tuning seeds (1000+, 5000+) never appear here.
-# seeds / seeds_llm: [first, count]. Language-model runs use a prefix of the same seeds, so all comparisons are paired.
+# Protocol v2. Fresh report seeds: CAGE-4 from 200, CAN-Alloc from 20000 (v1 used 0+ and 10000+). Tuning seeds
+# (1000+, 5000+) never appear here. seeds / seeds_llm: [first, count]. Language-model runs use a prefix of the
+# same seeds, so all comparisons are paired. The v1 grid is archive/experiments_v1.yaml, its results are in results/v1.
 experiments:
-  # ---- E1 main comparison and E2 depth ablation
+  # ---- main comparison and depth: none, fixed K=1, fixed K=2, phi fixed at 0.5, adaptive
   - id: A1
     env: alloc
     attackers: [L0, L1, L2]
     budgets: [1]
-    seeds: [10000, 500]
-    seeds_llm: [10000, 60]
+    seeds: [20000, 500]
+    seeds_llm: [20000, 40]
     models: [primary]
-    methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterhyb, oracle0, oracle1, oracle2, direct, llm1, llm2, hybrid]
-  # ---- E4 belief accuracy on identical histories (the policy is fixed; estimators only watch)
+    methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterH, filterA, filterhyb, filterhybA, oracle0, oracle1, oracle2, llm2, llmA, hybridA, llm1, direct, hybrid]
+  # ---- belief and phi accuracy on identical histories (the policy is fixed; estimators only watch)
   - id: C4
     env: cage
     attackers: [official, avoider]
     budgets: [5]
-    seeds: [0, 40]
+    seeds: [200, 40]
     methods: [heuristic]
-    shadow: [filter1, filter2]
+    shadow: [filter1, filter2, filterA]
   - id: C4L
     env: cage
     attackers: [official, avoider]
     budgets: [5]
-    seeds: [0, 20]
+    seeds: [200, 20]
     models: [primary, second, third]
     methods: [heuristic]
-    shadow: [llm2, filter2]
-  # ---- E1 and E2 on CAGE-4
+    shadow: [llmA, filterA]
+  # ---- CAGE-4 outcomes
   - id: C1
     env: cage
     attackers: [official, avoider]
     budgets: [5]
-    seeds: [0, 80]
-    seeds_llm: [0, 30]
+    seeds: [200, 60]
+    seeds_llm: [200, 30]
     models: [primary]
-    methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterhyb, oracle1, oracle2, direct, llm1, llm2, hybrid]
+    methods: [nodecoy, heuristic, filter1, filter2, filterH, filterA, filterhybA, oracle1, oracle2, llm2, llmA]
   - id: C1R        # the official agent with its decoy lookup repaired, nothing else changed
     env: cage
     attackers: [repaired]
     budgets: [5]
-    seeds: [0, 60]
-    methods: [nodecoy, heuristic, filter1, filter2]
-  # ---- E6 other language models
+    seeds: [200, 40]
+    methods: [nodecoy, heuristic, filter1, filter2, filterA]
+  # ---- other language models
   - id: A6
     env: alloc
     attackers: [L2]
     budgets: [1]
-    seeds: [10000, 40]
+    seeds: [20000, 40]
     models: [second, third]
-    methods: [direct, llm1, llm2]
-  # ---- E3 budget
+    methods: [llm2, llmA]
+  # ---- budget
   - id: A3
     env: alloc
     attackers: [L1, L2]
     budgets: [2, 3]
-    seeds: [10000, 500]
-    seeds_llm: [10000, 40]
-    models: [primary]
-    methods: [random, heuristic, eu0, filter1, filter2, filterhyb, oracle0, llm2]
+    seeds: [20000, 500]
+    methods: [random, heuristic, eu0, filter1, filter2, filterH, filterA, filterhybA, oracle0]
   - id: C3
     env: cage
     attackers: [official, avoider]
     budgets: [2, 10]
-    seeds: [0, 30]
-    methods: [random, heuristic, filter2, filterhyb]
-  # ---- E5 degraded sensors: [extra alert loss, extra false-alarm rate per host and step]
+    seeds: [200, 20]
+    methods: [heuristic, filter2, filterA]
+  # ---- degraded sensors: [extra alert loss, extra false-alarm rate per host and step]
   - id: A5
     env: alloc
-    attackers: [L2]
+    attackers: [L1, L2]
     budgets: [1]
     noise: [[0.3, 0.02], [0.6, 0.05]]
-    seeds: [10000, 500]
-    seeds_llm: [10000, 40]
+    seeds: [20000, 500]
+    seeds_llm: [20000, 40]
     models: [primary]
-    methods: [heuristic, eu0, filter1, filter2, filterhyb, llm2]
+    methods: [heuristic, eu0, filter1, filter2, filterH, filterA, filterhybA]
   - id: C5
     env: cage
     attackers: [avoider]
     budgets: [5]
     noise: [[0.3, 0.005], [0.6, 0.01]]
-    seeds: [0, 30]
-    methods: [nodecoy, heuristic, filter2, filterhyb]
-  # ---- E8 how much room deception has once response is good
-  - id: C8
-    env: cage
-    attackers: [official, avoider]
-    budgets: [5]
-    response: [alert, none]
-    seeds: [0, 30]
-    methods: [nodecoy, heuristic, filter2, oracle2]
+    seeds: [200, 20]
+    methods: [nodecoy, heuristic, filter2, filterA]
+  # C8 (response strength) of v1 did not depend on the v2 corrections except for the filter; it is not repeated.

@@ -22,6 +22,7 @@ class Spec:
     depth: int = 0
     score: str = "eu"        # nothing | random | heuristic | eu | direct | hybrid
     deployable: bool = True
+    phi: object = 1.0        # number: fixed; "bayes": inferred by likelihood; "llm": stated by the model
 
     @property
     def uses_llm(self):
@@ -36,10 +37,15 @@ SPECS = {s.name: s for s in [
     Spec("filter1", "Bayes filter, K=1 (B3)", "filter", 1),
     Spec("filter2", "Bayes filter, K=2 (B3)", "filter", 2),
     Spec("filterhyb", "Heuristic + Bayes filter", "filter", 2, "hybrid"),
+    Spec("filterH", "Bayes filter, phi fixed at 0.5", "filter", 2, phi=0.5),
+    Spec("filterA", "Adaptive Bayes DefenderToM", "filter", 2, phi="bayes"),
+    Spec("filterhybA", "Heuristic + adaptive Bayes", "filter", 2, "hybrid", phi="bayes"),
     Spec("direct", "Direct LLM (B4)", score="direct"),
     Spec("llm1", "LLM belief, K=1 (B5)", "llm", 1),
     Spec("llm2", "DefenderToM, K=2 (B6)", "llm", 2),
     Spec("hybrid", "DefenderToM hybrid (B7)", "llm", 2, "hybrid"),
+    Spec("llmA", "Adaptive LLM DefenderToM", "llm", 2, phi="llm"),
+    Spec("hybridA", "Hybrid adaptive DefenderToM", "llm", 2, "hybrid", phi="bayes"),
     Spec("oracle0", "True target distribution (reference)", "oracle", 1, deployable=False),
     Spec("oracle1", "True beliefs, K=1", "oracle", 1, deployable=False),
     Spec("oracle2", "True beliefs, K=2", "oracle", 2, deployable=False),
@@ -56,8 +62,9 @@ class Policy:
         self.single = env == "alloc"
         self.depth = spec.depth
         self.filter = None
-        if spec.source == "filter":
-            self.filter = B.AllocFilter(view, params) if self.single else B.CageFilter(view, W)
+        if spec.source == "filter" or spec.phi == "bayes":      # for a model-based method it only supplies phi
+            a = (cfg["phi_prior"], cfg["phi_forget"])
+            self.filter = B.AllocFilter(view, params, *a) if self.single else B.CageFilter(view, W, *a)
         self.track = B.Tracker(cfg["omega"])
         self.used_belief, self.plan_mode = 0, None
         self.usage = dict(calls=0, cached=0, prompt_tokens=0, completion_tokens=0, latency=0.0, malformed=0, repaired=0, fallback=0)
@@ -147,11 +154,19 @@ class Policy:
             return self.oracle(v)
         return None
 
+    def phi(self):
+        """Weight of the attacker's suspicion in the utility. Fixed depth-2 reasoning is phi = 1."""
+        if self.s.phi == "bayes":
+            return self.filter.act.phi
+        if self.s.phi == "llm":
+            return self.cfg["phi_prior"] if self.track.acts is None else self.track.acts
+        return self.s.phi
+
     def _eu(self, v):
         b = self.belief(v)
         if self.depth > 0 and b is None:          # no valid estimate yet
             return utility(v, None, 0, single=self.single)
-        return utility(v, b, self.depth, self.cfg["phi"], 0.0, self.single)
+        return utility(v, b, self.depth, self.phi(), 0.0, self.single)
 
     def heuristic(self, v):
         """Tuned on tuning seeds only; see configs/protocol.yaml and docs/METHODOLOGY.md."""
