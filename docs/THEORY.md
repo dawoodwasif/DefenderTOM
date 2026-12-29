@@ -90,3 +90,52 @@ If Z_t is a two-state Markov chain that flips with probability h per step, indep
 - **Not long-run optimal.** The epoch rule ignores that a decoy also produces evidence about Z. Example: two epochs, plan B yields 0.01 less now but reveals Z, and plan A reveals nothing. If knowing Z is worth more than 0.01 in epoch 2, the epoch rule is wrong. The plan also changes the attacker's later beliefs.
 - **Better estimates need not improve outcomes.** U_1 and U_2 are themselves estimated. If they are wrong, moving phi towards the truth can lower the realised gain. All results hold for the gain under the defender's own U_1 and U_2; the experiments measure the real one.
 - **Not a full recursive model.** Z is one bit.
+
+---
+*Sections 8 to 10 were added with protocol v4. Sections 0 to 7 are unchanged.*
+
+## 8. What a static policy can and cannot insure against
+
+Let L(pi, q) be the expected episode loss of policy pi in a population with a share q of responsive opponents, L_z(pi) its loss against kind z, and Pi a finite set of static policies (here: fixed phi). Let L*(q) = min over Pi of L(pi, q).
+
+**Theorem 7.**
+(a) L(pi, q) = (1 - q) L_0(pi) + q L_1(pi). For any distribution over populations with mean share m, the average loss equals L(pi, m). Tuning for uniformly weighted populations is the same as tuning at 50%.
+(b) The worst population for a given pi is q = 0 or q = 1. The same holds for the absolute regret L(pi, q) - L*(q) and for the relative regret L(pi, q) / L*(q) - 1 (if L* > 0).
+(c) *Two plans.* Let A be right for Z = 0 and B for Z = 1, with loss r_0 > 0 for playing B when Z = 0 and r_1 > 0 for playing A when Z = 1. Every static policy, randomised ones included, has worst-case regret at least v = r_0 r_1 / (r_0 + r_1). Playing A with probability r_0 / (r_0 + r_1) attains v.
+(d) An adaptive rule that plays B with probability e_0 when Z = 0 and A with probability e_1 when Z = 1 has worst-case regret max(e_0 r_0, e_1 r_1). It beats *every* static policy if and only if this is below v. If its evidence is informative at all (e_0 + e_1 < 1), mixing it with the constant plans gives a rule that does.
+
+*Proof.* (a) Condition on Z; linearity in q. (b) A linear function on [0, 1] is largest at an end point. L* is a minimum of linear functions, hence concave, so L - L* is convex and is largest at an end point. For the ratio, {q : L(pi, q) <= c L*(q)} is the set where the convex function L - c L* is at most 0 (c >= 0), hence an interval; a function with convex sublevel sets is largest at an end point. (c) A static policy plays B with some probability s whatever Z is; its regrets are s r_0 and (1 - s) r_1. Their maximum is smallest where they are equal, at s = r_1 / (r_0 + r_1), with value v. (d) The first two claims are immediate. Static policies are the points of the segment e_0 + e_1 = 1. The equaliser lies strictly inside that segment. If (e_0, e_1) lies below the segment, the triangle spanned by it and the two ends (1, 0), (0, 1) contains points that are smaller than the equaliser in both coordinates. Each is a mixture of the adaptive rule and the constant plans. ∎
+
+**Reading.** Robust tuning moves along the segment: it buys protection against one population with loss in the other. Only information moves a policy below it. How far is an empirical question (experiment E2), and the bar set by v can be low when one of r_0, r_1 is small.
+
+## 9. When the opponent model is itself learned or wrong
+
+Let Û_1, Û_2 be the values the defender computes and suppose |Û_z(A) - U_z(A)| <= eps for every plan and both kinds. Â(x) maximises Û_x, and osc^ is the oscillation of Û_2 - Û_1.
+
+**Theorem 8.** (a) V(phi) - U_phi(Â(phi_hat)) <= 2 eps + |phi_hat - phi| osc^.
+(b) For any fixed phi_0, with c as in Theorem 5,
+    E[G(Â(phi_hat))] - E[G(Â(phi_0))] >= E[R^(c; phi_0)] - E[|phi_hat - c| osc^] - 2 eps,
+where R^ is the regret computed from Û.
+
+*Proof.* (a) U_phi(A(phi)) - U_phi(Â) <= Û_phi(A(phi)) - Û_phi(Â) + 2 eps <= R^(phi; phi_hat) + 2 eps, and Theorem 3(b) applies to Û. (b) For fixed plans A, B: U_c(A) - U_c(B) >= Û_c(A) - Û_c(B) - 2 eps. Take A = Â(phi_hat), B = Â(phi_0), and apply Theorem 5's proof to Û. ∎
+
+**Reading.** Not knowing the opponent's decision rule costs at most 2 eps per epoch on top of the cost of a wrong phi. Adaptation is guaranteed to help only if the value its model promises exceeds 2 eps. The first term says why a better opponent model can be worth more than a better phi; the last says why a promise made by a poor model is not evidence. That is why the diagnostic below scores plans against observed attacks and not against the model.
+
+**Implicit adaptation.** A model that predicts the next target from the history without naming the opponent's kind estimates U_phi directly, with phi the posterior *under the training population*. In a stationary problem with the training population it is therefore as good as explicit adaptation with the same information. The explicit form adds two things: the prior on phi can be changed without retraining, and the hazard of a change can be modelled.
+
+## 10. From one epoch to an episode: what a pilot can predict
+
+Let pi be the policy that plays in the pilot (a fixed phi_0) and pi' the adaptive policy. g_t(H, A) is the expected gain of epoch t, bounded in [0, G_max]. Define the *shadow value*
+    S = sum over t of E_pi[ g_t(H_t, A'_t) - g_t(H_t, A_t) ],
+where A'_t is the plan pi' would choose at the history H_t that pi created. Let kappa_t = P_pi(A'_t differs from A_t) and tau the first epoch in which they differ.
+
+**Theorem 9.** Let J be the expected total gain of an episode.
+(a) If the plans never differ in the pilot (kappa_t = 0 for all t), then J(pi') = J(pi) exactly, over the whole episode.
+(b) In general |J(pi') - J(pi) - S| <= 2 G_max · sum over t of P_pi(tau < t) <= 2 G_max · sum over t of min(1, sum over s < t of kappa_s).
+(c) S is exact for the last epoch and for any single epoch in which pi' replaces pi, and it equals the sum of the one-epoch values of Theorems 4 and 5.
+
+*Proof.* Couple the two processes by using the same random numbers. Up to and including tau they have the same history, so epoch tau contributes the same difference to J(pi') - J(pi) and to S, and earlier epochs contribute zero to both. This gives (a). After tau, each epoch contributes a number in [-G_max, G_max] to either side, so the two differ by at most 2 G_max, which gives the first bound; the second is the union bound. (c) is the definition. ∎
+
+**Estimating S without the simulator.** Attack attempts on host h in epoch t that show up in the defender's sensors, divided by the public probability that an attempt shows up, are unbiased for the attempts made. If attempts within an epoch do not depend on that epoch's own placement (**A3**, true up to decoy hits and value signals inside the epoch), then for additive gains S is estimated by crediting both plans with the weighted attempts on the hosts they cover.
+
+**What is a theorem and what is a prediction.** (a) is a guarantee: no disagreement, no effect. The sign and size of the effect over an episode are *not* guaranteed: the bound in (b) is loose, and long episodes with many disagreements can depart from S. Whether S predicts episode outcomes well enough to be useful is tested in experiment E3.

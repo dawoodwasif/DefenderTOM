@@ -1,0 +1,5 @@
+{
+ "alloc": 0.88,
+ "decept": 2.0,
+ "note": "least-squares slopes through the origin of outcome on diagnostic, development configurations only (results/v4/explore/predict_dev2.jsonl, predict_dev_decept.json)"
+}

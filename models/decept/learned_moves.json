@@ -1,0 +1,50 @@
+{
+ "features": [
+  "closer",
+  "farther",
+  "decoy",
+  "decoy and closer",
+  "goal"
+ ],
+ "agents": {
+  "shortest": {
+   "w": [
+    3.8791,
+    -1.8076,
+    -0.1455,
+    0.0673,
+    0.6484
+   ],
+   "moves": 992,
+   "train_loss": 0.0798,
+   "validation_loss": 0.0475,
+   "uniform_loss": 0.9188
+  },
+  "random": {
+   "w": [
+    0.0532,
+    0.0597,
+    0.0047,
+    0.1021,
+    -0.0911
+   ],
+   "moves": 2263,
+   "train_loss": 0.9217,
+   "validation_loss": 0.8985,
+   "uniform_loss": 0.8985
+  },
+  "stealthy": {
+   "w": [
+    3.1825,
+    -1.597,
+    -4.9389,
+    -2.6217,
+    0.7969
+   ],
+   "moves": 1555,
+   "train_loss": 0.1619,
+   "validation_loss": 0.1566,
+   "uniform_loss": 0.9404
+  }
+ }
+}
