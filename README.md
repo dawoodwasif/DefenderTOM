@@ -6,7 +6,12 @@ This is protocol v4: when is it worth learning whether an attacker acts on its s
 
 ## Run it on Windows (PowerShell 5.1)
 
-Unzip to a short path such as `C:\dtom`, open *Anaconda PowerShell Prompt*, and run the lines one at a time.
+Open *Anaconda PowerShell Prompt* and run the lines one at a time. Get the code from GitHub (or unzip the project so that this README is at `C:\dtom\defendertom\README.md`):
+```powershell
+mkdir C:\dtom
+cd C:\dtom
+git clone -c core.longpaths=true --branch esorics-2027 --single-branch https://github.com/dawoodwasif/DefenderTOM.git defendertom
+```
 
 **1. Create the environment**
 ```powershell
