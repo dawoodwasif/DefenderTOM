@@ -1,6 +1,10 @@
 """Write docs/RESULTS_V3.md: fixed text plus tables filled from the confirmatory result files."""
+import sys
+from pathlib import Path
+
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dtom.adapt.analysis import AN
 from dtom.adapt.figures import NICE
 
