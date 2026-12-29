@@ -1,0 +1,9 @@
+{
+ "utility": 0.005079503855982911,
+ "games": 211.46875,
+ "undecided": 0.60625,
+ "deployed": 0.31124999999999997,
+ "harmful_deployed": 0.1285714285714286,
+ "beneficial_deployed": 0.8285714285714286,
+ "worse_share_of_deployments": 0.13253012048192772
+}
