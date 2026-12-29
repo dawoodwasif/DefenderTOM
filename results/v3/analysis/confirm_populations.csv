@@ -1501,13 +1501,13 @@ YAWNING TITAN diamond4_Red_Blue,phi=0.5,,-40.12,2.323125602031468,,diamond4_Red_
 YAWNING TITAN diamond4_Red_Blue,phi=1.0,,-39.585,2.5871666027047335,,diamond4_Red_Blue
 YAWNING TITAN diamond4_Red_Blue,tuned,,-40.12,2.323125602031468,,diamond4_Red_Blue
 YAWNING TITAN diamond4_Red_Blue,v2,,-37.115,2.273953207732027,,diamond4_Red_Blue
-CAGE-4 native,adaptive,,-164.07894736842104,8.206906640934324,,official
-CAGE-4 native,adaptive,,-277.27027027027026,20.473620640108777,,avoider
-CAGE-4 native,global,,-162.1315789473684,9.056890765883034,,official
-CAGE-4 native,global,,-276.27027027027026,19.998823112845212,,avoider
-CAGE-4 native,none,,-147.78947368421052,6.292102333132161,,official
-CAGE-4 native,none,,-288.1621621621622,25.881182466729495,,avoider
-CAGE-4 native,phi=0.5,,-160.07894736842104,8.439255087274597,,official
-CAGE-4 native,phi=0.5,,-289.7027027027027,22.799355427406333,,avoider
-CAGE-4 native,tuned,,-154.3684210526316,6.678282785028026,,official
-CAGE-4 native,tuned,,-294.8918918918919,27.095614922413176,,avoider
+CAGE-4 native,adaptive,,-162.8,3.9219329148960114,,official
+CAGE-4 native,adaptive,,-295.325,9.940339461914288,,avoider
+CAGE-4 native,global,,-165.78,4.1647790967376785,,official
+CAGE-4 native,global,,-293.955,10.150459299705352,,avoider
+CAGE-4 native,none,,-156.4,2.9593731510636134,,official
+CAGE-4 native,none,,-278.825,9.65210534354107,,avoider
+CAGE-4 native,phi=0.5,,-162.49,3.886919114286407,,official
+CAGE-4 native,phi=0.5,,-300.28,10.394176374901612,,avoider
+CAGE-4 native,tuned,,-169.475,5.383120545654278,,official
+CAGE-4 native,tuned,,-298.97,10.743482095563264,,avoider

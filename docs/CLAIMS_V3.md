@@ -24,6 +24,6 @@
 4. Two opponent types and one bit of responsiveness. Partial responsiveness is covered only by the gradual schedule.
 5. In 1-decoy games the public-rules beliefs are *worse* than the rough filter for every method; with the best belief source for each, the adaptive gain is 0.7%.
 6. The heuristic wins when decoys are rarely noticed (2.5%) and when alerts are very clear and beliefs rough (9%).
-7. CAGE-4 is underpowered for effects below roughly 6% and has shown nothing in three protocols.
+7. CAGE-4 is underpowered for effects below about 6.6% and has shown no gain from depth in three protocols. In v3 the arm without any decoys even had the best mean score (5.3% better than adaptive, interval -1.1 to 11.4%). With our budget and response playbook CAGE-4 is not evidence that decoys help, and the paper must say so.
 8. The one-epoch theory ignores that decoys also generate evidence. Planning for information is open.
 9. The avoider in CAGE-4 and the responsiveness schedules are ours.

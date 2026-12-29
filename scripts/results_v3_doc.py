@@ -26,10 +26,11 @@ for nat, name in ((True, "**Native settings**"), (False, "**Extensions (ours)**"
     rows.append(f"| {name} | | | | | | | |")
     for r in P[P.native == nat].sort_values("adv", ascending=False).itertuples():
         g = lambda d: f"{100 * d[(r.environment, r.condition)]:+.1f}" if (r.environment, r.condition) in d.index else ""  # noqa: E731,B023
-        rows.append(f"| {r.environment}: {NICE.get(r.condition, r.condition)} | {r.n} | {r.against.split('=')[-1].rstrip(')')} | {100 * r.adv:+.1f} [{100 * r.adv_lo:.1f}, {100 * r.adv_hi:.1f}] | {r.p_holm:.3f} | {g(side['h'])} | {g(side['z'])} | {r.verdict} |")
+        rows.append(f"| {r.environment}: {NICE.get(r.condition, r.condition)} | {r.n} | {r.against.split('=')[-1].rstrip(')')} | {100 * r.adv:+.1f} [{100 * r.adv_lo:.1f}, {100 * r.adv_hi:.1f}] | {"<0.001" if r.p_holm < .001 else f"{r.p_holm:.3f}"} | {g(side['h'])} | {g(side['z'])} | {r.verdict} |")
 n = P.verdict.value_counts()
 S = "\n".join(f"| {NICE[r.condition.split(':')[0]]} | {100 * r.qt:.0f}% | {100 * r.qd:.0f}% | {r.against.split(' ')[0].replace('phi=', '')} | {100 * r.adv:+.1f} [{100 * r.adv_lo:.1f}, {100 * r.adv_hi:.1f}] |" for r in t[t.family == "Shift"].itertuples())
 cage = P[P.environment == "CAGE-4"].iloc[0]
+none = t[(t.environment == "CAGE-4") & (t.family == "No decoys")].iloc[0]
 kfix = t[(t.environment == "CAGE-4") & (t.family == "Hedge control")].iloc[0]
 text = f"""# Stage 2: confirmatory results (protocol v3)
 
@@ -63,7 +64,7 @@ Percentages are the share of responsive opponents. Both methods were tuned on th
 - **Against the tuned heuristic:** better by 3.4% (one decoy), 5.9% (two), 8.6% (long), 22.7% (always noticed), 16.8% (lost alerts). Worse by 2.5% when decoys are rarely noticed and by 9.0% with clear alerts and rough beliefs.
 - **Against the v2 estimator:** equal or slightly worse. The switching filter is not an improvement in stationary games.
 - **GT-Engage** has a published payoff that hardly depends on phi. **DECEPT-RL** decides most of its value before phi can be learned: the truth at the start is worth 0.9%, the truth after two moves nothing. **YAWNING TITAN** with red first is mixed by network (+2.0, -12.8, +8.9%) and does not separate from zero; with blue first every policy is perfect.
-- **CAGE-4:** {100 * cage.adv:+.1f}% [{100 * cage.adv_lo:.1f}, {100 * cage.adv_hi:.1f}] against the tuned phi = 1.0 and {100 * kfix.adv:+.1f}% [{100 * kfix.adv_lo:.1f}, {100 * kfix.adv_hi:.1f}] against phi = 0.5, {cage.n} seeds. Smallest effect detectable with 80% power: {100 * cage.mde:.1f}%.
+- **CAGE-4:** {100 * cage.adv:+.1f}% [{100 * cage.adv_lo:.1f}, {100 * cage.adv_hi:.1f}] against the tuned phi = 1.0 and {100 * kfix.adv:+.1f}% [{100 * kfix.adv_lo:.1f}, {100 * kfix.adv_hi:.1f}] against phi = 0.5, {cage.n} seeds. Smallest effect detectable with 80% power: {100 * cage.mde:.1f}%. **Placing no decoys at all has the best mean score** ({none.baseline:.1f} against {none.adaptive:.1f} for adaptive; adaptive {100 * none.adv:+.1f}% [{100 * none.adv_lo:.1f}, {100 * none.adv_hi:.1f}], not significant). In this setup we cannot show that decoys help on CAGE-4, whichever policy places them.
 - **Cost:** updating phi adds no measurable time in any environment except YAWNING TITAN (52 against 43 ms per episode).
 
 A planner told Z is not a strict upper limit. It plans one epoch at a time, and the adaptive method is occasionally level with or slightly ahead of it.

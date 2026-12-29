@@ -10,8 +10,8 @@ The protocol was frozen (tag `protocol-v3-frozen`) before any of these seeds was
 |---|---|---|---|---|---|---|---|
 | **Native settings** | | | | | | | |
 | CAN-Alloc: 2 decoys | 1000 | 0.3 | +4.5 [3.0, 6.1] | 0.000 | +7.4 | +7.0 | **better** |
+| CAGE-4: native | 200 | 1.0 | +2.2 [-2.4, 7.0] | 1.000 | +1.0 |  | cannot tell |
 | CAN-Alloc: 1 decoy | 1000 | 0.4 | +1.9 [1.0, 2.8] | 0.001 | +2.3 | +3.2 | better, below the size that matters |
-| CAGE-4: native | 37 | 1.0 | +1.7 [-6.4, 10.0] | 1.000 | +1.9 |  | cannot tell |
 | CAN-Alloc: 1 decoy, rough beliefs | 1000 | 0.4 | +0.6 [0.3, 1.0] | 0.003 | +0.7 | +1.7 | better, below the size that matters |
 | YAWNING TITAN: blue first (3 networks) | 50 | 0.1 | +0.0 [0.0, 0.0] | 1.000 | +0.0 |  | no difference |
 | CAN-Alloc: 3 decoys | 1000 | 0.0 | +0.0 [0.0, 0.0] | 1.000 | +0.0 | +0.0 | no difference |
@@ -33,6 +33,8 @@ The protocol was frozen (tag `protocol-v3-frozen`) before any of these seeds was
 
 "Knowing Z" is the advantage of a planner told the opponent type. The size that matters was set in advance: 2% (CAN-Alloc, DECEPT-RL), 1% (GT-Engage), 5% (YAWNING TITAN, CAGE-4). Opponents are half responsive, half not, where the environment has both kinds.
 
+**Predictions made before the run.** P1 (a gain in five named conditions): all five hold. P2 (gain under a shifted population): holds above 2% in three of four cases. P3 (no effect with three decoys, GT-Engage, YAWNING TITAN with blue first): holds. P4 listed conditions without a prediction; "one change" and "gradual change" turned out as gains there, and the two harms are there as well.
+
 ## Deployed against a different population than tuned for
 
 | CAN-Alloc | Tuned at | Deployed at | Tuned phi | Advantage, % |
@@ -52,11 +54,11 @@ Percentages are the share of responsive opponents. Both methods were tuned on th
 - **Against the tuned heuristic:** better by 3.4% (one decoy), 5.9% (two), 8.6% (long), 22.7% (always noticed), 16.8% (lost alerts). Worse by 2.5% when decoys are rarely noticed and by 9.0% with clear alerts and rough beliefs.
 - **Against the v2 estimator:** equal or slightly worse. The switching filter is not an improvement in stationary games.
 - **GT-Engage** has a published payoff that hardly depends on phi. **DECEPT-RL** decides most of its value before phi can be learned: the truth at the start is worth 0.9%, the truth after two moves nothing. **YAWNING TITAN** with red first is mixed by network (+2.0, -12.8, +8.9%) and does not separate from zero; with blue first every policy is perfect.
-- **CAGE-4:** +1.7% [-6.4, 10.0] against the tuned phi = 1.0 and +1.9% [-3.1, 7.8] against phi = 0.5, 37 seeds. Smallest effect detectable with 80% power: 11.8%.
+- **CAGE-4:** +2.2% [-2.4, 7.0] against the tuned phi = 1.0 and +1.0% [-1.1, 3.2] against phi = 0.5, 200 seeds. Smallest effect detectable with 80% power: 6.6%.
 - **Cost:** updating phi adds no measurable time in any environment except YAWNING TITAN (52 against 43 ms per episode).
 
 A planner told Z is not a strict upper limit. It plans one epoch at a time, and the adaptive method is occasionally level with or slightly ahead of it.
 
 ## How the run was handled
 
-CAN-Alloc, GT-Engage and YAWNING TITAN finished first and were read while DECEPT-RL and CAGE-4 were still running. Nothing in the protocol, the method or the analysis rules was changed after that. The Holm correction covers all primary, hedge-control and shift tests together and was recomputed when the last episode was in.
+CAN-Alloc, GT-Engage and YAWNING TITAN finished first and were read while DECEPT-RL and CAGE-4 were still running. Nothing in the protocol, the method or the analysis rules was changed after that. P-values are Holm-corrected within each family (20 primary tests; 4 shift tests; the hedge, heuristic and any-source comparisons separately) and were recomputed when the last episode was in.
