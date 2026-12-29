@@ -2,9 +2,9 @@
 
 ## Strongest defensible claims
 
-1. **Learning whether an opponent acts on suspicion can beat every fixed policy, including the best one tuned for the condition.** Confirmed on new seeds in 7 of 14 CAN-Alloc conditions at or above the pre-set 2% (3.2 to 11.7% fewer expected breaches), among them the native game with two decoys (4.5% [3.0, 6.1]). It also beats phi = 0.5 there by 7.4% and the tuned heuristic by 5.9%.
+1. **Learning whether an opponent acts on suspicion can beat the best fixed policy found by tuning for that very condition.** Confirmed on new seeds in 7 of 14 CAN-Alloc conditions at or above the pre-set 2% (3.2 to 11.7% fewer expected breaches), among them the native game with two decoys (4.5% [3.0, 6.1]). It also beats phi = 0.5 there by 7.4% and the tuned heuristic by 5.9%.
 2. **Its main value is robustness.** A fixed phi tuned for the wrong population costs 11.8% and 20.4% with two decoys, against the adaptive method tuned on the same wrong data. The price is about 3 to 4% when no opponent is responsive and the fixed policy was tuned for few or none.
-3. **We can say in advance where it cannot help,** and the experiments agree: when the plans coincide for every phi (three decoys, GT-Engage: zero or below 0.01%), when the decisions that matter come before the evidence (DECEPT-RL: even the truth after two moves is worth nothing), and when suspicion rarely arises.
+3. **We can say where it cannot help and why,** and the experiments agree: when the plans coincide for every phi (three decoys, GT-Engage: zero or below 0.01%), when the decisions that matter come before the evidence (DECEPT-RL: even the truth after two moves is worth nothing), and when suspicion rarely arises.
 4. **It can hurt, for a reason the theory names.** With a crude opponent model and very clear alerts the adaptive method was 8.6% *worse* than the best fixed phi: confident, miscalibrated inference (Theorem 5). In DECEPT-RL with costly decoys it was 3.1% worse than the tuned phi = 0.9, though 9.2% better than phi = 0.5.
 5. **The theory is exact for one epoch:** posterior weighting is optimal, the loss from a wrong phi is a Bregman divergence bounded by |phi_hat - phi| times the spread of U_2 - U_1, learning has positive value exactly when evidence can cross a decision boundary, and calibration is enough to guarantee no harm.
 

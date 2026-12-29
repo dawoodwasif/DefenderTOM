@@ -21,12 +21,18 @@ def verdict(r):
 
 MPE = {"CAN-Alloc": .02, "DECEPT-RL": .02, "GT-Engage": .01, "YAWNING TITAN": .05, "CAGE-4": .05}
 P = P.assign(mpe=P.environment.map(MPE)); P["verdict"] = [verdict(r) for r in P.itertuples()]
+
+
+def pv(p):
+    return "<0.001" if p < .001 else f"{p:.3f}"
+
+
 rows = []
 for nat, name in ((True, "**Native settings**"), (False, "**Extensions (ours)**")):
     rows.append(f"| {name} | | | | | | | |")
     for r in P[P.native == nat].sort_values("adv", ascending=False).itertuples():
         g = lambda d: f"{100 * d[(r.environment, r.condition)]:+.1f}" if (r.environment, r.condition) in d.index else ""  # noqa: E731,B023
-        rows.append(f"| {r.environment}: {NICE.get(r.condition, r.condition)} | {r.n} | {r.against.split('=')[-1].rstrip(')')} | {100 * r.adv:+.1f} [{100 * r.adv_lo:.1f}, {100 * r.adv_hi:.1f}] | {"<0.001" if r.p_holm < .001 else f"{r.p_holm:.3f}"} | {g(side['h'])} | {g(side['z'])} | {r.verdict} |")
+        rows.append(f"| {r.environment}: {NICE.get(r.condition, r.condition)} | {r.n} | {r.against.split('=')[-1].rstrip(')')} | {100 * r.adv:+.1f} [{100 * r.adv_lo:.1f}, {100 * r.adv_hi:.1f}] | {pv(r.p_holm)} | {g(side['h'])} | {g(side['z'])} | {r.verdict} |")
 n = P.verdict.value_counts()
 S = "\n".join(f"| {NICE[r.condition.split(':')[0]]} | {100 * r.qt:.0f}% | {100 * r.qd:.0f}% | {r.against.split(' ')[0].replace('phi=', '')} | {100 * r.adv:+.1f} [{100 * r.adv_lo:.1f}, {100 * r.adv_hi:.1f}] |" for r in t[t.family == "Shift"].itertuples())
 cage = P[P.environment == "CAGE-4"].iloc[0]
@@ -47,6 +53,8 @@ The protocol was frozen (tag `protocol-v3-frozen`) before any of these seeds was
 "Knowing Z" is the advantage of a planner told the opponent type. The size that matters was set in advance: 2% (CAN-Alloc, DECEPT-RL), 1% (GT-Engage), 5% (YAWNING TITAN, CAGE-4). Opponents are half responsive, half not, where the environment has both kinds.
 
 **Predictions made before the run.** P1 (a gain in five named conditions): all five hold. P2 (gain under a shifted population): holds above 2% in three of four cases. P3 (no effect with three decoys, GT-Engage, YAWNING TITAN with blue first): holds. P4 listed conditions without a prediction; "one change" and "gradual change" turned out as gains there, and the two harms are there as well.
+
+**Check, not a test:** even the best of the 11 fixed values picked in hindsight on the confirmatory seeds stays behind the adaptive method, by 4.5% (two decoys), 2.8% (long), 11.7% (always noticed) and 4.9% (lost alerts). The gain is not caused by an unlucky tuning choice.
 
 ## Deployed against a different population than tuned for
 
