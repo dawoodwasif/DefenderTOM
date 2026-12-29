@@ -4,6 +4,8 @@ networkx==3.4.2
 gymnasium==1.0.0
 stable-baselines3==2.4.0
 torch==2.5.1
-scipy
+scipy<1.16
+numba==0.60.0
+pandas>=2.0,<3
 pyyaml
 pytest

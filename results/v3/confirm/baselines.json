@@ -1,0 +1,247 @@
+{
+ "alloc": {
+  "native-B1": {
+   "condition": "phi=0.4",
+   "any_source": [
+    "filter",
+    "phi=0.4"
+   ],
+   "adaptive_source": "filter",
+   "shift": {
+    "0.0": {
+     "fixed": "phi=0.0",
+     "adaptive": "adaptive prior=0.1"
+    },
+    "0.1": {
+     "fixed": "phi=0.3",
+     "adaptive": "adaptive prior=0.1"
+    },
+    "0.25": {
+     "fixed": "phi=0.4",
+     "adaptive": "adaptive prior=0.1"
+    },
+    "0.5": {
+     "fixed": "phi=0.4",
+     "adaptive": "adaptive prior=0.5"
+    },
+    "0.75": {
+     "fixed": "phi=0.4",
+     "adaptive": "adaptive prior=0.5"
+    },
+    "0.9": {
+     "fixed": "phi=0.4",
+     "adaptive": "adaptive prior=0.5"
+    },
+    "1.0": {
+     "fixed": "phi=0.8",
+     "adaptive": "adaptive prior=0.5"
+    }
+   }
+  },
+  "native-B2": {
+   "condition": "phi=0.3",
+   "any_source": [
+    "rules",
+    "phi=0.3"
+   ],
+   "adaptive_source": "rules",
+   "shift": {
+    "0.0": {
+     "fixed": "phi=0.1",
+     "adaptive": "adaptive prior=0.05"
+    },
+    "0.1": {
+     "fixed": "phi=0.2",
+     "adaptive": "adaptive prior=0.05"
+    },
+    "0.25": {
+     "fixed": "phi=0.2",
+     "adaptive": "adaptive prior=0.05"
+    },
+    "0.5": {
+     "fixed": "phi=0.3",
+     "adaptive": "adaptive prior=0.1"
+    },
+    "0.75": {
+     "fixed": "phi=0.5",
+     "adaptive": "adaptive prior=0.75"
+    },
+    "0.9": {
+     "fixed": "phi=0.8",
+     "adaptive": "adaptive prior=0.75"
+    },
+    "1.0": {
+     "fixed": "phi=0.8",
+     "adaptive": "adaptive prior=0.9"
+    }
+   }
+  },
+  "native-B3": {
+   "condition": "phi=0.0"
+  },
+  "native-B1-filter": {
+   "condition": "phi=0.4"
+  },
+  "native-B2-filter": {
+   "condition": "phi=0.0"
+  },
+  "long-B2": {
+   "condition": "phi=0.4",
+   "any_source": [
+    "rules",
+    "phi=0.4"
+   ],
+   "adaptive_source": "rules"
+  },
+  "notice-B2": {
+   "condition": "phi=0.3",
+   "any_source": [
+    "rules",
+    "phi=0.3"
+   ],
+   "adaptive_source": "rules"
+  },
+  "lost-alerts-B2": {
+   "condition": "phi=0.3",
+   "any_source": [
+    "rules",
+    "phi=0.3"
+   ],
+   "adaptive_source": "rules"
+  },
+  "one-change-B2": {
+   "condition": "phi=0.3"
+  },
+  "random-long-B2": {
+   "condition": "phi=0.6"
+  },
+  "gradual-B2": {
+   "condition": "phi=0.3"
+  },
+  "multiple-B1": {
+   "condition": "phi=0.3"
+  },
+  "rare-notice-B1": {
+   "condition": "phi=0.3",
+   "any_source": [
+    "filter",
+    "phi=0.0"
+   ],
+   "adaptive_source": "filter"
+  },
+  "clear-filter-B2": {
+   "condition": "phi=0.0"
+  }
+ },
+ "decept": {
+  "env": 0.9,
+  "conditions": {
+   "native": 0.9,
+   "cost 0.05": 0.7,
+   "cost 0.5": 0.9,
+   "cost 1.0": 0.9,
+   "horizon 10": 0.9
+  }
+ },
+ "gte": {
+  "env": 1.0,
+  "conditions": {
+   "native": 1.0
+  }
+ },
+ "yt": {
+  "env": 0.1,
+  "conditions": {
+   "native": 0.1
+  }
+ },
+ "cage": {
+  "env": 1.0,
+  "conditions": {
+   "native": 1.0
+  }
+ },
+ "alloc_env": 0.4,
+ "global": 0.2,
+ "relative_regret": {
+  "alloc": {
+   "0.0": 0.05495,
+   "0.1": 0.02177,
+   "0.2": 0.01289,
+   "0.3": 0.0085,
+   "0.4": 0.00787,
+   "0.5": 0.01802,
+   "0.6": 0.02789,
+   "0.7": 0.03597,
+   "0.8": 0.04442,
+   "0.9": 0.05806,
+   "1.0": 0.06966
+  },
+  "decept": {
+   "0.0": 0.03049,
+   "0.1": 0.01853,
+   "0.2": 0.01795,
+   "0.3": 0.03075,
+   "0.4": 0.00668,
+   "0.5": 0.00627,
+   "0.6": 0.00361,
+   "0.7": 0.00084,
+   "0.8": 0.00013,
+   "0.9": 0.0,
+   "1.0": 0.00348
+  },
+  "gte": {
+   "0.0": 3e-05,
+   "0.1": 5e-05,
+   "0.2": 4e-05,
+   "0.3": 2e-05,
+   "0.4": 2e-05,
+   "0.5": 4e-05,
+   "0.6": 4e-05,
+   "0.7": 4e-05,
+   "0.8": 4e-05,
+   "0.9": 2e-05,
+   "1.0": 0.0
+  },
+  "yt": {
+   "0.0": 0.00277,
+   "0.1": 0.0,
+   "0.2": 0.00295,
+   "0.3": 0.00295,
+   "0.4": 0.01057,
+   "0.5": 0.10969,
+   "0.6": 0.12043,
+   "0.7": 0.20067,
+   "0.8": 0.34016,
+   "0.9": 0.50791,
+   "1.0": 0.50791
+  },
+  "cage": {
+   "0.0": 0.0058,
+   "0.1": 0.00488,
+   "0.2": 0.00395,
+   "0.3": 0.01316,
+   "0.4": 0.03253,
+   "0.5": 0.05189,
+   "0.6": 0.04571,
+   "0.7": 0.03953,
+   "0.8": 0.02915,
+   "0.9": 0.01458,
+   "1.0": 0.0
+  },
+  "mean": {
+   "0.0": 0.01881,
+   "0.1": 0.00905,
+   "0.2": 0.00755,
+   "0.3": 0.01108,
+   "0.4": 0.01153,
+   "0.5": 0.03718,
+   "0.6": 0.03954,
+   "0.7": 0.05541,
+   "0.8": 0.08278,
+   "0.9": 0.11611,
+   "1.0": 0.11621
+  }
+ },
+ "protocol": "3852c58c0b2134d7"
+}

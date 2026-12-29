@@ -2,7 +2,7 @@
 
 Does modelling what an attacker believes improve where a defender puts its decoys, and can the defender tell from what it sees whether that modelling is worth it?
 
-This is protocol v2 (adaptive depth, three external public environments). The non-LLM experiments are finished and shipped in `results/nonllm` and `results/v2`. Version 1 is untouched in `archive/`. You run the language-model stage. **No GPU is needed**: the models run on the ARC gateway, and your machine only runs the simulator.
+This is protocol v3: is inferring the attacker's responsiveness worth more than the best fixed hedge? Start with `docs/RESULTS_V3.md` and `docs/CLAIMS_V3.md`. All non-LLM experiments are finished and shipped (`results/v3`, and unchanged `results/v2` and `results/nonllm`). Version 1 is untouched in `archive/`. You run the language-model stage. **No GPU is needed**: the models run on the ARC gateway, and your machine only runs the simulator.
 
 ## Run it on Windows (PowerShell 5.1)
 
@@ -48,21 +48,28 @@ python run_all.py --stage estimate --latency 20
 ```
 The first job uses real calls. Replace 20 with the seconds per call you saw in step 5.
 
-**7. Run the language-model experiments** (about 17,400 calls, `docs/STATUS.md`)
+**7. Run the language-model experiments** (16,420 calls at most, about 14 h; `docs/STATUS.md`)
+
+Open three windows (each: `cd C:\dtom\defendertom`, `conda activate dtom`) and run one model in each, so that the models' separate limits add up:
 ```powershell
-python run_all.py --stage llm --resume
+# window 1, primary model, about 13.6 h
+python run_all.py --stage llm --resume --exp A1 --model primary --workers 8
+python run_all.py --stage llm --resume --exp A7 --model primary --workers 8
 python scripts/fetch_external.py gt_engage
 python run_external.py --env gte --stage llm --workers 8
-```
-The second line downloads the public GT-Engage code (not in this ZIP because of its licence). Stop with Ctrl+C at any time and give the same command to continue. Finished episodes are never repeated, and answered requests are served from the cache.
-
-To use the three models' separate limits, open three windows and run one model in each:
-```powershell
 python run_all.py --stage llm --resume --model primary --workers 8
+```
+```powershell
+# window 2, about 2 h
 python run_all.py --stage llm --resume --model second --workers 4
+```
+```powershell
+# window 3, about 2 h
 python run_all.py --stage llm --resume --model third --workers 4
 ```
-Start GT-Engage after the primary model has finished, since it uses the same model. ARC allows 10 requests at a time per model and 20 per user, so keep the total at 20 or below. Turn off sleep in Windows power settings.
+The third line of window 1 downloads the public GT-Engage code (not in this ZIP because of its licence). Stop with Ctrl+C at any time and give the same command to continue. Finished episodes are never repeated, and answered requests are served from the cache.
+
+ARC allows 10 requests at a time per model and 20 per user, so keep the total at 20 or below. Turn off sleep in Windows power settings.
 
 **8. Statistics, figures and tables** (works at any point, also with partial results)
 ```powershell
@@ -72,7 +79,19 @@ Everything lands in `results\analysis`: `comparisons.csv` (paired tests), `means
 
 ## If time runs short
 
-Run in this order and stop where you must: `--exp A1`, then GT-Engage, then `--exp C4L`, `--exp A6`, `--exp C1`. A1 decides adaptive against fixed depth. GT-Engage scores second-order beliefs against an attacker's own numbers in an environment we did not build. C1 comes last: `docs/RESULTS.md` shows why CAGE-4 outcomes will probably not separate the methods.
+Window 1 is already in order of importance: A1 and A7 (adaptive against fixed depth), then GT-Engage (second-order beliefs scored against an attacker's own numbers), then C4L. Stop where you must.
+
+## Repeat protocol v3 (optional, results are shipped)
+
+```powershell
+python -m pytest -q tests/test_adapt.py tests/test_theory.py
+python -m dtom.adapt.confirm alloc
+python -m dtom.adapt.analysis confirm
+python -m dtom.adapt.tables
+python -m dtom.adapt.figures
+python scripts/results_v3_doc.py
+```
+`confirm` skips finished cells, so with the shipped files it returns at once. To rerun from nothing, move `results/v3/confirm/alloc` away first (about 20 min). DECEPT-RL (`confirm decept`), GT-Engage (`gte`) and YAWNING TITAN (`yt`) need the environments below. The exploratory sweep is `python -m dtom.adapt.explore`.
 
 ## Repeat the external experiments (optional, results are shipped)
 
@@ -107,9 +126,10 @@ YAWNING TITAN needs gym 0.21 and old packaging tools; the install order is at th
 | `dtom/ext/`, `run_external.py` | Adapters, planners and runner for GT-Engage, DECEPT-RL and YAWNING TITAN |
 | `envs/`, `scripts/fetch_external.py` | Their Python environments and pinned downloads |
 | `scripts/run_keep.py` | Published CAGE-4 defender KEEP as an outside reference |
+| `dtom/adapt/` | Protocol v3: estimators, fast CAN-Alloc, both stages, analysis, figures, tables |
 | `dtom/llm/` | Client, cache, rate limit, prompts, output validation |
 | `configs/` | Protocol, experiments, models, analysis plan |
-| `docs/` | Start with `RESULTS.md`; then `ADAPTIVE_DEPTH.md` (derivation), `EXTERNAL_ENVIRONMENTS.md`, `METHODOLOGY.md`, `PAPER_OUTLINE.md`, `DEVIATIONS.md`, `STATUS.md` |
+| `docs/` | Start with `RESULTS_V3.md` and `CLAIMS_V3.md`; then `V3_EXPLORATORY.md`, `PROTOCOL_V3.md`, `THEORY.md` (proofs), `RESULTS.md` (v2), `ADAPTIVE_DEPTH.md` (v2 derivation), `EXTERNAL_ENVIRONMENTS.md`, `METHODOLOGY.md`, `PAPER_OUTLINE.md`, `DEVIATIONS.md`, `STATUS.md` |
 | `third_party/cage-challenge-4` | Official simulator, commit 8c3c50c, MIT/CC0, unmodified |
 
 Repeat the tuning with `python scripts/tune.py`, `scripts/tune_filter.py` and `scripts/tune_phi.py cage`.

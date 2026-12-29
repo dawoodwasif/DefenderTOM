@@ -1,6 +1,6 @@
 # Protocol v2. Fresh report seeds: CAGE-4 from 200, CAN-Alloc from 20000 (v1 used 0+ and 10000+). Tuning seeds
 # (1000+, 5000+) never appear here. seeds / seeds_llm: [first, count]. Language-model runs use a prefix of the
-# same seeds, so all comparisons are paired. The v1 grid is archive/experiments_v1.yaml, its results are in results/v1.
+# same seeds, so all comparisons are paired. The grid before the v3 change is archive/experiments_v2.yaml. The v1 grid is archive/experiments_v1.yaml, its results are in results/v1.
 experiments:
   # ---- main comparison and depth: none, fixed K=1, fixed K=2, phi fixed at 0.5, adaptive
   - id: A1
@@ -8,9 +8,18 @@ experiments:
     attackers: [L0, L1, L2]
     budgets: [1]
     seeds: [20000, 500]
-    seeds_llm: [20000, 40]
+    seeds_llm: [20000, 30]
     models: [primary]
     methods: [nodecoy, random, heuristic, eu0, filter1, filter2, filterH, filterA, filterhyb, filterhybA, oracle0, oracle1, oracle2, llm2, llmA, hybridA, llm1, direct, hybrid]
+  # ---- added with protocol v3, before any language-model call: two decoys, where phi changes decisions most
+  - id: A7
+    env: alloc
+    attackers: [L1, L2]
+    budgets: [2]
+    seeds: [20000, 500]
+    seeds_llm: [20000, 30]
+    models: [primary]
+    methods: [nodecoy, heuristic, eu0, filter1, filter2, filterH, filterA, filterhybA, oracle0, oracle1, oracle2, llm2, llmA, hybridA, llm1, direct]
   # ---- belief and phi accuracy on identical histories (the policy is fixed; estimators only watch)
   - id: C4
     env: cage
@@ -35,7 +44,7 @@ experiments:
     seeds: [200, 60]
     seeds_llm: [200, 30]
     models: [primary]
-    methods: [nodecoy, heuristic, filter1, filter2, filterH, filterA, filterhybA, oracle1, oracle2, llm2, llmA]
+    methods: [nodecoy, heuristic, filter1, filter2, filterH, filterA, filterhybA, oracle1, oracle2]
   - id: C1R        # the official agent with its decoy lookup repaired, nothing else changed
     env: cage
     attackers: [repaired]

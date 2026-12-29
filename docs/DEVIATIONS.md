@@ -31,3 +31,14 @@ Changes from v1, all made before any v2 report seed was run (tag `protocol-v2-fr
 Made while developing the phi estimator, on tuning seeds only: (1) separate awareness under M1, (2) averaging over attacker activity and targeting style. Both were added because the first version was wrong in a visible way (phi = 0.99 for every CAGE-4 attacker, phi below 0.3 for the CAN-Alloc attacker that does act on suspicion).
 
 After the freeze, no protocol file was changed. The external runner first failed to save the 1,200 adaptive YAWNING TITAN episodes because of a number format; the save was fixed and the same episodes were run. The regret summary and the phi-prior sensitivity were added after seeing results and are marked descriptive.
+
+# Protocol v3 (29 December 2026)
+
+v2 is unchanged: same results in `results/v2` and `results/nonllm`, same fingerprints. v3 is separate code (`dtom/adapt/`) with separate seeds and results (`results/v3/`).
+
+- **Two stages.** The exploratory study chose the method; the confirmatory protocol was then frozen (tag `protocol-v3-frozen`). No hashed file was changed afterwards.
+- **Dropped before the freeze, on tuning or exploratory seeds:** a slow particle filter with a mixed population, and a forecast that also counts attacks already under way. Neither was better.
+- **Interim look.** CAN-Alloc, GT-Engage and YAWNING TITAN results were read while DECEPT-RL and CAGE-4 were still running. Nothing was changed because of it.
+- **Analysis code** was written before the confirmatory run and tested on tuning seeds. Changed afterwards: division by zero for YAWNING TITAN with blue first (score 0 for every policy), the row "expert aggregation" removed outside CAN-Alloc (it is implemented there only and equals phi = 0.5 elsewhere), figure layout.
+- **CAGE-4** was stopped once and resumed to use two processor cores. Finished episodes were kept, none was repeated or dropped.
+- **Language-model grid** changed before any call: see `STATUS.md`. The non-LLM side of A7 (500 seeds) was run under the v2 code and seeds rules and added to `results/nonllm`; no v2 number changed.

@@ -8,6 +8,7 @@ prettytable==3.9.0
 pygame==2.5.2
 typing_extensions>=4.9.0
 rich
+numba==0.60.0
 pandas>=2.0,<3
 scipy>=1.11
 matplotlib>=3.8

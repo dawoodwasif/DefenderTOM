@@ -188,6 +188,8 @@ def confirm():
             solo = env == "yt" and len(W) == 1
             for fam, y in (("Primary" if not solo else "By network", "tuned"), ("Hedge control" if not solo else "By network, phi=0.5", "phi=0.5"), ("Env-tuned phi (B)", "tuned"), ("Global phi (A)", "global"), ("K=1", "phi=0.0"), ("K=2", "phi=1.0"), ("v2 estimator", "v2"),
                            ("Plain Bayes", "bma"), ("Expert aggregation", "hedge"), ("No decoys", "none")):
+                if y == "hedge":        # aggregation needs feedback on both plans, which only the CAN-Alloc code supplies; elsewhere it equals phi = 0.5
+                    continue
                 if y in V and len(V[y]) == len(V["adaptive"]):
                     rows.append(dict(family=fam, environment=nice, condition=lab, native=cond == "native", expect={"gte": "none"}.get(env, "none" if "blue" in lab else "neutral"),
                                      against=f"{y}" + (f" (phi={base[env]['conditions'].get(cond, base[env]['env'])})" if y == "tuned" else ""), **compare(V["adaptive"], V[y], True)))
