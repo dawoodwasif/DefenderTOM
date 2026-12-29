@@ -1,0 +1,15 @@
+{
+ "configs": 80,
+ "accuracy": 0.8,
+ "always_most_common": 0.65,
+ "opposite": 1,
+ "mean_abs_error": 0.010219755799449653,
+ "mean_abs_error_zero": 0.020552220917606334,
+ "slope": 0.8853073897518241,
+ "sure": 56,
+ "accuracy_sure": 0.9464285714285714,
+ "gain_always": 0.0006066131578738004,
+ "gain_when_predicted": 0.0074777735058160445,
+ "gain_only_benefit": 0.0070647144310301375,
+ "gain_oracle": 0.010579417037740069
+}

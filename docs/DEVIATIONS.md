@@ -42,3 +42,11 @@ v2 is unchanged: same results in `results/v2` and `results/nonllm`, same fingerp
 - **Analysis code** was written before the confirmatory run and tested on tuning seeds. Changed afterwards: division by zero for YAWNING TITAN with blue first (score 0 for every policy), the row "expert aggregation" removed outside CAN-Alloc (it is implemented there only and equals phi = 0.5 elsewhere), figure layout.
 - **CAGE-4** was stopped once and resumed to use two processor cores. Finished episodes were kept, none was repeated or dropped.
 - **Language-model grid** changed before any call: see `STATUS.md`. The non-LLM side of A7 (500 seeds) was run under the v2 code and seeds rules and added to `results/nonllm`; no v2 number changed.
+
+# Protocol v4 (29 December 2026)
+
+v1, v2 and v3 are unchanged: same results, same fingerprints. v4 is separate code (`dtom/robust/`), separate seeds and separate results (`results/v4/`). The adaptive method is the one of v3.
+
+- Development changes before the freeze are listed at the end of `PROTOCOL_V4.md`.
+- E3 predictions were written and committed to git before the first outcome was computed (see `git log -- results/v4/confirm` in the working repository; time stamps are also inside both files).
+- The language-model stage was redesigned before any call to a model: new prompt, fixed histories first, fewer calls (`LLM_EVALUATION.md`). The v3 grid remains in `configs/experiments.yaml` and is no longer the recommended one.

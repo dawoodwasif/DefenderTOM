@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Learned opponent models in CAN-Alloc. Columns 2 to 6: expected critical breaches of adaptive DefenderToM with each belief source (lower is better; the last has no explicit $\phi$). Columns 7 to 9: advantage of adaptive over the best tuned fixed $\phi$ with the same source, \%, with 95\% interval.}\label{tab:v4sources}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Condition & Known rule & Rough & Learned & Varied & No $\phi$ & Known rule & Learned & Varied \\
+\midrule
+1 decoy & 0.882 & 0.880 & 0.841 & 0.851 & 0.843 & +1.6 [1.0, 2.3] & +1.5 [1.0, 2.0] & -0.1 [-0.4, 0.3] \\
+2 decoys & 0.441 & 0.466 & 0.415 & 0.423 & 0.414 & +4.7 [3.6, 5.7] & +3.6 [2.8, 4.5] & +0.8 [0.1, 1.5] \\
+4x longer & 2.377 & 2.505 & 2.285 & 2.302 & 2.248 & +2.6 [2.0, 3.2] & +0.9 [0.4, 1.4] & -0.2 [-0.6, 0.2] \\
+decoys always noticed & 0.389 & 0.469 & 0.401 & 0.388 & 0.393 & +12.6 [11.4, 13.8] & +6.9 [6.0, 7.8] & +1.1 [0.5, 1.7] \\
+60% of alerts lost & 0.472 & 0.555 & 0.577 & 0.480 & 0.564 & +3.9 [2.8, 5.0] & +1.5 [0.5, 2.5] & +2.0 [1.2, 2.8] \\
+clear alerts & 0.426 & 0.451 & 0.381 & 0.387 & 0.377 & +3.8 [2.7, 4.8] & +2.6 [1.7, 3.5] & +0.9 [0.3, 1.5] \\
+decoys rarely noticed & 0.412 & 0.431 & 0.407 & 0.393 & 0.406 & +0.6 [-0.2, 1.4] & -3.9 [-5.0, -2.9] & -0.2 [-1.0, 0.5] \\
+opponent changes once & 0.487 & 0.498 & 0.467 & 0.472 & 0.476 & +2.3 [0.9, 3.7] & +0.0 [-1.2, 1.2] & +0.4 [-0.4, 1.2] \\
+different decision rule & 0.465 & 0.454 & 0.453 & 0.440 & 0.450 & -0.8 [-2.0, 0.4] & -2.0 [-3.0, -1.0] & -0.7 [-1.4, 0.1] \\
+\bottomrule
+\end{tabular}
+\end{table}
