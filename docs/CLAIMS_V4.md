@@ -18,7 +18,7 @@
 
 ## What reviewers will still ask, most serious first
 
-1. **"The benefit exists only in your own game."** True. Answer with the framing (controlled evidence for the mechanism, public benchmarks for its limits), with the prospective test, and with the statement that none of the four public benchmarks meets all three conditions. Do not soften it.
+1. **"The benefit exists only in your own game."** True. Answer with the framing (controlled evidence for the mechanism, public benchmarks for its limits), with the prospective test, and with the statement that none of the four public benchmarks, as released, meets all three conditions. Do not soften it.
 2. **"Why phi at all, if a black-box model does as well?"** New with v4. Answer: the model without phi is itself adaptive, so the result supports adaptation; phi adds a prior that can be set without retraining, better behaviour under change, and a diagnosis. Be ready to have contribution 2 read as a framework, not as a performance gain.
 3. **"Training labels need the kind of opponent."** Yes: a red team or a simulator supplies them. Without such labels only the model without phi can be trained.
 4. **"Effects are small."** 1.5 to 5% in the native games. Lead with robustness and prediction.
