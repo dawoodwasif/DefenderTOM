@@ -1,0 +1,94 @@
+{
+ "protocol": "4140afd23c9a8e06",
+ "written": "2026-12-29 11:50:45",
+ "rows": [
+  {
+   "id": 0,
+   "source": "learned",
+   "cost": 1.0,
+   "horizon": 30,
+   "fixed": 1.0,
+   "model": -0.01889532771804825,
+   "kappa": 0.1244099650332562,
+   "predicted": -0.0377906554360965,
+   "class": "harm"
+  },
+  {
+   "id": 1,
+   "source": "rules",
+   "cost": 0.3,
+   "horizon": 10,
+   "fixed": 0.7,
+   "model": 0.0008513037602061948,
+   "kappa": 0.04546626984126985,
+   "predicted": 0.0017026075204123897,
+   "class": "negligible"
+  },
+  {
+   "id": 2,
+   "source": "learned",
+   "cost": 0.6,
+   "horizon": 30,
+   "fixed": 1.0,
+   "model": -0.0038780701582402243,
+   "kappa": 0.11074077294410088,
+   "predicted": -0.0077561403164804485,
+   "class": "negligible"
+  },
+  {
+   "id": 3,
+   "source": "rules",
+   "cost": 1.06,
+   "horizon": 10,
+   "fixed": 0.6,
+   "model": 0.017616137349175633,
+   "kappa": 0.03299900793650794,
+   "predicted": 0.03523227469835127,
+   "class": "benefit"
+  },
+  {
+   "id": 4,
+   "source": "rules",
+   "cost": 0.13,
+   "horizon": 10,
+   "fixed": 0.8,
+   "model": 0.0006904316598185641,
+   "kappa": 0.06384027777777779,
+   "predicted": 0.0013808633196371281,
+   "class": "negligible"
+  },
+  {
+   "id": 5,
+   "source": "rules",
+   "cost": 0.18,
+   "horizon": 10,
+   "fixed": 0.8,
+   "model": 0.0008914918775114341,
+   "kappa": 0.04699503968253968,
+   "predicted": 0.0017829837550228681,
+   "class": "negligible"
+  },
+  {
+   "id": 6,
+   "source": "rules",
+   "cost": 1.18,
+   "horizon": 30,
+   "fixed": 0.9,
+   "model": -0.008758356863053565,
+   "kappa": 0.1691140271134274,
+   "predicted": -0.01751671372610713,
+   "class": "negligible"
+  },
+  {
+   "id": 7,
+   "source": "learned",
+   "cost": 1.08,
+   "horizon": 30,
+   "fixed": 1.0,
+   "model": -0.020839030327114448,
+   "kappa": 0.15056380060257166,
+   "predicted": -0.041678060654228896,
+   "class": "harm"
+  }
+ ]
+}
