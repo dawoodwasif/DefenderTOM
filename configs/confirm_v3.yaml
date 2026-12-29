@@ -1,0 +1,47 @@
+# Stage 2 protocol. Frozen before any run on the seeds below (git tag protocol-v3-frozen). docs/PROTOCOL_V3.md explains it.
+estimator: {kind: switch, prior: 0.5, hazard: 0.02}        # the one adaptive method; same setting everywhere, not tuned per condition
+alternatives:                                              # reported, not in the primary family
+  v2: {kind: bayes, keep: 0.8}
+  bma: {kind: bayes, keep: 1.0}
+  hedge: {kind: hedge, eta: 0.5}
+priors: [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95]
+populations: [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
+alloc:
+  seeds: [50000, 1000]
+  tune: [7000, 500]
+  default: {budget: 1, horizon: 60, noise: [0.0, 0.0], sched: stationary, scan: 0.35, expl: 0.6, notice: 0.5, beliefs: rules}
+  conditions:
+    native-B1:        {native: true, shift: true, sources: true, expect: neutral}
+    native-B2:        {native: true, shift: true, sources: true, expect: favourable, budget: 2}
+    native-B3:        {native: true, expect: none, budget: 3}
+    native-B1-filter: {native: true, expect: neutral, beliefs: filter}
+    native-B2-filter: {native: true, expect: neutral, budget: 2, beliefs: filter}
+    long-B2:          {expect: favourable, budget: 2, horizon: 240, sources: true}
+    notice-B2:        {expect: favourable, budget: 2, notice: 1.0, sources: true}
+    lost-alerts-B2:   {expect: favourable, budget: 2, noise: [0.6, 0.05], sources: true}
+    one-change-B2:    {expect: neutral, budget: 2, sched: one}
+    random-long-B2:   {expect: favourable, budget: 2, horizon: 240, sched: random}
+    gradual-B2:       {expect: neutral, budget: 2, sched: gradual}
+    multiple-B1:      {expect: none, sched: multiple}
+    rare-notice-B1:   {expect: unfavourable, notice: 0.1, sources: true}
+    clear-filter-B2:  {expect: unfavourable, budget: 2, scan: 0.9, expl: 0.95, beliefs: filter}
+decept:
+  seeds: [900000, 500]
+  opponents: [shortest, random, stealthy]
+  tune_weights: {shortest: 0.25, random: 0.25, stealthy: 0.5}
+  conditions: {native: {}, cost 1.0: {cost: 1.0}}
+gte:
+  seeds: [900000, 1000]
+  tune_weights: {all: 1.0}
+yt:
+  seeds: [900000, 200]
+  blue_first: 50
+  opponents: [linear5_Red_Blue, linear10_Red_Blue, diamond4_Red_Blue, linear5_Blue_Red, linear10_Blue_Red, diamond4_Blue_Red]
+  tune_weights: {linear5_Red_Blue: 0.3333, linear10_Red_Blue: 0.3333, diamond4_Red_Blue: 0.3334}
+cage:
+  seeds: [2000, 200]
+  opponents: [official, avoider]
+  tune_weights: {official: 0.5, avoider: 0.5}
+  hazard: 0.004                                            # the same 0.1 per planning epoch, with 25 steps per epoch
+# smallest effect worth having, relative to the baseline's mean
+meaningful: {alloc: 0.02, decept: 0.02, gte: 0.01, yt: 0.05, cage: 0.05}

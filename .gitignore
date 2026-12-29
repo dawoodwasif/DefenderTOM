@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 external/*
 !external/README.md
+results/v3/explore/cells/
