@@ -84,7 +84,7 @@ python run_all.py --stage analysis
 ```
 The first writes `results\v4\llm\accuracy.csv` and `tests.csv`, sorted by the five questions of `docs/LLM_EVALUATION.md`. The second covers GT-Engage and v2. It writes to `results\analysis`: `comparisons.csv` (paired tests), `means.csv`, `beliefs.csv`, `llm_usage.csv`, `phi.csv` (accuracy of phi), `regret.csv`, `ext_*.csv` (external environments), figures as PDF and PNG, tables as `.tex`.
 
-**Note on the forecast score.** `report` writes a wrong log loss for language models, because the stored forecasts cover critical hosts only. Use `python scripts/llm_tables.py` instead, and see `docs/RESULTS_LLM.md`. It reads the full forecasts in `results/v4/llm_full`, which `python scripts/export_llm_forecasts.py` recovered from the response cache without any call.
+**Note on the forecast score.** `report` writes a wrong log loss for language models, because the stored forecasts cover critical hosts only. Use `python scripts/llm_tables.py` instead, and see `docs/RESULTS_LLM.md`. It reads the full forecasts in `results/v4/llm_full`, which `python scripts/export_llm_forecasts.py` recovered from the response cache without any call. `python scripts/match_identical_prompts.py` then gives every epoch the recorded answer to its prompt.
 
 ## If time runs short
 

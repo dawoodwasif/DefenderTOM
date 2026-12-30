@@ -54,4 +54,4 @@ v1, v2 and v3 are unchanged: same results, same fingerprints. v4 is separate cod
 
 ## Language-model runs (30 December 2026)
 
-`replay` stored language-model forecasts for critical hosts only. The full forecasts were recovered afterwards from the response cache, and the planned log loss over all hosts is reported. It leaves out 7.6% of the epochs, whose answers had been overwritten in the cache, for every source (`docs/RESULTS_LLM.md`). The static weights of the filter and the learned model in Table 4 were chosen afterwards by the same rule and the same tuning seeds.
+`replay` stored language-model forecasts for critical hosts only. The full forecasts were recovered afterwards from the response cache, and the planned log loss over all hosts is reported. All epochs are scored. In 7.6% of them the recorded answer to the identical prompt is used, which is not the answer behind the plan (`docs/RESULTS_LLM.md`). The static weights of the filter and the learned model in Table 4 were chosen afterwards by the same rule and the same tuning seeds.

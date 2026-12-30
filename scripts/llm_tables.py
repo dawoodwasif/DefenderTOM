@@ -2,10 +2,11 @@
 
 The forecasts stored with the games cover critical hosts only (LLMSource.utilities had already multiplied them by
 criticality), so the log loss written by `run_llm.py report` is wrong for language models. The full forecasts come from the
-response cache (`export_llm_forecasts.py`, results/v4/llm_full). The planned score, log loss over all hosts, leaves out the
-epochs whose answer was overwritten in the cache, for every source alike. Two checks: the lost epochs filled in (their critical
-part is known, the rest is spread evenly over ordinary hosts), and critical hosts only. Plans, phi and the closed loop never use
-ordinary hosts of the stored forecast and are unchanged.
+response cache (`export_llm_forecasts.py`, results/v4/llm_full). The planned score is log loss over all hosts and all epochs.
+Both games of a seed can send the identical prompt; the cache holds one answer per prompt, which then scores both
+(`match_identical_prompts.py`, 655 of 8,640 epochs, where the game itself had planned with another answer to that prompt).
+Checks: only epochs with the answer the game used ("used"); these answers' known critical part with the rest spread evenly over
+ordinary hosts ("filled"); critical hosts only. Plans, phi and the closed loop always use the answers given during the game.
 """
 import json
 import sys
@@ -27,6 +28,10 @@ FULL = {}
 
 def full(m):
     FULL.update({(m, *R.key(r)): r for r in map(json.loads, open(ROOT / f"results/v4/llm_full/forecasts_{m}.jsonl"))})
+    for x in map(json.loads, open(ROOT / "results/v4/llm_full/by_prompt.jsonl")):
+        if x["model"] == m:
+            for u in ("U1", "U2"):
+                FULL[(m, *R.key(x))].setdefault("P" + u, {})[x["epoch"]] = x[u]
 
 
 def fc_loss(m, r, s, kind="planned"):
@@ -39,7 +44,10 @@ def fc_loss(m, r, s, kind="planned"):
         if s == "llm":
             rest = np.clip(1 - q.sum(1, keepdims=True), 0, None) * (1 - c) / (1 - c).sum()
             q = np.where(ok[:, None], np.array(f[u], float), q + rest)
-        if kind == "planned":
+            if kind == "planned":
+                for e, a in f.get("P" + u, {}).items():
+                    q[e] = a
+        if kind == "used":
             q, y = q[ok], y[ok]
     q = np.clip(q, 1e-4, None)
     q /= q.sum(1, keepdims=True)
@@ -68,7 +76,7 @@ def main():
         for bud in sorted({r["budget"] for r in rows}):
             X, c = [r for r in rows if r["budget"] == bud], sel[str(bud)]
             by = lambda f: R.by_seed(X, f)                                                 # noqa: E731,B023
-            LL = {k: {s: by(lambda r: fc_loss(m, r, s, k)) for s in ("llm", "filter", "rules", "learned")} for k in ("planned", "filled", "critical")}  # noqa: B023
+            LL = {k: {s: by(lambda r: fc_loss(m, r, s, k)) for s in ("llm", "filter", "rules", "learned")} for k in ("planned", "used", "filled", "critical")}  # noqa: B023
             CL = LL["planned"]
             AD = {s: by(lambda r: R.shadow(r, s, c["reading"] if s == "llm" else "evidence")) for s in CL}  # noqa: B023
             ST, HF = by(lambda r: R.shadow(r, "llm", c["phi"])), by(lambda r: R.shadow(r, "llm", 0.5))   # noqa: B023
@@ -76,12 +84,12 @@ def main():
             for s in CL:
                 rd = c["reading"] if s == "llm" else "evidence"
                 e = [np.array([r["src"][s][rd][-1] for r in X if r["z"] == z]) for z in (0, 1)]
-                acc.append(dict(model=m, budget=bud, source=s, seeds=len(X) // 2, log_loss=np.nanmean(list(CL[s].values())), log_loss_filled=np.nanmean(list(LL["filled"][s].values())), critical_log_loss=np.nanmean(list(LL["critical"][s].values())), phi_auc=((e[1][:, None] > e[0]) + 0.5 * (e[1][:, None] == e[0])).mean(),
+                acc.append(dict(model=m, budget=bud, source=s, seeds=len(X) // 2, log_loss=np.nanmean(list(CL[s].values())), log_loss_used=np.nanmean(list(LL["used"][s].values())), log_loss_filled=np.nanmean(list(LL["filled"][s].values())), critical_log_loss=np.nanmean(list(LL["critical"][s].values())), phi_auc=((e[1][:, None] > e[0]) + 0.5 * (e[1][:, None] == e[0])).mean(),
                                 loss_static=np.mean(list(ST.values())) if s == "llm" else np.nan, static_phi=c["phi"] if s == "llm" else np.nan, loss_adaptive=np.mean(list(AD[s].values())), loss_random_critical=np.mean(list(RND.values()))))
             for q, n, a, b in (("forecast", "rough filter", CL["llm"], CL["filter"]), ("forecast", "learned model", CL["llm"], CL["learned"]), ("plan", "own static phi", AD["llm"], ST), ("plan", "own phi=0.5", AD["llm"], HF),
                                ("plan", "rough filter", AD["llm"], AD["filter"]), ("plan", "learned model", AD["llm"], AD["learned"])):
                 T.append(dict(setting="fixed histories", model=m, budget=bud, question=q, against=n, **pair(a, b)))
-            for k in ("filled", "critical"):
+            for k in ("used", "filled", "critical"):
                 for n in ("filter", "learned"):
                     T.append(dict(setting="check", model=m, budget=bud, question=f"forecast, {k}", against=n, **pair(LL[k]["llm"], LL[k][n])))
             T.append(dict(setting="exploratory", model=m, budget=bud, question="forecast", against="known rule", **pair(CL["llm"], CL["rules"])))

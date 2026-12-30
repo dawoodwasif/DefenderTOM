@@ -230,7 +230,7 @@ A language model replaces the belief source and nothing else changes. Once per e
 
 \emph{Stage 1, fixed histories.} All sources forecast on the same histories, created by a reference policy without a language model. This measures only the one-epoch value of a plan. There are 180 seeds with two decoys and 60 with one, each with both kinds of attacker. Twenty seeds per setting select the static weight and the reading of~$\phi$: the stated number, or the likelihood ratio of the alerts under the model's two forecasts passed to our filter. \emph{Stage 2, closed loop.} With these choices frozen, the model plays 40 fresh seeds with adaptive $\phi$, tuned static $\phi$, and direct prompting without an opponent model. \emph{Stage 3, transfer.} Two further models answer 60 seeds of histories, and the primary model plays GT-Engage.
 
-The models are gpt-oss-120b (primary), DeepSeek-V4.1-Flash, and GLM-5.3 at temperature~0. For the main comparison, adaptive against static $\phi$, the detectable effect is 5\% on fixed histories and 13\% in the closed loop. Forecasts are scored by log loss over all hosts, on the 92.4\% of epochs for which the complete forecast is on record, the same epochs for every source. Filling in the others from their recorded part does not change the conclusions, and plans are unaffected.
+The models are gpt-oss-120b (primary), DeepSeek-V4.1-Flash, and GLM-5.3 at temperature~0. For the main comparison, adaptive against static $\phi$, the detectable effect is 5\% on fixed histories and 13\% in the closed loop. Forecasts are scored by log loss over all hosts and all epochs. Both games of a seed can send the same prompt, which the server may answer differently even at temperature~0. One recorded answer then scores both, so in 7.6\% of epochs it is not the answer behind the plan.
 
 \section{Results}\label{sec:results}
 
@@ -330,7 +330,7 @@ different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0
 \subsection{Language Models: Better Forecasts, Not Better Defense}\label{sec:llmresults}
 
 \begin{table}[t]
-\caption{Language models on fixed histories, test seeds only: log loss of attack forecasts (2.08 for a uniform guess), area under the curve of the final $\phi$, expected loss of the plans with static and adaptive $\phi$, and advantage of adapting. $^\ddagger$~40 seeds, on which the filter has log loss 2.01 and adaptive loss 0.475, the learned model 1.42 and 0.422.}
+\caption{Language models on fixed histories, test seeds only: log loss of attack forecasts (2.08 for a uniform guess), area under the curve of the final $\phi$, expected loss of the plans with static and adaptive $\phi$, and advantage of adapting. $^\ddagger$~40 seeds, on which the filter has log loss 2.00 and adaptive loss 0.475, the learned model 1.41 and 0.422.}
 \label{tab:llm}
 \centering\footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -339,16 +339,16 @@ different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0
  & \multicolumn{2}{c}{log loss} & AUC & \multicolumn{3}{c}{loss of plans, two decoys} \\
 Belief source & 1 decoy & 2 decoys & of $\phi$ & static & adaptive & adv.\ (\%) \\
 \midrule
-rough filter & 1.92 & 2.02 & 0.83 & 0.467 & 0.470 & $-0.5$ \\
-learned model & 1.33 & 1.37 & 0.82 & 0.421 & 0.409 & $+3.0$ \\
-gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\
-DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.74 & 0.72 & 0.494 & 0.512 & $-3.6$ \\
+rough filter & 1.89 & 2.01 & 0.83 & 0.467 & 0.470 & $-0.5$ \\
+learned model & 1.33 & 1.36 & 0.82 & 0.421 & 0.409 & $+3.0$ \\
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\
 GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Forecast accuracy and decision quality come apart} (Table~\ref{tab:llm}). With two decoys, the forecasts of gpt-oss-120b, DeepSeek, and GLM have 6, 13, and 15\% lower log loss than those of the rough filter, and all are worse than those of the learned model. Yet plans built on gpt-oss-120b lose 36\% [30, 43] more than the filter's and no less than decoys on random critical hosts. The filter is overconfident, which log loss punishes, but it ranks hosts better, as a placement needs. GLM matches the filter ($+1.4\%$ $[-8.1, 11.1]$), and none beats the learned model.
+\textbf{Forecast accuracy and decision quality come apart} (Table~\ref{tab:llm}). With two decoys, the forecasts of gpt-oss-120b, DeepSeek, and GLM have 5, 12, and 14\% lower log loss than those of the rough filter, and all are worse than those of the learned model. Yet plans built on gpt-oss-120b lose 36\% [30, 43] more than the filter's and no less than decoys on random critical hosts. The filter is overconfident, which log loss punishes, but it ranks hosts better, as a placement needs. GLM matches the filter ($+1.4\%$ $[-8.1, 11.1]$), and none beats the learned model.
 
 \textbf{Adapting did not help the language models.} The tuning seeds chose $\phi_0\le0.1$ for every model with two decoys, so their forecasts for responsive attackers were of little use. Against these weights, adapting is 4.5\% worse for gpt-oss-120b, not significant after correction, and unclear for the others. In the closed loop it is 7.3\% better $[-1.7, 16.1]$, also inconclusive, but it suffers 36\% more breaches than a simple alert heuristic (Appendix~\ref{app:llm}).
 
