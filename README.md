@@ -84,6 +84,8 @@ python run_all.py --stage analysis
 ```
 The first writes `results\v4\llm\accuracy.csv` and `tests.csv`, sorted by the five questions of `docs/LLM_EVALUATION.md`. The second covers GT-Engage and v2. It writes to `results\analysis`: `comparisons.csv` (paired tests), `means.csv`, `beliefs.csv`, `llm_usage.csv`, `phi.csv` (accuracy of phi), `regret.csv`, `ext_*.csv` (external environments), figures as PDF and PNG, tables as `.tex`.
 
+**Note on the forecast score.** `report` writes a wrong log loss for language models, because the stored forecasts cover critical hosts only. Use `python scripts/llm_tables.py` instead, and see `docs/RESULTS_LLM.md`. `python scripts/export_llm_forecasts.py` recovers the full forecasts from the response cache without any call.
+
 ## If time runs short
 
 Window 1 is in order of importance. The replay alone answers questions 1 to 4 on fixed histories; with windows 2 and 3 also question 5. GT-Engage adds belief accuracy in an environment we did not build. The closed loop (`play`) comes last because 40 seeds show large differences only.
