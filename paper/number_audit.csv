@@ -154,9 +154,15 @@ All 14 recommended deployments improved security,14.0,results/v5/analysis/new_co
 both rejected ones would have done harm,2.0,results/v5/analysis/new_configs.csv,2.0,True,True
 In the other 64,64.0,results/v5/analysis/new_configs.csv,64.0,True,True
 it deploys in 13\% of harmful cases,13.0,results/v5/analysis/sequential_new.json,12.86,True,True
-"have 7, 15, and 19\% lower log loss",7.0,results/v4/analysis/llm_tests.csv,6.98,True,True
-"have 7, 15, and 19\% lower log loss",15.0,results/v4/analysis/llm_tests.csv,14.93,True,True
-"have 7, 15, and 19\% lower log loss",19.0,results/v4/analysis/llm_tests.csv,18.6,True,True
+"have 6, 13, and 15\% lower log loss",6.0,results/v4/analysis/llm_tests.csv,6.27,True,True
+"have 6, 13, and 15\% lower log loss",13.0,results/v4/analysis/llm_tests.csv,13.08,True,True
+"have 6, 13, and 15\% lower log loss",15.0,results/v4/analysis/llm_tests.csv,15.2,True,True
+For 7.6\% of the epochs,7.6,results/v4/llm_full,7.581,True,True
+(2.08 for a uniform guess),2.08,ln 8,2.0794,True,True
+log loss 2.01 and adaptive loss 0.475,2.01,results/v4/analysis/llm_accuracy.csv,2.0067,True,True
+adaptive loss 0.475,0.475,results/v4/analysis/llm_accuracy.csv,0.47513,True,True
+the learned model 1.42 and 0.422,1.42,results/v4/analysis/llm_accuracy.csv,1.4158,True,True
+1.42 and 0.422,0.422,results/v4/analysis/llm_accuracy.csv,0.42225,True,True
 "lose 36\% [30, 43] more than the filter's",36.0,results/v4/analysis/llm_tests.csv,36.48,True,True
 "lose 36\% [30, 43] more",30.0,results/v4/analysis/llm_tests.csv,30.37,True,True
 "lose 36\% [30, 43] more",43.0,results/v4/analysis/llm_tests.csv,42.65,True,True
@@ -169,30 +175,30 @@ not significant after correction,0.0,results/v4/analysis/llm_tests.csv,0.0,True,
 "In the closed loop it is 7.3\% better $[-1.7, 16.1]$",7.3,results/v4/analysis/llm_tests.csv,7.263,True,True
 and 13\% in the closed loop,13.0,results/v4/analysis/llm_tests.csv,12.89,True,True
 it suffers 36\% more breaches than a simple alert heuristic,36.0,results/v4/analysis/llm_tests.csv,36.18,True,True
-rough filter & 1.22 & 1.26 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,1.22,results/v4/analysis/llm_accuracy.csv,1.219,True,True
-rough filter & 1.22 & 1.26 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,1.26,results/v4/analysis/llm_accuracy.csv,1.2621,True,True
-rough filter & 1.22 & 1.26 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,0.83,results/v4/analysis/llm_accuracy.csv,0.8288,True,True
-rough filter & 1.22 & 1.26 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,0.47,results/v4/analysis/llm_accuracy.csv,0.46956,True,True
-learned model & 0.91 & 0.93 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.91,results/v4/analysis/llm_accuracy.csv,0.9051,True,True
-learned model & 0.91 & 0.93 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.93,results/v4/analysis/llm_accuracy.csv,0.9325,True,True
-learned model & 0.91 & 0.93 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.82,results/v4/analysis/llm_accuracy.csv,0.816,True,True
-learned model & 0.91 & 0.93 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.409,results/v4/analysis/llm_accuracy.csv,0.40853,True,True
-gpt-oss-120b & 1.17 & 1.17 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,1.17,results/v4/analysis/llm_accuracy.csv,1.1721,True,True
-gpt-oss-120b & 1.17 & 1.17 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,1.17,results/v4/analysis/llm_accuracy.csv,1.1741,True,True
-gpt-oss-120b & 1.17 & 1.17 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.73,results/v4/analysis/llm_accuracy.csv,0.7294,True,True
-gpt-oss-120b & 1.17 & 1.17 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.641,results/v4/analysis/llm_accuracy.csv,0.64084,True,True
-gpt-oss-120b & 1.17 & 1.17 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.613,results/v4/analysis/llm_accuracy.csv,0.613,True,True
-gpt-oss-120b & 1.17 & 1.17 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,-4.5,results/v4/analysis/llm_accuracy.csv,-4.542,True,True
-DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.10 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,1.1,results/v4/analysis/llm_accuracy.csv,1.0978,True,True
-DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.10 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.72,results/v4/analysis/llm_accuracy.csv,0.7188,True,True
-DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.10 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.512,results/v4/analysis/llm_accuracy.csv,0.51225,True,True
-DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.10 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.494,results/v4/analysis/llm_accuracy.csv,0.49425,True,True
-DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.10 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,-3.6,results/v4/analysis/llm_accuracy.csv,-3.642,True,True
-GLM-5.3$^\ddagger$ & n/a & 1.05 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,1.05,results/v4/analysis/llm_accuracy.csv,1.0505,True,True
-GLM-5.3$^\ddagger$ & n/a & 1.05 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.81,results/v4/analysis/llm_accuracy.csv,0.815,True,True
-GLM-5.3$^\ddagger$ & n/a & 1.05 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.468,results/v4/analysis/llm_accuracy.csv,0.46837,True,True
-GLM-5.3$^\ddagger$ & n/a & 1.05 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.457,results/v4/analysis/llm_accuracy.csv,0.45713,True,True
-GLM-5.3$^\ddagger$ & n/a & 1.05 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,-2.5,results/v4/analysis/llm_accuracy.csv,-2.461,True,True
+rough filter & 1.92 & 2.02 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,1.92,results/v4/analysis/llm_accuracy.csv,1.9155,True,True
+rough filter & 1.92 & 2.02 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,2.02,results/v4/analysis/llm_accuracy.csv,2.0219,True,True
+rough filter & 1.92 & 2.02 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,0.83,results/v4/analysis/llm_accuracy.csv,0.8288,True,True
+rough filter & 1.92 & 2.02 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,0.47,results/v4/analysis/llm_accuracy.csv,0.46956,True,True
+learned model & 1.33 & 1.37 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,1.33,results/v4/analysis/llm_accuracy.csv,1.3332,True,True
+learned model & 1.33 & 1.37 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,1.37,results/v4/analysis/llm_accuracy.csv,1.3721,True,True
+learned model & 1.33 & 1.37 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.82,results/v4/analysis/llm_accuracy.csv,0.816,True,True
+learned model & 1.33 & 1.37 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.409,results/v4/analysis/llm_accuracy.csv,0.40853,True,True
+gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,1.77,results/v4/analysis/llm_accuracy.csv,1.7681,True,True
+gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,1.9,results/v4/analysis/llm_accuracy.csv,1.8951,True,True
+gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.73,results/v4/analysis/llm_accuracy.csv,0.7294,True,True
+gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.641,results/v4/analysis/llm_accuracy.csv,0.64084,True,True
+gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.613,results/v4/analysis/llm_accuracy.csv,0.613,True,True
+gpt-oss-120b & 1.77 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,-4.5,results/v4/analysis/llm_accuracy.csv,-4.542,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.74 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,1.74,results/v4/analysis/llm_accuracy.csv,1.7443,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.74 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.72,results/v4/analysis/llm_accuracy.csv,0.7188,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.74 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.512,results/v4/analysis/llm_accuracy.csv,0.51225,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.74 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.494,results/v4/analysis/llm_accuracy.csv,0.49425,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.74 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,-3.6,results/v4/analysis/llm_accuracy.csv,-3.642,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,1.71,results/v4/analysis/llm_accuracy.csv,1.7105,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.81,results/v4/analysis/llm_accuracy.csv,0.815,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.468,results/v4/analysis/llm_accuracy.csv,0.46837,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.457,results/v4/analysis/llm_accuracy.csv,0.45713,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,-2.5,results/v4/analysis/llm_accuracy.csv,-2.461,True,True
 "gpt-oss-120b, adaptive $\phi$ & 0.696 & & \\",0.696,results/v4/analysis/llm_loop.csv,0.69588,True,True
 "gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\",0.75,results/v4/analysis/llm_loop.csv,0.75038,True,True
 "gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\",7.3,results/v4/analysis/llm_loop.csv,7.263,True,True
