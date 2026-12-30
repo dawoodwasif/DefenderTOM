@@ -22,7 +22,7 @@ def tst(model, bud, q, ag, setting="fixed histories"):
 for m_, x_ in (("primary", 6), ("second", 13), ("third", 15)):
     c("have 6, 13, and 15\\% lower log loss", x_, FT, 100 * tst(m_, 2, "forecast", "rough filter").relative, 0)
 ok_ = [z for m_ in ("primary", "second", "third") for ln in open(R / f"results/v4/llm_full/forecasts_{m_}.jsonl") for z in json.loads(ln)["ok"]]
-c("For 7.6\\% of the epochs", 7.6, "results/v4/llm_full", 100 * (1 - np.mean(ok_)))
+c("on the 92.4\\% of epochs", 92.4, "results/v4/llm_full", 100 * np.mean(ok_))
 c("(2.08 for a uniform guess)", 2.08, "ln 8", np.log(8), 2)
 for a_, b_, s_, k_ in (("log loss 2.01 and adaptive loss 0.475", 2.01, "filter", "log_loss"), ("adaptive loss 0.475", 0.475, "filter", "loss_adaptive"), ("the learned model 1.42 and 0.422", 1.42, "learned", "log_loss"), ("1.42 and 0.422", 0.422, "learned", "loss_adaptive")):
     c(a_, b_, FA, la[k_][("second", 2, s_)], 3 if "adaptive" in k_ else 2)
