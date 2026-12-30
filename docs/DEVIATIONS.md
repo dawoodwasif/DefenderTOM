@@ -50,3 +50,8 @@ v1, v2 and v3 are unchanged: same results, same fingerprints. v4 is separate cod
 - Development changes before the freeze are listed at the end of `PROTOCOL_V4.md`.
 - E3 predictions were written and committed to git before the first outcome was computed (see `git log -- results/v4/confirm` in the working repository; time stamps are also inside both files).
 - The language-model stage was redesigned before any call to a model: new prompt, fixed histories first, fewer calls (`LLM_EVALUATION.md`). The v3 grid remains in `configs/experiments.yaml` and is no longer the recommended one.
+
+
+## Language-model runs (30 December 2026)
+
+The planned log loss over all hosts was replaced after the runs by a log loss over critical hosts, because `replay` stored language-model forecasts for critical hosts only (`docs/RESULTS_LLM.md`). The static weights of the filter and the learned model in Table 4 were chosen afterwards by the same rule and the same tuning seeds.

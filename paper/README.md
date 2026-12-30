@@ -8,7 +8,7 @@
 | `scripts/make_figures.py` | draws all figures: `python make_figures.py REPO OUTPUT_FOLDER` |
 | `scripts/audit_numbers.py`, `scripts/audit_extra.py` | recompute every reported result from the result files: `python audit_numbers.py REPO PAPER_FOLDER` |
 | `number_audit.csv` | the last audit: claim, printed value, source file, recomputed value |
-| `PENDING_LLM_RESULTS.md` | what is missing from the language-model runs, where it goes, how to phrase it |
+| `LLM_RESULTS.md` | language-model results, the storage bug, and what it changed |
 | `INTERNAL_REVIEW.md` | three reviewer perspectives, what was changed, what stays open |
 
 Overleaf: upload the ZIP as a new project, main document `main-v0.tex`, compiler pdfLaTeX. Local: `sh scripts/build.sh`.
