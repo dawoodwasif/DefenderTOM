@@ -1,6 +1,6 @@
 # Results of protocol v5 (pilot size and three-way recommendation)
 
-Tables: `results/v5/analysis`. The rule was fixed and the recommendations for 80 new configurations were committed (601fa77) before the first outcome. The chained run stopped once before the outcomes because the commit had no git identity in that shell; the commit was made by hand and the outcomes were started after it.
+Tables: `results/v5/analysis`. The rule was fixed and the recommendations for 80 new configurations were committed (0b50bc1) before the first outcome. The chained run stopped once before the outcomes because the commit had no git identity in that shell; the commit was made by hand and the outcomes were started after it.
 
 ## Replication on 80 new configurations (prespecified)
 

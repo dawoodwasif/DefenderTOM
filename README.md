@@ -149,7 +149,7 @@ YAWNING TITAN needs gym 0.21 and old packaging tools; the install order is at th
 | `dtom/adapt/` | Protocol v3: estimators, fast CAN-Alloc, both stages, analysis, figures, tables |
 | `dtom/llm/` | Client, cache, rate limit, prompts, output validation |
 | `configs/` | Protocol, experiments, models, analysis plan |
-| `docs/` | Start with `RESULTS_V4.md` and `CLAIMS_V4.md`; then `PROTOCOL_V4.md`, `LLM_EVALUATION.md`, `PAPER_OUTLINE.md`; for v3 `RESULTS_V3.md`, `CLAIMS_V3.md`, `V3_EXPLORATORY.md`, `PROTOCOL_V3.md`, `THEORY.md` (proofs), `RESULTS.md` (v2), `ADAPTIVE_DEPTH.md` (v2 derivation), `EXTERNAL_ENVIRONMENTS.md`, `METHODOLOGY.md`, `PAPER_OUTLINE.md`, `DEVIATIONS.md`, `STATUS.md` |
+| `docs/` | Start with `RESULTS_V4.md` and `CLAIMS_V4.md`; then `PROTOCOL_V4.md`, `LLM_EVALUATION.md`; for v3 `RESULTS_V3.md`, `CLAIMS_V3.md`, `V3_EXPLORATORY.md`, `PROTOCOL_V3.md`, `THEORY.md` (proofs), `RESULTS.md` (v2), `ADAPTIVE_DEPTH.md` (v2 derivation), `EXTERNAL_ENVIRONMENTS.md`, `METHODOLOGY.md`, `DEVIATIONS.md`, `STATUS.md` |
 | `third_party/cage-challenge-4` | Official simulator, commit 8c3c50c, MIT/CC0, unmodified |
 
 Repeat the tuning with `python scripts/tune.py`, `scripts/tune_filter.py` and `scripts/tune_phi.py cage`.
