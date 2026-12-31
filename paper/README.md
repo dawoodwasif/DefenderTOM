@@ -2,7 +2,7 @@
 
 | File | Content |
 |---|---|
-| `main-v0.tex`, `main-v0.pdf` | the manuscript: 16 pages, plus references and appendices, 20 in all |
+| `main-v0.tex` | the manuscript: 16 pages, plus references and appendices, 20 in all |
 | `references.bib`, `llncs.cls`, `splncs04.bst` | bibliography, official LNCS class 2.24 and style, unchanged |
 | `figures/` | figures as vector PDF |
 | `scripts/make_figures.py` | draws all figures: `python make_figures.py REPO OUTPUT_FOLDER` |

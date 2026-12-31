@@ -6,3 +6,6 @@ __pycache__/
 external/*
 !external/README.md
 results/v3/explore/cells/
+# manuscript PDFs stay out until acceptance
+paper*/main-*.pdf
+results/v7/raw/
