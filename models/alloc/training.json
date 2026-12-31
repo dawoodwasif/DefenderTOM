@@ -1,0 +1,45 @@
+{
+ "learned": {
+  "labels": "true",
+  "epochs_train": 691200,
+  "epochs_validation": 138240,
+  "validation_loss": {
+   "target": 1.2874128818511963,
+   "kind": 0.3587784469127655
+  },
+  "temperature": 1.025,
+  "parameters": 18114
+ },
+ "learnedvis": {
+  "labels": "seen",
+  "epochs_train": 691200,
+  "epochs_validation": 138240,
+  "validation_loss": {
+   "target": 1.287732481956482,
+   "kind": 0.3587784469127655
+  },
+  "temperature": 1.025,
+  "parameters": 18114
+ },
+ "learnedimp": {
+  "labels": "true",
+  "epochs_train": 691200,
+  "epochs_validation": 138240,
+  "validation_loss": {
+   "target": 1.3169043064117432,
+   "kind": 0.36190518736839294
+  },
+  "temperature": 1.025,
+  "parameters": 18050
+ },
+ "learnedvar": {
+  "labels": "true",
+  "epochs_train": 840960,
+  "epochs_validation": 117120,
+  "validation_loss": {
+   "target": 1.5472837686538696,
+   "kind": 0.5696852803230286
+  },
+  "temperature": 0.925
+ }
+}

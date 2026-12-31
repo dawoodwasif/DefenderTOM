@@ -1,0 +1,229 @@
+claim,shown,source,recomputed,in_text,agrees
+"between predicted and measured advantage is 0.80 [0.64, 0.91]",0.8,results/v4/analysis/e3_predictors.csv,0.8033,True,True
+"0.80 [0.64, 0.91]",0.64,results/v4/analysis/e3_predictors.csv,0.6397,True,True
+"0.80 [0.64, 0.91]",0.91,results/v4/analysis/e3_predictors.csv,0.9089,True,True
+with a rank correlation of 0.09,0.09,results/v4/analysis/e3_predictors.csv,0.0911,True,True
+promises itself reaches 0.34,0.34,results/v4/analysis/e3_predictors.csv,0.3359,True,True
+when told the attacker's kind reaches only 0.41,0.41,results/v4/analysis/e3_predictors.csv,0.41,True,True
+class is right in 80\% of cases,80.0,results/v4/analysis/e3_summary.json,80.0,True,True
+against 65\% for always answering,65.0,results/v4/analysis/e3_summary.json,65.0,True,True
+mean absolute error is 1.0 percentage points,1.0,results/v4/analysis/e3_summary.json,1.022,True,True
+half that of predicting no effect,0.5,results/v4/analysis/e3_summary.json,0.497,True,True
+One prediction had the wrong sign,1.0,results/v4/analysis/e3_summary.json,1.0,True,True
+adapting everywhere gains 0.1\% on average,0.1,results/v4/analysis/e3_summary.json,0.061,True,True
+where the pilot predicts harm gains 0.7\%,0.7,results/v4/analysis/e3_summary.json,0.748,True,True
+perfect foresight would gain 1.1\%,1.1,results/v4/analysis/e3_summary.json,1.058,True,True
+Of 13 harmful configurations the pilot found 9,13.0,results/v4/analysis/e3_configs.csv,13.0,True,True
+Of 13 harmful configurations the pilot found 9,9.0,results/v4/analysis/e3_configs.csv,9.0,True,True
+and called the other 4 negligible,4.0,results/v4/analysis/e3_configs.csv,4.0,True,True
+its pilot had the widest interval of all,1.0,results/v4/analysis/e3_configs.csv,1.0,True,True
+range from $-11.2\%$ to $+9.5\%$,-11.2,results/v4/analysis/e3_configs.csv,-11.187,True,True
+range from $-11.2\%$ to $+9.5\%$,9.5,results/v4/analysis/e3_configs.csv,9.549,True,True
+classified 6 of 8 new cases correctly,6.0,results/v4/analysis/e3_decept_configs.csv,6.0,True,True
+classified 6 of 8 new cases correctly,8.0,results/v4/analysis/e3_decept_configs.csv,8.0,True,True
+by 1.3\% and 3.6\% with one decoy,1.3,results/v3/analysis/confirm_tests.csv,1.279,True,True
+by 1.3\% and 3.6\% with one decoy,3.6,results/v3/analysis/confirm_tests.csv,3.585,True,True
+"by 11.8\% [9.8, 13.8]",11.8,results/v3/analysis/confirm_tests.csv,11.817,True,True
+"by 11.8\% [9.8, 13.8]",9.8,results/v3/analysis/confirm_tests.csv,9.802,True,True
+"by 11.8\% [9.8, 13.8]",13.8,results/v3/analysis/confirm_tests.csv,13.781,True,True
+"20.4\% [18.2, 22.7] with two",20.4,results/v3/analysis/confirm_tests.csv,20.394,True,True
+"20.4\% [18.2, 22.7] with two",18.2,results/v3/analysis/confirm_tests.csv,18.204,True,True
+"20.4\% [18.2, 22.7] with two",22.7,results/v3/analysis/confirm_tests.csv,22.666,True,True
+adapting never costs more than 4.3\%,4.3,results/v3/analysis/confirm_tests.csv,4.332,True,True
+over all 49 pairs of populations per game,49.0,results/v3/analysis/confirm_tests.csv,49.0,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,5.3,results/v4/analysis/e2_summary.csv,5.299,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,33.9,results/v4/analysis/e2_summary.csv,33.923,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,8.7,results/v4/analysis/e2_summary.csv,8.719,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,40.1,results/v4/analysis/e2_summary.csv,40.127,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,5.5,results/v4/analysis/e2_summary.csv,5.483,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,43.8,results/v4/analysis/e2_summary.csv,43.777,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,32.3,results/v4/analysis/e2_summary.csv,32.3,True,True
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\,139.4,results/v4/analysis/e2_summary.csv,139.45,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,1.8,results/v4/analysis/e2_summary.csv,1.83,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,5.3,results/v4/analysis/e2_summary.csv,5.334,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,4.2,results/v4/analysis/e2_summary.csv,4.183,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,10.2,results/v4/analysis/e2_summary.csv,10.201,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,2.0,results/v4/analysis/e2_summary.csv,1.964,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,4.5,results/v4/analysis/e2_summary.csv,4.529,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,17.2,results/v4/analysis/e2_summary.csv,17.235,True,True
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\,33.0,results/v4/analysis/e2_summary.csv,33.044,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,1.9,results/v4/analysis/e2_summary.csv,1.905,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,4.3,results/v4/analysis/e2_summary.csv,4.329,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,3.8,results/v4/analysis/e2_summary.csv,3.815,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,8.1,results/v4/analysis/e2_summary.csv,8.068,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,2.3,results/v4/analysis/e2_summary.csv,2.348,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,5.6,results/v4/analysis/e2_summary.csv,5.639,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,16.9,results/v4/analysis/e2_summary.csv,16.935,True,True
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\,33.6,results/v4/analysis/e2_summary.csv,33.584,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,0.2,results/v4/analysis/e2_summary.csv,0.171,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,4.5,results/v4/analysis/e2_summary.csv,4.545,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,-1.4,results/v4/analysis/e2_summary.csv,-1.353,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,6.1,results/v4/analysis/e2_summary.csv,6.083,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,-0.7,results/v4/analysis/e2_summary.csv,-0.691,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,3.2,results/v4/analysis/e2_summary.csv,3.194,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,-0.7,results/v4/analysis/e2_summary.csv,-0.734,True,True
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\,17.3,results/v4/analysis/e2_summary.csv,17.258,True,True
+"another 5.4\% [4.3, 6.5]",5.4,results/v4/analysis/e2_tests.csv,5.385,True,True
+"another 5.4\% [4.3, 6.5]",4.3,results/v4/analysis/e2_tests.csv,4.296,True,True
+"another 5.4\% [4.3, 6.5]",6.5,results/v4/analysis/e2_tests.csv,6.455,True,True
+"only 1.6\% [1.0, 2.3] better than minimax regret",1.6,results/v4/analysis/e2_tests.csv,1.631,True,True
+"only 1.6\% [1.0, 2.3] better than minimax regret",1.0,results/v4/analysis/e2_tests.csv,0.986,True,True
+"only 1.6\% [1.0, 2.3] better than minimax regret",2.3,results/v4/analysis/e2_tests.csv,2.271,True,True
+"by 3.6\% [2.8, 4.5] with two decoys",2.8,results/v4/analysis/e1_tests.csv,2.772,True,True
+"by 3.6\% [2.8, 4.5] with two decoys",4.5,results/v4/analysis/e1_tests.csv,4.529,True,True
+one decoy & 1.6 & 1.5 & $-0.1$ & \textbf{4.6} & 0.2 \\,1.6,results/v4/analysis/e1_accuracy.csv,1.631,True,True
+one decoy & 1.6 & 1.5 & $-0.1$ & \textbf{4.6} & 0.2 \\,1.5,results/v4/analysis/e1_accuracy.csv,1.536,True,True
+one decoy & 1.6 & 1.5 & $-0.1$ & \textbf{4.6} & 0.2 \\,-0.1,results/v4/analysis/e1_accuracy.csv,-0.066,True,True
+one decoy & 1.6 & 1.5 & $-0.1$ & \textbf{4.6} & 0.2 \\,4.6,results/v4/analysis/e1_accuracy.csv,4.636,True,True
+one decoy & 1.6 & 1.5 & $-0.1$ & \textbf{4.6} & 0.2 \\,0.2,results/v4/analysis/e1_accuracy.csv,0.172,True,True
+two decoys & 4.7 & \textbf{3.6} & 0.8 & \textbf{5.8} & $-0.2$ \\,4.7,results/v4/analysis/e1_accuracy.csv,4.669,True,True
+two decoys & 4.7 & \textbf{3.6} & 0.8 & \textbf{5.8} & $-0.2$ \\,3.6,results/v4/analysis/e1_accuracy.csv,3.646,True,True
+two decoys & 4.7 & \textbf{3.6} & 0.8 & \textbf{5.8} & $-0.2$ \\,0.8,results/v4/analysis/e1_accuracy.csv,0.802,True,True
+two decoys & 4.7 & \textbf{3.6} & 0.8 & \textbf{5.8} & $-0.2$ \\,5.8,results/v4/analysis/e1_accuracy.csv,5.788,True,True
+two decoys & 4.7 & \textbf{3.6} & 0.8 & \textbf{5.8} & $-0.2$ \\,-0.2,results/v4/analysis/e1_accuracy.csv,-0.248,True,True
+$4\times$ longer & 2.6 & 0.9 & $-0.2$ & \textbf{3.9} & $-1.6$ \\,2.6,results/v4/analysis/e1_accuracy.csv,2.571,True,True
+$4\times$ longer & 2.6 & 0.9 & $-0.2$ & \textbf{3.9} & $-1.6$ \\,0.9,results/v4/analysis/e1_accuracy.csv,0.891,True,True
+$4\times$ longer & 2.6 & 0.9 & $-0.2$ & \textbf{3.9} & $-1.6$ \\,-0.2,results/v4/analysis/e1_accuracy.csv,-0.194,True,True
+$4\times$ longer & 2.6 & 0.9 & $-0.2$ & \textbf{3.9} & $-1.6$ \\,3.9,results/v4/analysis/e1_accuracy.csv,3.895,True,True
+$4\times$ longer & 2.6 & 0.9 & $-0.2$ & \textbf{3.9} & $-1.6$ \\,-1.6,results/v4/analysis/e1_accuracy.csv,-1.634,True,True
+decoys always noticed & 12.6 & \textbf{6.9} & 1.1 & \textbf{$-$3.0} & \textbf{$-$2.2} \\,12.6,results/v4/analysis/e1_accuracy.csv,12.585,True,True
+decoys always noticed & 12.6 & \textbf{6.9} & 1.1 & \textbf{$-$3.0} & \textbf{$-$2.2} \\,6.9,results/v4/analysis/e1_accuracy.csv,6.909,True,True
+decoys always noticed & 12.6 & \textbf{6.9} & 1.1 & \textbf{$-$3.0} & \textbf{$-$2.2} \\,1.1,results/v4/analysis/e1_accuracy.csv,1.093,True,True
+decoys always noticed & 12.6 & \textbf{6.9} & 1.1 & \textbf{$-$3.0} & \textbf{$-$2.2} \\,-3.0,results/v4/analysis/e1_accuracy.csv,-3.048,True,True
+decoys always noticed & 12.6 & \textbf{6.9} & 1.1 & \textbf{$-$3.0} & \textbf{$-$2.2} \\,-2.2,results/v4/analysis/e1_accuracy.csv,-2.238,True,True
+60\% of alerts lost & 3.9 & 1.5 & \textbf{2.0} & \textbf{$-$22.2} & \textbf{$-$2.3} \\,3.9,results/v4/analysis/e1_accuracy.csv,3.934,True,True
+60\% of alerts lost & 3.9 & 1.5 & \textbf{2.0} & \textbf{$-$22.2} & \textbf{$-$2.3} \\,1.5,results/v4/analysis/e1_accuracy.csv,1.494,True,True
+60\% of alerts lost & 3.9 & 1.5 & \textbf{2.0} & \textbf{$-$22.2} & \textbf{$-$2.3} \\,2.0,results/v4/analysis/e1_accuracy.csv,2.003,True,True
+60\% of alerts lost & 3.9 & 1.5 & \textbf{2.0} & \textbf{$-$22.2} & \textbf{$-$2.3} \\,-22.2,results/v4/analysis/e1_accuracy.csv,-22.151,True,True
+60\% of alerts lost & 3.9 & 1.5 & \textbf{2.0} & \textbf{$-$22.2} & \textbf{$-$2.3} \\,-2.3,results/v4/analysis/e1_accuracy.csv,-2.255,True,True
+clear alerts & 3.8 & \textbf{2.6} & 0.9 & \textbf{10.5} & $-1.0$ \\,3.8,results/v4/analysis/e1_accuracy.csv,3.78,True,True
+clear alerts & 3.8 & \textbf{2.6} & 0.9 & \textbf{10.5} & $-1.0$ \\,2.6,results/v4/analysis/e1_accuracy.csv,2.627,True,True
+clear alerts & 3.8 & \textbf{2.6} & 0.9 & \textbf{10.5} & $-1.0$ \\,0.9,results/v4/analysis/e1_accuracy.csv,0.945,True,True
+clear alerts & 3.8 & \textbf{2.6} & 0.9 & \textbf{10.5} & $-1.0$ \\,10.5,results/v4/analysis/e1_accuracy.csv,10.542,True,True
+clear alerts & 3.8 & \textbf{2.6} & 0.9 & \textbf{10.5} & $-1.0$ \\,-1.0,results/v4/analysis/e1_accuracy.csv,-0.991,True,True
+decoys rarely noticed & 0.6 & \textbf{$-$3.9} & $-0.2$ & 1.2 & $-0.3$ \\,0.6,results/v4/analysis/e1_accuracy.csv,0.571,True,True
+decoys rarely noticed & 0.6 & \textbf{$-$3.9} & $-0.2$ & 1.2 & $-0.3$ \\,-3.9,results/v4/analysis/e1_accuracy.csv,-3.944,True,True
+decoys rarely noticed & 0.6 & \textbf{$-$3.9} & $-0.2$ & 1.2 & $-0.3$ \\,-0.2,results/v4/analysis/e1_accuracy.csv,-0.229,True,True
+decoys rarely noticed & 0.6 & \textbf{$-$3.9} & $-0.2$ & 1.2 & $-0.3$ \\,1.2,results/v4/analysis/e1_accuracy.csv,1.176,True,True
+decoys rarely noticed & 0.6 & \textbf{$-$3.9} & $-0.2$ & 1.2 & $-0.3$ \\,-0.3,results/v4/analysis/e1_accuracy.csv,-0.262,True,True
+attacker changes once & 2.3 & 0.0 & 0.4 & \textbf{4.2} & 2.0 \\,2.3,results/v4/analysis/e1_accuracy.csv,2.3,True,True
+attacker changes once & 2.3 & 0.0 & 0.4 & \textbf{4.2} & 2.0 \\,0.0,results/v4/analysis/e1_accuracy.csv,0.002,True,True
+attacker changes once & 2.3 & 0.0 & 0.4 & \textbf{4.2} & 2.0 \\,0.4,results/v4/analysis/e1_accuracy.csv,0.41,True,True
+attacker changes once & 2.3 & 0.0 & 0.4 & \textbf{4.2} & 2.0 \\,4.2,results/v4/analysis/e1_accuracy.csv,4.177,True,True
+attacker changes once & 2.3 & 0.0 & 0.4 & \textbf{4.2} & 2.0 \\,2.0,results/v4/analysis/e1_accuracy.csv,1.99,True,True
+different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0.7$ \\,-0.8,results/v4/analysis/e1_accuracy.csv,-0.822,True,True
+different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0.7$ \\,-2.0,results/v4/analysis/e1_accuracy.csv,-2.009,True,True
+different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0.7$ \\,-0.7,results/v4/analysis/e1_accuracy.csv,-0.687,True,True
+different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0.7$ \\,2.5,results/v4/analysis/e1_accuracy.csv,2.477,True,True
+different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0.7$ \\,-0.7,results/v4/analysis/e1_accuracy.csv,-0.721,True,True
+gained only 0.9\%,0.9,results/v3/analysis/confirm_tests.csv,0.904,True,True
+while one told after two moves gained nothing,-0.1,results/v3/analysis/confirm_tests.csv,-0.064,True,True
+into a loss of 3.1\%,3.1,results/v3/analysis/confirm_tests.csv,3.132,True,True
+alters the payoff in fewer than 3\% of games,2.8,results/v3/analysis/confirm_tests.csv,2.8,True,True
+"result is $-0.2\%$ $[-5.3, 4.7]$",-0.2,results/v3/analysis/confirm_tests.csv,-0.25,True,True
+"$[-5.3, 4.7]$",-5.3,results/v3/analysis/confirm_tests.csv,-5.297,True,True
+"$[-5.3, 4.7]$",4.7,results/v3/analysis/confirm_tests.csv,4.69,True,True
+a loss of 12.8\% on one,12.8,results/v3/analysis/confirm_tests.csv,12.774,True,True
+"$+2.2\%$ $[-2.4, 7.0]$",2.2,results/v3/analysis/confirm_tests.csv,2.203,True,True
+"$[-2.4, 7.0]$",-2.4,results/v3/analysis/confirm_tests.csv,-2.387,True,True
+"$[-2.4, 7.0]$",7.0,results/v3/analysis/confirm_tests.csv,6.956,True,True
+only effects above 6.6\%,6.6,results/v3/analysis/confirm_tests.csv,6.581,True,True
+"best mean score there, 5.3\% ahead",5.3,results/v3/analysis/confirm_tests.csv,5.262,True,True
+"adapting increases breaches by 8.6\% [6.9, 10.3]",8.6,results/v3/analysis/confirm_tests.csv,8.626,True,True
+"[6.9, 10.3]",6.9,results/v3/analysis/confirm_tests.csv,6.928,True,True
+"[6.9, 10.3]",10.3,results/v3/analysis/confirm_tests.csv,10.314,True,True
+attacker's kind would gain 4.8\%,4.8,results/v3/analysis/confirm_tests.csv,4.774,True,True
+earlier confirmatory stage gave 1.9 and 4.5,1.9,results/v3/analysis/confirm_tests.csv,1.893,True,True
+earlier confirmatory stage gave 1.9 and 4.5,4.5,results/v3/analysis/confirm_tests.csv,4.537,True,True
+the first two moves carried two thirds of the stake,0.67,results/v3/analysis/exploratory_decept_probe.csv (exploratory),0.6664,True,True
+"rank correlation is 0.70 [0.52, 0.83]",0.7,results/v5/analysis/new_configs.csv,0.6959,True,True
+"0.70 [0.52, 0.83]",0.52,results/v5/analysis/new_configs.csv,0.5159,True,True
+"0.70 [0.52, 0.83]",0.83,results/v5/analysis/new_configs.csv,0.8287,True,True
+85\% of classes are right against 74\%,85.0,results/v5/analysis/new_configs.csv,85.0,True,True
+85\% of classes are right against 74\%,74.0,results/v5/analysis/new_configs.csv,73.75,True,True
+No sign is wrong; 4 of 7 harms are found,4.0,results/v5/analysis/new_configs.csv,4.0,True,True
+4 of 7 harms,7.0,results/v5/analysis/new_configs.csv,7.0,True,True
+No sign is wrong,0.0,results/v5/analysis/new_configs.csv,0.0,True,True
+falls from 0.74 with 300 games per kind of attacker to 0.59 with 100 and 0.25 with 10,0.74,results/v5/analysis/sizes_new.csv,0.7448,True,True
+falls from 0.74 with 300 games per kind of attacker to 0.59 with 100 and 0.25 with 10,0.59,results/v5/analysis/sizes_new.csv,0.5941,True,True
+falls from 0.74 with 300 games per kind of attacker to 0.59 with 100 and 0.25 with 10,0.25,results/v5/analysis/sizes_new.csv,0.2532,True,True
+"With 10, a third of harmful cases look beneficial",0.32,results/v5/analysis/sizes_new.csv,0.3238,True,True
+reached a decision in 16 of the 80,16.0,results/v5/analysis/new_configs.csv,16.0,True,True
+All 14 recommended deployments improved security,14.0,results/v5/analysis/new_configs.csv,14.0,True,True
+11 of them by at least 2\%,11.0,results/v5/analysis/new_configs.csv,11.0,True,True
+both rejected ones would have done harm,2.0,results/v5/analysis/new_configs.csv,2.0,True,True
+In the other 64,64.0,results/v5/analysis/new_configs.csv,64.0,True,True
+it deploys in 13\% of harmful cases,13.0,results/v5/analysis/sequential_new.json,12.86,True,True
+"have 5, 12, and 14\% lower log loss",5.0,results/v4/analysis/llm_tests.csv,5.31,True,True
+"have 5, 12, and 14\% lower log loss",12.0,results/v4/analysis/llm_tests.csv,12.38,True,True
+"have 5, 12, and 14\% lower log loss",14.0,results/v4/analysis/llm_tests.csv,14.29,True,True
+so in 7.6\% of epochs,7.6,results/v4/llm_full,7.581,True,True
+(2.08 for a uniform guess),2.08,ln 8,2.0794,True,True
+log loss 2.00 and adaptive loss 0.475,2.0,results/v4/analysis/llm_accuracy.csv,1.9983,True,True
+adaptive loss 0.475,0.475,results/v4/analysis/llm_accuracy.csv,0.47513,True,True
+the learned model 1.41 and 0.422,1.41,results/v4/analysis/llm_accuracy.csv,1.4143,True,True
+1.41 and 0.422,0.422,results/v4/analysis/llm_accuracy.csv,0.42225,True,True
+"lose 36\% [30, 43] more than the filter's",36.0,results/v4/analysis/llm_tests.csv,36.48,True,True
+"lose 36\% [30, 43] more",30.0,results/v4/analysis/llm_tests.csv,30.37,True,True
+"lose 36\% [30, 43] more",43.0,results/v4/analysis/llm_tests.csv,42.65,True,True
+"GLM matches the filter ($+1.4\%$ $[-8.1, 11.1]$)",1.4,results/v4/analysis/llm_tests.csv,1.421,True,True
+"$[-8.1, 11.1]$",-8.1,results/v4/analysis/llm_tests.csv,-8.051,True,True
+"$[-8.1, 11.1]$",11.1,results/v4/analysis/llm_tests.csv,11.129,True,True
+adapting is 4.5\% worse for gpt-oss-120b,4.5,results/v4/analysis/llm_tests.csv,4.542,True,True
+detectable effect is 5\% on fixed histories,5.0,results/v4/analysis/llm_tests.csv,5.09,True,True
+not significant after correction,0.0,results/v4/analysis/llm_tests.csv,0.0,True,True
+"In the closed loop it is 7.3\% better $[-1.7, 16.1]$",7.3,results/v4/analysis/llm_tests.csv,7.263,True,True
+and 13\% in the closed loop,13.0,results/v4/analysis/llm_tests.csv,12.89,True,True
+it suffers 36\% more breaches than a simple alert heuristic,36.0,results/v4/analysis/llm_tests.csv,36.18,True,True
+rough filter & 1.89 & 2.01 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,1.89,results/v4/analysis/llm_accuracy.csv,1.8909,True,True
+rough filter & 1.89 & 2.01 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,2.01,results/v4/analysis/llm_accuracy.csv,2.0069,True,True
+rough filter & 1.89 & 2.01 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,0.83,results/v4/analysis/llm_accuracy.csv,0.8288,True,True
+rough filter & 1.89 & 2.01 & 0.83 & 0.467 & 0.470 & $-0.5$ \\,0.47,results/v4/analysis/llm_accuracy.csv,0.46956,True,True
+learned model & 1.33 & 1.36 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,1.33,results/v4/analysis/llm_accuracy.csv,1.3325,True,True
+learned model & 1.33 & 1.36 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,1.36,results/v4/analysis/llm_accuracy.csv,1.3625,True,True
+learned model & 1.33 & 1.36 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.82,results/v4/analysis/llm_accuracy.csv,0.816,True,True
+learned model & 1.33 & 1.36 & 0.82 & 0.421 & 0.409 & $+3.0$ \\,0.409,results/v4/analysis/llm_accuracy.csv,0.40853,True,True
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,1.78,results/v4/analysis/llm_accuracy.csv,1.781,True,True
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,1.9,results/v4/analysis/llm_accuracy.csv,1.9003,True,True
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.73,results/v4/analysis/llm_accuracy.csv,0.7294,True,True
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.641,results/v4/analysis/llm_accuracy.csv,0.64084,True,True
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,0.613,results/v4/analysis/llm_accuracy.csv,0.613,True,True
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\,-4.5,results/v4/analysis/llm_accuracy.csv,-4.542,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,1.75,results/v4/analysis/llm_accuracy.csv,1.7509,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.72,results/v4/analysis/llm_accuracy.csv,0.7188,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.512,results/v4/analysis/llm_accuracy.csv,0.51225,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,0.494,results/v4/analysis/llm_accuracy.csv,0.49425,True,True
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\,-3.6,results/v4/analysis/llm_accuracy.csv,-3.642,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,1.71,results/v4/analysis/llm_accuracy.csv,1.7127,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.81,results/v4/analysis/llm_accuracy.csv,0.815,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.468,results/v4/analysis/llm_accuracy.csv,0.46837,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,0.457,results/v4/analysis/llm_accuracy.csv,0.45713,True,True
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\,-2.5,results/v4/analysis/llm_accuracy.csv,-2.461,True,True
+"gpt-oss-120b, adaptive $\phi$ & 0.696 & & \\",0.696,results/v4/analysis/llm_loop.csv,0.69588,True,True
+"gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\",0.75,results/v4/analysis/llm_loop.csv,0.75038,True,True
+"gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\",7.3,results/v4/analysis/llm_loop.csv,7.263,True,True
+"gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\",-1.7,results/v4/analysis/llm_loop.csv,-1.732,True,True
+"gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\",16.1,results/v4/analysis/llm_loop.csv,16.076,True,True
+"gpt-oss-120b, direct prompting & 0.714 & $+2.6$ & $[-9.9, 15.0]$ \\",0.714,results/v4/analysis/llm_loop.csv,0.71413,True,True
+"gpt-oss-120b, direct prompting & 0.714 & $+2.6$ & $[-9.9, 15.0]$ \\",2.6,results/v4/analysis/llm_loop.csv,2.556,True,True
+"gpt-oss-120b, direct prompting & 0.714 & $+2.6$ & $[-9.9, 15.0]$ \\",-9.9,results/v4/analysis/llm_loop.csv,-9.925,True,True
+"gpt-oss-120b, direct prompting & 0.714 & $+2.6$ & $[-9.9, 15.0]$ \\",15.0,results/v4/analysis/llm_loop.csv,14.967,True,True
+"rough filter, adaptive & 0.520 & $-34.0$ & $[-48.0, -19.5]$ \\",0.52,results/v4/analysis/llm_loop.csv,0.5195,True,True
+"rough filter, adaptive & 0.520 & $-34.0$ & $[-48.0, -19.5]$ \\",-34.0,results/v4/analysis/llm_loop.csv,-33.951,True,True
+"rough filter, adaptive & 0.520 & $-34.0$ & $[-48.0, -19.5]$ \\",-48.0,results/v4/analysis/llm_loop.csv,-47.955,True,True
+"rough filter, adaptive & 0.520 & $-34.0$ & $[-48.0, -19.5]$ \\",-19.5,results/v4/analysis/llm_loop.csv,-19.465,True,True
+"learned model, adaptive & 0.444 & $-56.7$ & $[-73.7, -39.8]$ \\",0.444,results/v4/analysis/llm_loop.csv,0.444,True,True
+"learned model, adaptive & 0.444 & $-56.7$ & $[-73.7, -39.8]$ \\",-56.7,results/v4/analysis/llm_loop.csv,-56.729,True,True
+"learned model, adaptive & 0.444 & $-56.7$ & $[-73.7, -39.8]$ \\",-73.7,results/v4/analysis/llm_loop.csv,-73.705,True,True
+"learned model, adaptive & 0.444 & $-56.7$ & $[-73.7, -39.8]$ \\",-39.8,results/v4/analysis/llm_loop.csv,-39.809,True,True
+"alert heuristic & 0.511 & $-36.2$ & $[-51.0, -21.3]$ \\",0.511,results/v4/analysis/llm_loop.csv,0.511,True,True
+"alert heuristic & 0.511 & $-36.2$ & $[-51.0, -21.3]$ \\",-36.2,results/v4/analysis/llm_loop.csv,-36.179,True,True
+"alert heuristic & 0.511 & $-36.2$ & $[-51.0, -21.3]$ \\",-51.0,results/v4/analysis/llm_loop.csv,-50.954,True,True
+"alert heuristic & 0.511 & $-36.2$ & $[-51.0, -21.3]$ \\",-21.3,results/v4/analysis/llm_loop.csv,-21.257,True,True
+"took 11{,}597 requests",11597.0,results/v4/analysis/llm_use.csv,11597.0,True,True
+8.8 million input and 12.0 million output,8.8,results/v4/analysis/llm_use.csv,8.799,True,True
+12.0 million output tokens,12.0,results/v4/analysis/llm_use.csv,11.96,True,True
+79 were invalid,79.0,results/v4/analysis/llm_use.csv,79.0,True,True
+two epochs kept the previous forecast,2.0,results/v4/analysis/llm_use.csv,2.0,True,True
+earns a payoff of 1.06,1.06,results/v4/analysis/llm_gte_payoff.csv,1.0592,True,True
+our planner 2.41,2.41,results/v4/analysis/llm_gte_payoff.csv,2.4103,True,True

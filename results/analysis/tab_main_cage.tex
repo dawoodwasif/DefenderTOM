@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{CAGE-4, budget 5 decoys per 25 steps, shared response playbook. OT root: share of episodes with root on an operational server.}\label{tab:cage}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & $n$ & official: Score & official: OT root & official: Decoy hits & avoider: Score & avoider: OT root & avoider: Decoy hits \\
+\midrule
+No deception & 60 & -156.3 $\pm$ 9.8 & 0.72 & 0.0 & -261.4 $\pm$ 33.9 & 0.70 & 0.0 \\
+Heuristic (B2) & 60 & -164.4 $\pm$ 9.5 & 0.65 & 5.4 & -317.2 $\pm$ 37.4 & 0.75 & 2.8 \\
+Bayes filter, K=1 (B3) & 60 & -166.2 $\pm$ 13.3 & 0.63 & 10.2 & -294.2 $\pm$ 36.0 & 0.75 & 4.8 \\
+Bayes filter, K=2 (B3) & 60 & -164.3 $\pm$ 11.5 & 0.67 & 9.6 & -298.6 $\pm$ 44.1 & 0.70 & 4.4 \\
+Bayes filter, phi fixed at 0.5 & 60 & -164.3 $\pm$ 11.9 & 0.65 & 10.0 & -307.0 $\pm$ 36.7 & 0.68 & 5.1 \\
+Adaptive Bayes DefenderToM & 60 & -163.9 $\pm$ 11.9 & 0.65 & 10.3 & -309.3 $\pm$ 36.6 & 0.75 & 5.1 \\
+Heuristic + adaptive Bayes & 60 & -167.7 $\pm$ 14.0 & 0.62 & 8.7 & -302.4 $\pm$ 37.2 & 0.78 & 4.3 \\
+True beliefs, K=1 & 60 & -154.5 $\pm$ 10.6 & 0.57 & 9.0 & -269.6 $\pm$ 25.8 & 0.73 & 4.8 \\
+True beliefs, K=2 & 60 & -160.8 $\pm$ 13.5 & 0.62 & 8.9 & -273.0 $\pm$ 28.2 & 0.82 & 4.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

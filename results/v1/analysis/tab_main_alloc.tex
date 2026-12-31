@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{CAN-Alloc, budget 1. Mean $\pm$ 95\% half-width.}\label{tab:alloc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & $n$ & L0: Breach prob. & L0: Crit.\ covered & L1: Breach prob. & L1: Crit.\ covered & L2: Breach prob. & L2: Crit.\ covered \\
+\midrule
+No deception & 500 & 0.539 $\pm$ 0.009 & 0.00 & 0.838 $\pm$ 0.003 & 0.00 & 0.838 $\pm$ 0.003 & 0.00 \\
+Random (B1) & 500 & 0.499 $\pm$ 0.009 & 0.89 & 0.763 $\pm$ 0.007 & 2.06 & 0.766 $\pm$ 0.007 & 1.78 \\
+Heuristic (B2) & 500 & 0.389 $\pm$ 0.010 & 3.00 & 0.566 $\pm$ 0.013 & 10.04 & 0.633 $\pm$ 0.009 & 6.29 \\
+EU, no opponent model (K=0) & 500 & 0.414 $\pm$ 0.010 & 2.57 & 0.663 $\pm$ 0.015 & 6.77 & 0.791 $\pm$ 0.006 & 2.05 \\
+Bayes filter, K=1 (B3) & 500 & 0.373 $\pm$ 0.010 & 3.30 & 0.564 $\pm$ 0.013 & 10.05 & 0.596 $\pm$ 0.009 & 6.92 \\
+Bayes filter, K=2 (B3) & 500 & 0.370 $\pm$ 0.010 & 3.36 & 0.587 $\pm$ 0.012 & 9.55 & 0.580 $\pm$ 0.010 & 7.11 \\
+Heuristic + Bayes filter & 500 & 0.373 $\pm$ 0.010 & 3.29 & 0.587 $\pm$ 0.011 & 9.57 & 0.585 $\pm$ 0.009 & 7.12 \\
+True target distribution (reference) & 500 & 0.414 $\pm$ 0.010 & 2.57 & 0.540 $\pm$ 0.014 & 10.62 & 0.454 $\pm$ 0.011 & 9.02 \\
+True beliefs, K=1 & 500 & 0.414 $\pm$ 0.010 & 2.57 & 0.540 $\pm$ 0.014 & 10.62 & 0.697 $\pm$ 0.009 & 4.60 \\
+True beliefs, K=2 & 500 & 0.417 $\pm$ 0.010 & 2.51 & 0.565 $\pm$ 0.014 & 10.02 & 0.491 $\pm$ 0.010 & 8.59 \\
+\bottomrule
+\end{tabular}
+\end{table}

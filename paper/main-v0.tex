@@ -1,0 +1,444 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{microtype}
+
+\newcommand{\yes}{$\bullet$}
+\newcommand{\half}{$\circ$}
+\newcommand{\no}{--}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\osc}{\operatorname{osc}}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{When Does Adaptive Opponent Modeling Improve Cyber Deception?}
+\titlerunning{When Does Adaptive Opponent Modeling Improve Cyber Deception?}
+
+\author{Dawood Wasif\inst{1} \and Terrence J. Moore\inst{2} \and Chang-Tien Lu\inst{1} \and\\ Frederica Free-Nelson\inst{2} \and Jin-Hee Cho\inst{1}}
+\authorrunning{D. Wasif et al.}
+\institute{Virginia Tech, USA \and U.S. Army DEVCOM Army Research Laboratory, USA}
+% TODO authors: confirm affiliations, add e-mail addresses and ORCID iDs.
+
+\maketitle
+
+\begin{abstract}
+Decoys work best where the attacker will strike next, and an attacker who has noticed a decoy may strike elsewhere. It is tempting to let the defender model that suspicion and adapt. We ask whether a defender can tell, before switching such adaptation on, that it will help, change nothing, or do harm. We show that adapting pays only if the attacker acts on its suspicion, the defender learns this before the decisions that matter, and the knowledge changes those decisions; an unsound opponent model turns the gain into a loss. We build DefenderToM, which weighs two attack forecasts by the inferred responsiveness of the attacker, and a \emph{shadow-mode} test in which the adaptive policy only watches while a static policy defends. On 80 unseen configurations of a controlled game, the test's predictions correlate with the measured effect at 0.80 and classify 80\% of cases correctly, against 65\% for the best constant guess; 80 further ones gave 0.70, and 85\% against 74\%. In the same game, adapting reduces expected breaches by up to 20.4\% when the attacker population has shifted since tuning. Three language models forecast attacks better than a rough filter, yet none placed decoys measurably better. Four public environments, in each of which a condition fails, show no confirmed gain over a tuned static policy.
+
+\keywords{Cyber deception \and Decoy placement \and Opponent modeling \and Theory of mind \and Pre-deployment evaluation.}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An attacker exploits what looks like a valuable server and lands in a trap. The defender sees the trap fire and must now decide where the next decoy goes. If this attacker has learned its lesson, it will avoid that server, and a decoy left there protects nothing. If it has not, the server is still its favorite target, and moving the decoy opens the door. The right move depends on a fact about the attacker that the defender cannot observe: \emph{does it act on its suspicion?}
+
+Both kinds of attacker are realistic. People who are told that decoys may be present behave differently from people who are not~\cite{ferguson2021}, and automated attackers told about deception recognize honeypots far more often~\cite{cordeiro2026}. Modeling the attacker's beliefs therefore seems a clear advantage.
+
+Figure~\ref{fig:example} shows why the advantage is not automatic. Two hosts deserve protection and one decoy is available. As the attacker becomes more likely to act on its suspicion, the better placement flips from one host to the other, and a defender who infers this gains. But if the attacker ignores its suspicion, if the inference arrives after the decision, or if there is a decoy for each host, the gain is zero. With a wrong opponent model, adapting is worse than not adapting.
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{A worked example. (a)~The attacker noticed a decoy on the more valuable host~A. (b)~The best place for the next decoy flips once the attacker is likely enough to act on that suspicion. (c)~Attacks absorbed per epoch by adapting, minus the best static plan, when both kinds of attacker are equally likely. ``Conditions hold'' assumes that the defender identifies the attacker correctly 85\% of the time, ``wrong model'' 30\%. The numbers follow from the choice rule of our controlled game (Appendix~\ref{app:example}).}
+\label{fig:example}
+\end{figure}
+
+Work on adaptive deception mostly asks how to build an attacker model and then reports that a system using it does well. Whether the \emph{adaptive part} earned the result is rarely isolated, and a defender who considers switching it on has no test to run first. Three quantities are easily confused. A model can predict the attacker better without changing any decision, it can change decisions without improving them, and decisions that look better to the model can be worse for the network. We separate forecast accuracy, decision quality, and realized security outcome throughout, and ask:
+
+\begin{quote}
+\emph{Can a defender determine, before deploying adaptive opponent modeling, whether doing so will improve security, make no difference, or cause harm?}
+\end{quote}
+
+In a controlled deception game the answer is largely yes. The key is to let the adaptive policy watch before it acts, and to score its plans against observed attacks instead of its own expectations. We make four contributions.
+
+\begin{enumerate}
+\item \textbf{A decision-theoretic account of when adapting pays} (Section~\ref{sec:theory}). Three conditions are needed: behavioral relevance, timely identifiability, and decision sensitivity. A sound opponent model is the safeguard that keeps a gain from becoming a loss. We give the exact condition for a positive value, bound the cost of wrong estimates and models, and show the limits of static tuning.
+\item \textbf{DefenderToM, a framework for adaptive deception} (Section~\ref{sec:method}). It separates two conditional attack forecasts, the inference of responsiveness, and the placement decision, so that known rules, Bayesian filters, trained models, and language models can be compared fairly.
+\item \textbf{A prospective deployment diagnostic} (Section~\ref{sec:diagnostic}). The static policy defends while the adaptive policy records what it would have done. Scoring both plans on the attacks that the defender's sensors saw predicts benefit and harm in configurations never used for development.
+\item \textbf{An empirical characterization in five environments} (Section~\ref{sec:results}). A controlled game isolates the mechanism, learned and language-model opponents, population shift, and misspecification. Four public environments mark the boundaries, and Section~\ref{sec:guidelines} gives guidelines.
+\end{enumerate}
+
+Every confirmed gain over a tuned static policy in this paper comes from the controlled game. In none of the four public environments did adapting beat such a policy, which is why a test before deployment is needed.
+
+\section{Background and Related Work}\label{sec:related}
+
+\textbf{Cyber deception.} Surveys cover the breadth of defensive deception~\cite{pawlick2019,zhu2021}. Game-theoretic work anticipates an attacker's best response when choosing which hosts to imitate or how to answer scans~\cite{pibil2012,schlenker2018}, and hypergame models let the players hold different views of the game~\cite{wan2022}. Adaptive systems go further. Interactive POMDPs~\cite{gmytrasiewicz2005} engage an attacker on a honeypot host to infer its intent~\cite{shinde2021}, later with its cognitive biases~\cite{shinde2026}; Bayesian Stackelberg games re-allocate honeypots as a posterior over attacker types evolves~\cite{park2026}; a hidden Markov model of attack stages drives placement in~\cite{srinivasan2026}; and cognitive models personalize deceptive signals~\cite{cranford2020}. These systems adapt to who the attacker is or what it wants. We isolate whether it acts on its suspicion of the defender, and measure what adapting to this adds over a static policy tuned with the same data. Conjectural online learning updates a possibly misspecified opponent model during intrusion response~\cite{hammar2025}; we ask when such updating is worth switching on.
+
+\textbf{Is modeling the opponent worth it?} Research on opponent modeling is extensive~\cite{albrecht2018}. In simulations, deeper theory of mind helps with diminishing returns~\cite{deweerd2013}. In security games, a robust method that avoids modeling~\cite{pita2012} first beat model-based ones; a better behavioral model then reversed the result, but transferred less well to a larger game until it was refitted~\cite{nguyen2013}. This closest precedent for our question was settled by playing both strategies against people, which a defender cannot do in advance. In poker, robust and safe exploitation limit the damage of a wrong model~\cite{johanson2007,ganzfried2015}, implicit modeling chooses online among precomputed responses~\cite{bard2013}, and a recent language-model agent decides during play when not to exploit~\cite{wang2026}.
+
+\textbf{Evaluation before deployment.} Off-policy evaluation estimates the value of a new policy from logs of an old one~\cite{dudik2014}, and methods for policy selection and improvement add guarantees~\cite{thomas2015,yang2022}. Closest in purpose, offline estimates have been used to decide whether an adaptive experiment~\cite{ferreira2026} or a contextual bandit~\cite{lee2026} is worth its complexity. Those decisions have one step and no adversary; ours are sequential and the opponent reacts, so we claim no unbiased estimate of long-run value. Shadow mode itself is established practice: a recent honeypot dataset logs decisions of a learned policy that were never applied~\cite{farooq2026}. Our contribution is a way to score such records against observed attacks, and a prospective test of whether the score predicts the effect of deployment.
+
+\textbf{Value of information, decisions, and language models.} Information is worth something only if it can change a decision~\cite{blackwell1953,howard1966}. Decision-focused learning trains predictors for the decision they serve~\cite{donti2017}, and decision calibration asks that predicted losses be right for the decisions taken~\cite{zhao2021}. We apply these ideas to a defender who weighs two models of one attacker. Language models have been tested as autonomous defenders~\cite{castro2025} and as agents that configure honeynets~\cite{mirra2026}. Since good play does not imply a good opponent model~\cite{xie2026}, we treat them as one exchangeable source of forecasts among others.
+
+\begin{table}[t]
+\caption{Closest work. \yes: addressed; \half: in part; \no: not addressed. ``Before deploying'': predicts the effect of adapting without running the adaptive policy.}
+\label{tab:related}
+\centering\footnotesize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & Infers & Acts on & Optimizes & When it & Before & Wrong \\
+ & opponent & suspicion? & defense & pays & deploying & model \\
+\midrule
+I-POMDP deception~\cite{shinde2021} & \yes & \no & \yes & \no & \no & \no \\
+Stackelberg honeypots~\cite{park2026} & \yes & \no & \yes & \no & \no & \no \\
+Conjectural learning~\cite{hammar2025} & \yes & \no & \yes & \no & \no & \yes \\
+Security games~\cite{nguyen2013} & \no & \no & \yes & \half & \no & \half \\
+Implicit modeling~\cite{bard2013} & \half & \no & \yes & \no & \no & \half \\
+Confidence gates~\cite{wang2026} & \yes & \no & \no & \half & \no & \half \\
+Bandit evaluation~\cite{ferreira2026,lee2026} & \no & \no & \half & \yes & \yes & \half \\
+\textbf{This paper} & \yes & \yes & \yes & \yes & \yes & \yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Threat Model and Problem Formulation}\label{sec:problem}
+
+\textbf{Attacker.} The attacker scans hosts and exploits the ones it considers valuable. When an exploit runs into a decoy, it may notice and become suspicious of that host. Attackers differ in one bit, their \emph{responsiveness}~$Z$: if $Z=0$, suspicion has no effect on what the attacker does; if $Z=1$, it stays away from hosts it suspects. The share of responsive attackers in the population is $q=P(Z=1)$. The attacker does not know the placement policy and does not try to deceive the defender about~$Z$.
+
+\textbf{Defender.} At the start of epoch~$t$ the defender chooses a placement~$A_t$ of at most $k$ decoys. Its history $H_t$ contains its own alerts, decoy hits, and past placements. It never sees the attacker's target, beliefs, suspicion, or~$Z$. It knows which hosts are critical and the miss and false-alarm rates of its sensors.
+
+\textbf{Objective.} The defender minimizes the expected loss $L$ over a game, in the controlled setting the expected number of breaches of critical hosts. A \emph{static} policy weighs suspicion by a constant $\phi_0$ chosen in advance, an \emph{adaptive} policy by an estimate $\phi_t$ computed from~$H_t$. Our central quantity is the \emph{advantage of adapting}
+\begin{equation}
+\Delta=\frac{L(\text{static})-L(\text{adaptive})}{L(\text{static})},
+\label{eq:adv}
+\end{equation}
+where the static policy uses the same forecasts and the best $\phi_0$ found on separate tuning data. This baseline is demanding by design: it already knows how much suspicion matters on average, so $\Delta$ measures only what learning about the individual attacker adds. We call an advantage of at least $+2\%$ a \emph{benefit}, one of at most $-2\%$ a \emph{harm}, and anything between \emph{negligible}. The threshold was fixed before the confirmatory runs. The task is to predict this class from a pilot in which only the static policy acts.
+
+\section{DefenderToM: Adaptive Deception in Three Parts}\label{sec:method}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{DefenderToM. A belief source turns the defender's own observations into two attack forecasts and a probability that the attacker acts on its suspicion. The placement rule is the same for every source.}
+\label{fig:arch}
+\end{figure}
+
+DefenderToM (Figure~\ref{fig:arch}) asks what the attacker will do if it ignores its suspicion, what it will do otherwise, and which of the two applies.
+
+\textbf{Conditional forecasts.} For a placement~$A$ let $G(A)$ be the defensive gain of the epoch, for example the number of attacks on critical hosts that decoys absorb. A belief source supplies
+\[
+U_1(A)=\E[G(A)\mid H_t,\,Z=0],\qquad U_2(A)=\E[G(A)\mid H_t,\,Z=1].
+\]
+\textbf{Responsiveness.} The second part estimates $\phi_t=P(Z=1\mid H_t)$ from how the attacker behaves around past decoys. Every observation contributes its log-likelihood ratio under the two models. Since attackers can change, we use the standard two-state Markov filter, in which $Z$ may flip with a small probability~$h$ before each step; we claim no novelty for it. All experiments use the prior $0.5$ and $h=0.02$, except CAGE-4 with its five times longer epochs ($h=0.004$).
+
+\textbf{Placement.} The defender solves
+\begin{equation}
+A_t\in\arg\max_{A}\;U_{\phi_t}(A),\qquad U_{\phi}(A)=(1-\phi)\,U_1(A)+\phi\,U_2(A).
+\label{eq:rule}
+\end{equation}
+If the gain is additive over hosts, as in our controlled game, the optimum is the set of $k$ hosts with the largest weighted value. A constant $\phi=0$ ignores suspicion, $\phi=1$ always assumes that it matters, and values between are hedges. All policies here have this form and differ only in~$\phi$.
+
+\textbf{Belief sources.} The framework fixes the interface and leaves the model open. We study five. \emph{Known rule}: two particle filters that simulate the attacker's published decision rule, one for each value of~$Z$. \emph{Rough filter}: an approximate Bayesian filter that knows sensor rates but has only a crude idea of target choice. \emph{Learned model}: small neural networks trained on past games, which see only alerts, decoy hits, own placements, host criticality, and time. Training needs to know which kind of attacker played each game, a label that a red-team exercise provides. \emph{Implicit model}: the same architecture without that label and without~$\phi$. \emph{Language model}: a prompt that returns both forecasts and a probability of responsiveness (Section~\ref{sec:llm}).
+
+\section{When Is Adapting Worth It?}\label{sec:theory}
+
+We analyze one epoch and return to whole games in Section~\ref{sec:diagnostic}. Let $V(x)=\max_A U_x(A)$ be the value of planning with the correct weight~$x$, $A(x)$ a maximizer, and $\osc=\max_A[U_2(A)-U_1(A)]-\min_A[U_2(A)-U_1(A)]$ the spread of what suspicion changes across plans. The \emph{regret} of planning with $y$ when $x$ is true is $R(x;y)=V(x)-U_x(A(y))$. That planning with the posterior is optimal for the epoch, and that regret is a Bregman divergence of the convex function $V$, are textbook facts. We use them to say when the posterior is worth having. Proofs are in Appendix~\ref{app:proofs}.
+
+\begin{theorem}[Value of adapting]\label{thm:value}
+Let $\phi=P(Z=1\mid H)$. For every static weight $\phi_0$,
+\[
+\E[G(A(\phi))]-\E[G(A(\phi_0))]=\E[R(\phi;\phi_0)]\;\ge\;0,\qquad R(x;y)\le|x-y|\,\osc .
+\]
+The value is strictly positive if and only if, with positive probability, the plan $A(\phi_0)$ is not optimal at $\phi$.
+\end{theorem}
+
+The theorem yields the first and third conditions. If suspicion does not influence the attacker, or influences all plans equally, then $\osc=0$ and nothing can be gained (\emph{behavioral relevance}). If one plan is best for both kinds of attacker, for example because there are enough decoys for every critical host, no evidence moves the decision (\emph{decision sensitivity}). Accuracy alone is no argument for adapting: the estimate must cross a boundary between two plans.
+
+\begin{proposition}[Timing]\label{prop:timing}
+Suppose the plans on offer in epoch~$t$ do not depend on the evidence about $Z$, and let $I_t$ be the mutual information in nats between $Z$ and $H_t$. The expected gain in epoch $t$ from knowing $\phi_t$ instead of $q$ is at most $\osc_t\sqrt{I_t/2}$.
+\end{proposition}
+
+This is the second condition, \emph{timely identifiability}. If the large stakes come first and the evidence last, a nearly perfect final estimate is worth almost nothing.
+
+In practice both $\phi$ and the forecasts are estimates. Let $\hat\phi$ be any estimate computed from $H$, and suppose that the estimated values satisfy $|\hat U_z(A)-U_z(A)|\le\varepsilon$ for all plans and both kinds. A hat marks quantities computed from $\hat U$. Let $c=P(Z=1\mid\hat\phi,\hat U)$ be the calibration curve of~$\hat\phi$.
+
+\begin{theorem}[Wrong estimates and wrong models]\label{thm:wrong}
+For every static weight $\phi_0$,
+\[
+\E[G(\hat A(\hat\phi))]-\E[G(\hat A(\phi_0))]\;\ge\;
+\underbrace{\E[\hat R(c;\phi_0)]}_{\text{resolution}}-\underbrace{\E\big[|\hat\phi-c|\;\widehat{\osc}\big]}_{\text{miscalibration}}-\underbrace{2\varepsilon}_{\text{model error}} .
+\]
+\end{theorem}
+
+An estimate that says little but is calibrated does no harm. One that is confidently wrong does, and so does a forecast that is off by more than the gain it promises. The gain a model promises itself therefore says little about the gain it delivers. The defender needs an outside check.
+
+Could a static policy tuned for robustness offer the same protection?
+
+\begin{theorem}[Limit of static policies]\label{thm:static}
+Let one plan be right for $Z=0$ and another for $Z=1$, with losses $r_0,r_1>0$ for playing the wrong one. Every static policy, including randomized ones, has worst-case regret of at least $v=r_0r_1/(r_0+r_1)$ over all populations. An adaptive policy that errs with probability $e_0$ when $Z=0$ and $e_1$ when $Z=1$ has worst-case regret $\max(e_0r_0,e_1r_1)$.
+\end{theorem}
+
+Robust tuning trades losses against one population for losses against another; only information moves a policy below the floor. All of these statements concern one epoch. They do not claim long-run optimality, since a placement also affects what the defender will learn and what the attacker will believe.
+
+\section{A Diagnostic to Run Before Deployment}\label{sec:diagnostic}
+
+A defender cannot read the conditions off the network. We therefore turn them into a measurement (Figure~\ref{fig:shadow}).
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{The shadow-mode diagnostic. The adaptive policy sees the same alerts as the static policy but never acts. Both plans are scored on the same attacks.}
+\label{fig:shadow}
+\end{figure}
+
+\textbf{Pilot.} The tuned static policy defends as usual. In every epoch the adaptive policy receives the same history and records the plan $A_t$ it would have chosen in place of the executed plan~$B_t$. It never acts, so the pilot adds no operational risk.
+
+\textbf{Scoring.} We need the attacks that both plans would have faced. Exploit attempts are not observed directly, but the sensors have known rates. Let $\alpha$ be the probability that an attempt on an unprotected host raises an exploit alert, $\beta$ the false-alarm rate, and $a$ the probability that a decoy absorbs an attempt. Per step, the credited number of attempts on host~$h$ is
+\begin{equation}
+\hat n(h)=\begin{cases}\text{hits}(h)/a & \text{if $h$ carries a decoy,}\\ (\text{alerts}(h)-\beta)/(\alpha-\beta) & \text{otherwise.}\end{cases}
+\label{eq:credit}
+\end{equation}
+This is unbiased for the attempts made. Summed over the steps of an epoch and over critical hosts with weights $w_h$, the predicted advantage is
+\begin{equation}
+\hat p=s\cdot\frac{\sum_{t,h}w_h\,\hat n_t(h)\,a\,\big[\mathbf 1(h\in A_t)-\mathbf 1(h\in B_t)\big]}{\sum_{t,h}w_h\,\hat n_t(h)\,\big[1-a\,\mathbf 1(h\in B_t)\big]} .
+\label{eq:shadow}
+\end{equation}
+The numerator counts attacks that the shadow plan would have absorbed and the static plan did not; the denominator is the loss that the static policy left open. The factor $s=0.88$ was fitted once on 60 development configurations. A standard error follows from the variation between pilot games.
+
+\textbf{Why not ask the model?} The adaptive policy could report its own expected gain. By Theorem~\ref{thm:wrong} that figure is unreliable exactly when it is most needed. Equation~\eqref{eq:shadow} uses the opponent model only to choose the plans and scores them on events that the model did not produce, so a wrong model is exposed.
+
+\textbf{What the score means.} The score swaps plans epoch by epoch along the static policy's history. Real deployment would change later histories.
+
+\begin{theorem}[From shadow score to deployment]\label{thm:shadow}
+Let the gain per epoch lie in $[0,G_{\max}]$, let $S$ be the expected sum over epochs of $G(A_t)-G(B_t)$ along the static policy's histories, and let $\tau$ be the first epoch in which the plans differ. If they never differ, both policies have the same expected gain over the whole game. In general the difference between the true effect of deployment and $S$ is at most $2G_{\max}\sum_tP(\tau<t)$.
+\end{theorem}
+
+The first statement is a guarantee: if the shadow policy never disagrees, deploying it would have changed nothing. The bound in the second is loose when plans differ early and often. Whether $\hat p$ predicts the effect over whole games is thus an empirical question (Section~\ref{sec:prospective}).
+
+\textbf{Assumptions.} The sensor rates must be known, the gain must be additive over hosts, and within an epoch the attack attempts must not depend on that epoch's own placement. The attackers in the pilot must resemble those met later. The score is \emph{not} an unbiased estimate of long-run value.
+
+\textbf{From score to action.} With the standard error $\widehat{\mathrm{se}}$ and the error $\sigma$ that remains even after a very long pilot, let $u=z\sqrt{\widehat{\mathrm{se}}^2+\sigma^2}$. We recommend to \emph{deploy} if $\hat p-u>0$, to \emph{keep the static policy} if $\hat p+u<0$, and otherwise to \emph{collect more games}. Development data gave $z=1.64$ and $\sigma=0.95$ percentage points.
+
+\section{Experimental Methodology}\label{sec:setup}
+
+\textbf{Controlled game.} CAN-Alloc has eight hosts, three of them critical. The attacker does not know which. Over 60 steps it scans a host twice, updates its belief about the host's value, and then exploits. An exploit on a critical host succeeds with probability $0.1$; a decoy absorbs it with probability $0.9$, and an absorbed attacker notices with probability $0.5$. The next target is drawn from a softmax over perceived value, reduced by suspicion if $Z=1$. Scans raise an alert with probability $0.35$ and exploits with $0.60$. Decoys are placed every five steps. The outcome is the exact probability of breach given the attempts made. By default, half of the attackers are responsive.
+
+\textbf{Public environments} run at fixed commits with unmodified code. In \emph{GT-Engage}~\cite{gtengage} the defender picks one of 46 engagement actions against an attacker that holds its own belief about deception. In \emph{DECEPT-RL}~\cite{deceptrl} it places decoys on a graph while the attacker moves. In \emph{YAWNING TITAN}~\cite{bates2026} it restores hosts, places decoys, or scans, and the attacker never reacts to decoys. In these three, our planner optimizes the environment's own outcome under its public rules. In \emph{CAGE-4}~\cite{kiely2025} one coordinator places budgeted decoys under a fixed response playbook. Half of its attackers are the released one and half a variant of ours that avoids suspected hosts, so the scores are not leaderboard entries.
+
+\textbf{Baselines.} The main baseline is the static policy with the best of eleven values of $\phi_0$, tuned for each condition and belief source. We add a hedge ($\phi_0=0.5$), robust static policies (minimax loss, minimax regret, and the best random mixture), a tuned alert heuristic without an opponent model, and no decoys.
+
+\textbf{Exploratory and confirmatory runs.} Methods were developed on separate seeds. Before each confirmatory stage we froze code, conditions, tests, seeds, and thresholds. Results are confirmatory unless marked as exploratory, and every frozen comparison is in the paper or the artifact, including all harms. Two corrections preceded the freeze: the learned model was retrained on short and long games, and the shadow score was corrected for false alarms.
+
+\textbf{Statistics.} The seed is the unit, and policies are compared on the same seeds. Intervals are 95\% bootstrap intervals; $p$-values are Holm-corrected within families fixed in advance~\cite{holm1979}. We call wide intervals \emph{inconclusive}.
+
+\subsection{Language Models as a Belief Source}\label{sec:llm}
+
+A language model replaces the belief source and nothing else changes. Once per epoch it receives the public mechanics and, for each host, the steps of its last alerts, hits, and placements. The prompt says that the attacker's rule is unknown and reveals nothing hidden. The model returns the share of exploits it expects on each host if suspicion plays no role, the same if the attacker avoids suspected hosts, and the probability that this attacker acts on suspicion. All static and adaptive variants use this one answer. Invalid replies get at most two repair requests; then the previous forecast is kept.
+
+\emph{Stage 1, fixed histories.} All sources forecast on the same histories, created by a reference policy without a language model. This measures only the one-epoch value of a plan. There are 180 seeds with two decoys and 60 with one, each with both kinds of attacker. Twenty seeds per setting select the static weight and the reading of~$\phi$: the stated number, or the likelihood ratio of the alerts under the model's two forecasts passed to our filter. \emph{Stage 2, closed loop.} With these choices frozen, the model plays 40 fresh seeds with adaptive $\phi$, tuned static $\phi$, and direct prompting without an opponent model. \emph{Stage 3, transfer.} Two further models answer 60 seeds of histories, and the primary model plays GT-Engage.
+
+The models are gpt-oss-120b (primary), DeepSeek-V4.1-Flash, and GLM-5.3 at temperature~0. For the main comparison, adaptive against static $\phi$, the detectable effect is 5\% on fixed histories and 13\% in the closed loop. Forecasts are scored by log loss over all hosts and all epochs. Both games of a seed can send the same prompt, which the server may answer differently even at temperature~0. One recorded answer then scores both, so in 7.6\% of epochs it is not the answer behind the plan.
+
+\section{Results}\label{sec:results}
+
+\subsection{A Defender Can Find Out in Advance}\label{sec:prospective}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{Prediction before deployment. (a)~Predicted and measured advantage in 80 unseen configurations; correct classes are shaded. (b)~Rank correlation of the shadow score and of simpler indicators with the measured advantage. (c)~Rank correlation by pilot length in the same 80 configurations (exploratory) and in 80 further ones (prespecified). Bars and bands are 95\% intervals.}
+\label{fig:predict}
+\end{figure}
+
+\textbf{A pilot in which the adaptive policy only watches predicts whether it will help.} We drew 80 configurations at random over decoy budget, game length, sensor quality, alert loss, chance of noticing a decoy, attacker population, behavior change, and belief source. In each, the static policy played a pilot of 300 games per kind of attacker. All predictions were committed to version control before the first outcome was simulated. The rank correlation between predicted and measured advantage is 0.80 [0.64, 0.91] (Figure~\ref{fig:predict}a). The three-way class is right in 80\% of cases, against 65\% for always answering ``negligible''. The mean absolute error is 1.0 percentage points, half that of predicting no effect. Of 13 harmful configurations the pilot found 9 and called the other 4 negligible. One prediction had the wrong sign; its pilot had the widest interval of all.
+
+\textbf{Observed attacks matter more than any internal quantity.} How often the two plans differ says nothing about the effect, with a rank correlation of 0.09 (Figure~\ref{fig:predict}b). The gain that the adaptive model promises itself reaches 0.34. Even the planner's own value when told the attacker's kind reaches only 0.41, because its forecasts can still be wrong, as Theorem~\ref{thm:wrong} warns.
+
+\textbf{The pilot is worth more than the decision to adapt.} Individual effects range from $-11.2\%$ to $+9.5\%$ and largely cancel: adapting everywhere gains 0.1\% on average. Switching it off where the pilot predicts harm gains 0.7\%, and perfect foresight would gain 1.1\%.
+
+\textbf{The result replicates, but short pilots mislead.} We repeated the protocol on 80 further configurations, again committing predictions before outcomes. The rank correlation is 0.70 [0.52, 0.83], and 85\% of classes are right against 74\% for the constant guess. No sign is wrong; 4 of 7 harms are found. Over repeated pilots, the correlation falls from 0.74 with 300 games per kind of attacker to 0.59 with 100 and 0.25 with 10 (Figure~\ref{fig:predict}c). With 10, a third of harmful cases look beneficial.
+
+\textbf{A cautious rule decides rarely and well.} After 300 games, the rule of Section~\ref{sec:diagnostic} reached a decision in 16 of the 80 further configurations. All 14 recommended deployments improved security, 11 of them by at least 2\%, and both rejected ones would have done harm. In the other 64 it asked for more games; the effect was negligible in 56 of them. The pilot length must be fixed: with repeated checks, it deploys in 13\% of harmful cases.
+
+In DECEPT-RL, where attempts are not separable from movement, a variant using the planner's own values classified 6 of 8 new cases correctly.
+
+\subsection{Adapting Protects Against a Population That Differs From Tuning}\label{sec:shift}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig5.pdf}
+\caption{Advantage of adapting (\%) when the static policy was tuned for one share of responsive attackers and meets another. Known rule, 1{,}000 seeds.}
+\label{fig:shift}
+\end{figure}
+
+\textbf{The largest gains appear when the defender prepared for the wrong attackers} (Figure~\ref{fig:shift}). In the four shifts we had specified in advance, adapting reduces expected breaches by 1.3\% and 3.6\% with one decoy, and by 11.8\% [9.8, 13.8] and 20.4\% [18.2, 22.7] with two. The last case is a policy tuned for 90\% responsive attackers that meets 10\%. The price is small: over all 49 pairs of populations per game, adapting never costs more than 4.3\%.
+
+\begin{table}[t]
+\caption{Regret against the best static weight for each population (\%), averaged over seven populations from 0 to 100\% responsive attackers, and in the worst one. Known rule, 2{,}000 seeds. Negative values are better than every static weight.}
+\label{tab:robust}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{one decoy} & \multicolumn{2}{c}{two decoys} & \multicolumn{2}{c}{$4\times$ longer} & \multicolumn{2}{c}{always noticed} \\
+ & mean & worst & mean & worst & mean & worst & mean & worst \\
+\midrule
+tuned for one population & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\
+best random mixture & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\
+adaptive & 0.2 & 4.5 & $-1.4$ & 6.1 & $-0.7$ & 3.2 & $-0.7$ & 17.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Robust tuning helps, and adapting still does better where stakes are high.} A sensible defender would tune for uncertainty, and Table~\ref{tab:robust} makes that comparison. With two decoys, minimax-regret tuning cuts the worst-case regret of a mistuned policy from 40\% to 10\%. Adapting lowers it further to 6\% and reduces the mean loss by another 5.4\% [4.3, 6.5]. The best random mixture does not close the gap, as Theorem~\ref{thm:static} suggests. With one decoy, however, adapting is only 1.6\% [1.0, 2.3] better than minimax regret and no better in the worst case. There, minimax-regret tuning is nearly enough.
+
+\subsection{The Attacker's Rule Need Not Be Known, but Its Conditions Must Be}\label{sec:learned}
+
+\begin{table}[t]
+\caption{Learned opponent models in the controlled game. Left: advantage of adapting over the tuned static weight with the same source (\%). Right: reduction in breaches by the learned model, compared with the known rule and the implicit model (\%). Bold: Holm-significant and at least 2\% in size. 2{,}000 seeds. $^\dagger$~Descriptive; an earlier confirmatory stage gave 1.9 and 4.5 for one and two decoys.}
+\label{tab:learned}
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{\hspace{12pt}}rr@{}}
+\toprule
+ & \multicolumn{3}{c}{adaptive vs.\ tuned static} & \multicolumn{2}{c@{}}{learned model vs.} \\
+Condition & rule$^\dagger$ & learned & varied & rule & implicit \\
+\midrule
+one decoy & 1.6 & 1.5 & $-0.1$ & \textbf{4.6} & 0.2 \\
+two decoys & 4.7 & \textbf{3.6} & 0.8 & \textbf{5.8} & $-0.2$ \\
+$4\times$ longer & 2.6 & 0.9 & $-0.2$ & \textbf{3.9} & $-1.6$ \\
+decoys always noticed & 12.6 & \textbf{6.9} & 1.1 & \textbf{$-$3.0} & \textbf{$-$2.2} \\
+60\% of alerts lost & 3.9 & 1.5 & \textbf{2.0} & \textbf{$-$22.2} & \textbf{$-$2.3} \\
+clear alerts & 3.8 & \textbf{2.6} & 0.9 & \textbf{10.5} & $-1.0$ \\
+decoys rarely noticed & 0.6 & \textbf{$-$3.9} & $-0.2$ & 1.2 & $-0.3$ \\
+attacker changes once & 2.3 & 0.0 & 0.4 & \textbf{4.2} & 2.0 \\
+different decision rule & $-0.8$ & \textbf{$-$2.0} & $-0.7$ & \textbf{2.5} & $-0.7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A model trained on past alerts can replace the published rule.} In the two standard games the learned model leads to 4.6\% and 5.8\% fewer breaches than the rule itself (Table~\ref{tab:learned}). The rule predicts the attacker's next choice; the learned model predicts the attacks of the whole epoch, which a placement needs. Adapting on top of it still beats its own best static weight, by 3.6\% [2.8, 4.5] with two decoys and by 1.5\% with one, below our 2\% threshold. Labels from the defender's own sensors work as well as the simulator's log, but the kind of attacker in each training game must be known.
+
+\textbf{Trained for the wrong conditions, the same model does harm.} When 60\% of the alerts are lost it causes 22\% more breaches than the known rule. When decoys are rarely noticed, adapting on top of it costs 3.9\%, and when the attacker follows another decision rule, 2.0\%. Training on varied games removes these losses, and most of the gains with them. Varied training buys safety.
+
+\textbf{Explicit responsiveness is not required for performance.} The implicit model, which never hears about kinds of attackers, matches the explicit one in the two standard games and is better by 1.6 to 2.3\% in three other conditions. It is worse, by 2.0\%, only when the attacker changes its behavior. It has itself learned to adapt from the history, so this does not contradict the value of adapting. An explicit~$\phi$ offers other benefits: a prior that can be changed without retraining, a model of change, and a quantity that theory can speak about.
+
+\subsection{Where the Conditions Fail, So Does the Advantage}\label{sec:boundaries}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig6.pdf}
+\caption{Conditions and outcomes. Circle: condition met; cross: not met; ``?'': not established. The marks follow from each environment's rules and measured mechanisms, partly after seeing results: they organize the findings and do not predict them. Right: advantage with 95\% intervals. Asterisk: our extension.}
+\label{fig:conditions}
+\end{figure}
+
+\textbf{No public environment shows a confirmed gain, and in each a condition fails} (Figure~\ref{fig:conditions}). In \emph{GT-Engage} the attacker's belief can be tracked better than chance, yet the choice of $\phi$ alters the payoff in fewer than 3\% of games. The advantage is zero with a very tight interval, a demonstrated absence of effect. In \emph{DECEPT-RL} responsiveness is recognized almost perfectly, but too late. In exploratory runs the first two moves carried two thirds of the stake, and in the confirmatory run a planner told the truth at the start gained only 0.9\%, while one told after two moves gained nothing. Costlier decoys turn the delay into a loss of 3.1\%, since the adaptive policy starts from an uninformed prior and the static one from a well-tuned weight. In \emph{YAWNING TITAN} the attacker never reacts to decoys. If the defender moves first, every sensible policy is perfect. If the attacker moves first, the pooled result is $-0.2\%$ $[-5.3, 4.7]$ with opposite signs across the three networks, including a loss of 12.8\% on one. This is inconclusive, and so is \emph{CAGE-4}: $+2.2\%$ $[-2.4, 7.0]$ after 200 seeds, when only effects above 6.6\% could be detected reliably. Placing no decoys had the best mean score there, 5.3\% ahead of the adaptive policy, also not significant.
+
+\textbf{A rough opponent model can misread the attacker.} In the controlled game with the rough filter and unusually clear alerts, adapting increases breaches by 8.6\% [6.9, 10.3], although a planner told the attacker's kind would gain 4.8\%. The filter's crude idea of target choice turns ordinary attack patterns into apparent evidence about suspicion. This is the miscalibration term of Theorem~\ref{thm:wrong}, and the kind of failure that the shadow score is designed to expose.
+
+\subsection{Language Models: Better Forecasts, Not Better Defense}\label{sec:llmresults}
+
+\begin{table}[t]
+\caption{Language models on fixed histories, test seeds only: log loss of attack forecasts (2.08 for a uniform guess), area under the curve of the final $\phi$, expected loss of the plans with static and adaptive $\phi$, and advantage of adapting. $^\ddagger$~40 seeds, on which the filter has log loss 2.00 and adaptive loss 0.475, the learned model 1.41 and 0.422.}
+\label{tab:llm}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{log loss} & AUC & \multicolumn{3}{c}{loss of plans, two decoys} \\
+Belief source & 1 decoy & 2 decoys & of $\phi$ & static & adaptive & adv.\ (\%) \\
+\midrule
+rough filter & 1.89 & 2.01 & 0.83 & 0.467 & 0.470 & $-0.5$ \\
+learned model & 1.33 & 1.36 & 0.82 & 0.421 & 0.409 & $+3.0$ \\
+gpt-oss-120b & 1.78 & 1.90 & 0.73 & 0.613 & 0.641 & $-4.5$ \\
+DeepSeek-V4.1-Flash$^\ddagger$ & n/a & 1.75 & 0.72 & 0.494 & 0.512 & $-3.6$ \\
+GLM-5.3$^\ddagger$ & n/a & 1.71 & 0.81 & 0.457 & 0.468 & $-2.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Forecast accuracy and decision quality come apart} (Table~\ref{tab:llm}). With two decoys, the forecasts of gpt-oss-120b, DeepSeek, and GLM have 5, 12, and 14\% lower log loss than those of the rough filter, and all are worse than those of the learned model. Yet plans built on gpt-oss-120b lose 36\% [30, 43] more than the filter's and no less than decoys on random critical hosts. The filter is overconfident, which log loss punishes, but it ranks hosts better, as a placement needs. GLM matches the filter ($+1.4\%$ $[-8.1, 11.1]$), and none beats the learned model.
+
+\textbf{Adapting did not help the language models.} The tuning seeds chose $\phi_0\le0.1$ for every model with two decoys, so their forecasts for responsive attackers were of little use. Against these weights, adapting is 4.5\% worse for gpt-oss-120b, not significant after correction, and unclear for the others. In the closed loop it is 7.3\% better $[-1.7, 16.1]$, also inconclusive, but it suffers 36\% more breaches than a simple alert heuristic (Appendix~\ref{app:llm}).
+
+\section{Design Guidelines and Discussion}\label{sec:guidelines}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig7.pdf}
+\caption{Decision flow before switching on adaptive opponent modeling.}
+\label{fig:flow}
+\end{figure}
+
+\begin{table}[t]
+\caption{Design guidelines. V: supported by a confirmatory experiment in simulation; H: hypothesis. The numbers are ours and no universal thresholds.}
+\label{tab:guide}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.75cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{4.7cm}c@{}}
+\toprule
+Observation & Recommendation & Evidence and qualification & \\
+\midrule
+Same plan for both kinds of attacker & Do not adapt & Exact (Theorem~\ref{thm:shadow}); three decoys, GT-Engage & V \\
+Stakes concentrated at the start & Tune the static policy & DECEPT-RL: the truth after two moves was worth nothing & V \\
+Attacker population unknown or drifting & Adapt, or tune for minimax regret & Adapting is 5.4\% better with two decoys, under 2\% with one & V \\
+Rule unknown, labeled red-team games available & Train on matching or varied conditions & Matching: beats the published rule. Mismatch: harm. Varied: safe & V \\
+Promised gain not confirmed in shadow mode & Do not deploy; revise the model & Rank correlation with outcome: promise 0.34, shadow score 0.80 & V \\
+Live network & Longer shadow pilot & Not tested outside simulation & H \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Design guidelines for adaptive cyber deception.} Six questions lead from cheap to costly checks (Figure~\ref{fig:flow}, Table~\ref{tab:guide}). (1)~Does the attacker react to deception? (2)~Can this be learned in time? (3)~Would it change a placement? (4)~Is the opponent model sound for the conditions of deployment? (5)~Does the shadow score favor adapting? (6)~If not, does a robust static policy suffice? The first three can often be answered on paper by comparing the plans for each kind of attacker. We recommend a static policy tuned for minimax regret as the default, and adaptation as an upgrade that has to earn its place. 
+
+\textbf{Limitations.} Our evidence for gains comes from a game we designed, with one bit of responsiveness and an attacker that neither misleads the defender nor knows of the pilot. Hundreds of pilot games presuppose a simulator, a cyber range, or a high volume of attacks. Our pilots drew equal numbers of games for both kinds of attacker and weighted them by the population share, which a live pilot would have to sample. The diagnostic says nothing about whether decoys are worthwhile in the first place, which CAGE-4 suggests is a separate question. The unseen configurations come from the same ranges as the development ones. All attackers are simulated; real ones may respond in richer ways.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Modeling what an attacker believes about the defender improves deception when the attacker acts on its suspicion, when this can be learned in time, and when it changes a decision, provided that the opponent model is sound. Where a condition is missing the advantage disappears, and with an unsound model it turns into harm. Letting the adaptive policy watch before it acts, and scoring its plans on observed attacks, predicted the effect in most unseen configurations of a controlled game. Live networks are the next test.
+
+\begin{credits}
+\subsubsection{Reproducibility.} All experiments ran in isolated simulation. Code, configurations, seeds, and results: \url{https://github.com/dawoodwasif/defendertom} (\texttt{esorics-2027}).
+\subsubsection{Use of AI tools.} Claude (Anthropic) was used to write simulation and analysis code, run the experiments without language models, search the literature, and draft text and figures. The authors directed the study and take full responsibility for its content. % TODO authors: confirm the wording after your own review.
+\subsubsection{\ackname} \textcolor{red}{[Authors: funding and acknowledgments.]}
+\subsubsection{\discintname} \textcolor{red}{[Authors: competing interests.]}
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\appendix
+\section{Proofs}\label{app:proofs}
+{\small
+
+\textbf{Setting.} The defender's action depends on $H$ and its own randomization only, and $Z$ is constant within an epoch. Hence $\E[G(A)\mid H]=U_\phi(A)$ for $\phi=P(Z=1\mid H)$. Write $D(A)=U_2(A)-U_1(A)$.
+
+\emph{Theorem~\ref{thm:value}.} Given $H$, the expected gains of $A(\phi)$ and $A(\phi_0)$ are $V(\phi)$ and $U_\phi(A(\phi_0))$, and their difference is $R(\phi;\phi_0)\ge0$. It is zero exactly when $A(\phi_0)$ attains $V(\phi)$. A nonnegative variable has a positive mean if and only if it is positive with positive probability. For the bound,
+$R(x;y)=[U_x(A(x))-U_y(A(x))]+[U_y(A(x))-U_y(A(y))]+[U_y(A(y))-U_x(A(y))]$. The middle term is at most~0 and the others add up to $(x-y)[D(A(x))-D(A(y))]\le|x-y|\osc$. \qed
+
+\emph{Proposition~\ref{prop:timing}.} Since $\E[\phi_t]=q$, the gain is $\E[V(\phi_t)]-V(q)=\E[R(\phi_t;q)]\le\osc_t\,\E|\phi_t-q|$. The last expectation is the mean total variation distance between $P(Z\mid H_t)$ and $P(Z)$, at most $\sqrt{I_t/2}$ by the inequalities of Pinsker and Jensen. \qed
+
+\emph{Theorem~\ref{thm:wrong}.} First let $\hat U=U$. Both plans are functions of $(\hat\phi,U)$, so given $(\hat\phi,U)$ a plan $A$ has expected gain $U_c(A)$. The difference is $\E[R(c;\phi_0)]-\E[R(c;\hat\phi)]$, and $R(c;\hat\phi)\le|\hat\phi-c|\osc$. For estimated values, $U_c(A)-U_c(B)\ge\hat U_c(A)-\hat U_c(B)-2\varepsilon$ for any plans $A,B$; apply the first step to~$\hat U$. \qed
+
+\emph{Theorem~\ref{thm:static}.} A static policy plays the second plan with some probability $\sigma$ whatever $Z$ is. Its regret is $\sigma r_0$ at $q=0$ and $(1-\sigma)r_1$ at $q=1$. The larger of the two is smallest at $\sigma=r_1/(r_0+r_1)$, where it equals $v$. Expected loss is linear in $q$ and the best static loss is concave, so regret is convex in $q$ and attains its maximum at an end point; this also gives the adaptive case. \qed
+
+\emph{Theorem~\ref{thm:shadow}.} Run both policies with the same random numbers. Up to and including epoch $\tau$ they share the history, so these epochs contribute equally to $S$ and to the true effect. This proves the first claim. Each later epoch contributes a value in $[-G_{\max},G_{\max}]$ to either quantity, so the two differ by at most $2G_{\max}$ per epoch after~$\tau$. \qed
+
+}
+\section{Worked Example of Figure~\ref{fig:example}}\label{app:example}
+{\small The attacker values hosts A and B at $0.97$ and $0.85$ and suspects A with probability $0.6$. With the softmax rule of the controlled game (temperature $0.15$), 69\% of attacks go to A if suspicion is ignored and 4\% if it is acted on. A decoy absorbs 90\%. This gives values of $(0.62, 0.28)$ for decoys on (A, B) if $Z=0$ and $(0.04, 0.86)$ if $Z=1$, with the flip at $\phi=0.29$.}
+
+\section{Language-Model Results}\label{app:llm}
+\begin{table}[h]
+\caption{Closed loop with two decoys, 40 seeds per kind of attacker. Positive: the adaptive language model has fewer breaches.}
+\label{tab:llmloop}
+\centering\footnotesize
+\begin{tabular}{@{}lcrc@{}}
+\toprule
+Policy & breaches & \multicolumn{1}{c}{difference (\%)} & 95\% interval \\
+\midrule
+gpt-oss-120b, adaptive $\phi$ & 0.696 & & \\
+gpt-oss-120b, tuned static $\phi$ & 0.750 & $+7.3$ & $[-1.7, 16.1]$ \\
+gpt-oss-120b, direct prompting & 0.714 & $+2.6$ & $[-9.9, 15.0]$ \\
+rough filter, adaptive & 0.520 & $-34.0$ & $[-48.0, -19.5]$ \\
+learned model, adaptive & 0.444 & $-56.7$ & $[-73.7, -39.8]$ \\
+alert heuristic & 0.511 & $-36.2$ & $[-51.0, -21.3]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Transfer.} In GT-Engage, gpt-oss-120b estimates the attacker's belief no better than the constant answer 0.5 (mean absolute error 0.279 against 0.270 in 198 games). Choosing actions by direct prompting earns a payoff of 1.06, our planner 2.41 with the same model's forecasts (60 games).
+
+\noindent\textbf{Cost.} In the controlled game the models took 11{,}597 requests, about a tenth answered from a cache, with 8.8 million input and 12.0 million output tokens. Mean latency was 4 to 10 seconds for gpt-oss-120b, 40 for DeepSeek, and 30 for GLM. Of the replies, 79 were invalid, 78 of them from DeepSeek, and two epochs kept the previous forecast.
+
+\end{document}

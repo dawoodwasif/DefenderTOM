@@ -1,0 +1,34 @@
+# Protocol v4. Frozen before any run on the seeds below (git tag protocol-v4-frozen). docs/PROTOCOL_V4.md explains it.
+estimator: {kind: switch, prior: 0.5, hazard: 0.02}       # unchanged from v3: one setting everywhere, not tuned
+priors: [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95]           # only for the "given the same information" comparison in E2
+populations: [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
+meaningful: {alloc: 0.02, decept: 0.02}
+alloc:
+  tune: [8000, 500]
+  seeds: [60000, 2000]
+  sources: [rules, filter, learned, learnedvis, learnedvar, learnedimp]
+  default: {budget: 2, horizon: 60, noise: [0.0, 0.0], sched: stationary, prm: {}, wrong: {}}
+  conditions:
+    native-B1:       {native: true, budget: 1, shift: true}
+    native-B2:       {native: true, shift: true}
+    long-B2:         {horizon: 240, shift: true}
+    notice-B2:       {prm: {notice: 1.0}, shift: true}
+    lost-alerts-B2:  {noise: [0.6, 0.05]}
+    clear-alerts-B2: {prm: {alert_scan: 0.9, alert_exploit: 0.95}}
+    rare-notice-B2:  {prm: {notice: 0.1}}
+    one-change-B2:   {sched: one}
+    other-rule-B2:   {wrong: {temperature: 0.4}}           # the attacker chooses less sharply than every defender model assumes
+decept:
+  tune: [730000, 100]
+  seeds: [910000, 300]
+  sources: [rules, learned]
+  weights: {shortest: 0.25, random: 0.25, stealthy: 0.5}
+  conditions: {native: 0.2, cost 1.0: 1.0}
+predict:                                                    # E3
+  draw_seed: 2027
+  configs: 80
+  tune: [8500, 300]
+  pilot: [9000, 300]
+  seeds: [90000, 2000]
+  threshold: 0.02
+  decept: {draw_seed: 2027, configs: 8, tune: [731000, 60], pilot: [732000, 100], seeds: [920000, 200]}

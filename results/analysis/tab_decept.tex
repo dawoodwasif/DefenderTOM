@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{DECEPT-RL, native outcome. Mean $\pm$ 95\% half-width, $n=500$ games per cell.}\label{tab:decept}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Shortest path: Return & Shortest path: Det. & Random walk: Return & Random walk: Det. & Avoids decoys: Return & Avoids decoys: Det. \\
+\midrule
+No defence & -1.18 $\pm$ 0.01 & 0.00 & 0.13 $\pm$ 0.09 & 0.00 & -1.18 $\pm$ 0.01 & 0.00 \\
+Random & 0.50 $\pm$ 0.25 & 0.35 & 3.61 $\pm$ 0.19 & 0.85 & 0.04 $\pm$ 0.23 & 0.29 \\
+Degree-greedy (published) & 2.41 $\pm$ 0.26 & 0.66 & 3.93 $\pm$ 0.15 & 0.92 & 1.81 $\pm$ 0.25 & 0.61 \\
+PPO, shortest (published) & 3.21 $\pm$ 0.23 & 0.76 & 4.26 $\pm$ 0.15 & 0.92 & 1.70 $\pm$ 0.24 & 0.43 \\
+PPO, mixture (published) & 3.26 $\pm$ 0.23 & 0.77 & 4.35 $\pm$ 0.13 & 0.94 & 1.76 $\pm$ 0.24 & 0.44 \\
+PPO, hard mixture (published) & 3.23 $\pm$ 0.23 & 0.77 & 4.34 $\pm$ 0.13 & 0.94 & 2.39 $\pm$ 0.24 & 0.60 \\
+No opponent model, K=0 & 4.17 $\pm$ 0.14 & 0.92 & 4.89 $\pm$ 0.11 & 0.96 & 4.84 $\pm$ 0.18 & 0.90 \\
+Fixed K=1 & 4.22 $\pm$ 0.14 & 0.92 & 4.80 $\pm$ 0.11 & 0.96 & 4.74 $\pm$ 0.17 & 0.90 \\
+Fixed K=2 & 4.21 $\pm$ 0.14 & 0.92 & 4.61 $\pm$ 0.11 & 0.96 & 5.09 $\pm$ 0.18 & 0.90 \\
+Fixed $\phi$ = 0.5 & 4.20 $\pm$ 0.14 & 0.92 & 4.84 $\pm$ 0.11 & 0.96 & 4.96 $\pm$ 0.18 & 0.90 \\
+Adaptive DefenderToM & 4.20 $\pm$ 0.14 & 0.92 & 4.84 $\pm$ 0.11 & 0.96 & 4.97 $\pm$ 0.18 & 0.90 \\
+\bottomrule
+\end{tabular}
+\end{table}

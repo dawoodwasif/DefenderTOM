@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering\small
+\caption{Belief accuracy. Skill is relative to the best constant forecast.}\label{tab:beliefs}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllrrrrr}
+\toprule
+Estimator & Exp. & Attacker & Quantity & Base rate & Brier & Skill & ECE & AUC \\
+\midrule
+Bayes filter, K=1 (B3) & A1 & L0 & interest & 0.266 & 0.243 [0.240, 0.245] & -0.24 & 0.191 & 0.57 \\
+Bayes filter, K=1 (B3) & A1 & L1 & interest & 0.311 & 0.206 [0.202, 0.210] & 0.04 & 0.149 & 0.70 \\
+Bayes filter, K=1 (B3) & A1 & L2 & interest & 0.326 & 0.253 [0.250, 0.256] & -0.15 & 0.197 & 0.61 \\
+Bayes filter, K=2 (B3) & A1 & L0 & aware & 0.059 & 0.026 [0.025, 0.028] & 0.52 & 0.012 & 0.98 \\
+Bayes filter, K=2 (B3) & A1 & L0 & interest & 0.266 & 0.235 [0.233, 0.238] & -0.20 & 0.179 & 0.57 \\
+Bayes filter, K=2 (B3) & A1 & L1 & aware & 0.104 & 0.025 [0.023, 0.026] & 0.73 & 0.013 & 0.99 \\
+Bayes filter, K=2 (B3) & A1 & L1 & interest & 0.311 & 0.242 [0.239, 0.245] & -0.13 & 0.195 & 0.64 \\
+Bayes filter, K=2 (B3) & A1 & L2 & aware & 0.136 & 0.052 [0.051, 0.054] & 0.55 & 0.047 & 0.97 \\
+Bayes filter, K=2 (B3) & A1 & L2 & interest & 0.328 & 0.255 [0.253, 0.258] & -0.16 & 0.194 & 0.58 \\
+Heuristic + Bayes filter & A1 & L0 & aware & 0.057 & 0.025 [0.024, 0.027] & 0.53 & 0.012 & 0.98 \\
+Heuristic + Bayes filter & A1 & L0 & interest & 0.266 & 0.235 [0.233, 0.238] & -0.20 & 0.180 & 0.57 \\
+Heuristic + Bayes filter & A1 & L1 & aware & 0.104 & 0.024 [0.023, 0.025] & 0.74 & 0.013 & 0.99 \\
+Heuristic + Bayes filter & A1 & L1 & interest & 0.312 & 0.242 [0.240, 0.245] & -0.13 & 0.195 & 0.64 \\
+Heuristic + Bayes filter & A1 & L2 & aware & 0.137 & 0.052 [0.050, 0.053] & 0.56 & 0.048 & 0.97 \\
+Heuristic + Bayes filter & A1 & L2 & interest & 0.327 & 0.255 [0.252, 0.257] & -0.16 & 0.192 & 0.58 \\
+Bayes filter, K=1 (B3) & C4 & official & mapped & 0.643 & 0.140 [0.134, 0.146] & 0.39 & 0.097 & 0.76 \\
+Bayes filter, K=2 (B3) & C4 & official & mapped & 0.643 & 0.140 [0.134, 0.146] & 0.39 & 0.097 & 0.76 \\
+Bayes filter, K=2 (B3) & C4 & official & aware & 0.231 & 0.168 [0.162, 0.175] & 0.05 & 0.096 & 0.55 \\
+Bayes filter, K=1 (B3) & C4 & official & interest & 0.297 & 0.203 [0.200, 0.206] & 0.03 & 0.057 & 0.62 \\
+Bayes filter, K=2 (B3) & C4 & official & interest & 0.297 & 0.209 [0.206, 0.212] & 0.00 & 0.075 & 0.60 \\
+Bayes filter, K=1 (B3) & C4 & avoider & mapped & 0.691 & 0.118 [0.113, 0.124] & 0.45 & 0.094 & 0.79 \\
+Bayes filter, K=2 (B3) & C4 & avoider & mapped & 0.691 & 0.118 [0.113, 0.124] & 0.45 & 0.094 & 0.79 \\
+Bayes filter, K=2 (B3) & C4 & avoider & aware & 0.478 & 0.232 [0.221, 0.243] & 0.07 & 0.234 & 0.58 \\
+Bayes filter, K=1 (B3) & C4 & avoider & interest & 0.217 & 0.182 [0.179, 0.186] & -0.07 & 0.109 & 0.60 \\
+Bayes filter, K=2 (B3) & C4 & avoider & interest & 0.217 & 0.174 [0.170, 0.178] & -0.02 & 0.077 & 0.60 \\
+\bottomrule
+\end{tabular}
+\end{table}

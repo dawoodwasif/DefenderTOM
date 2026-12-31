@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{Regret (\%) over seven populations from 0 to 100\% responsive opponents, beliefs from the known rule. For policies tuned at a share, over all pairs of training and deployment shares. Everything was chosen on tuning seeds.}\label{tab:v4robust}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Policy & 1 decoy: mean & worst & 2 decoys: mean & worst & 4x longer: mean & worst & Always noticed: mean & worst \\
+\midrule
+tuned at each share & 5.3 & 33.9 & 8.7 & 40.1 & 5.5 & 43.8 & 32.3 & 139.4 \\
+$\phi=0.5$ & 2.4 & 7.9 & 5.5 & 16.2 & 3.2 & 10.1 & 17.2 & 33.0 \\
+uniform shares & 1.8 & 5.3 & 3.2 & 8.9 & 2.0 & 4.5 & 14.5 & 54.0 \\
+minimax loss & 2.0 & 3.8 & 5.5 & 16.2 & 2.8 & 7.5 & 14.5 & 54.0 \\
+minimax regret & 1.8 & 5.3 & 4.2 & 10.2 & 2.0 & 4.5 & 17.2 & 33.0 \\
+random mix & 1.9 & 4.3 & 3.8 & 8.1 & 2.3 & 5.6 & 16.9 & 33.6 \\
+\textbf{adaptive} & 0.2 & 4.5 & -1.4 & 6.1 & -0.7 & 3.2 & -0.7 & 17.3 \\
+adaptive, tuned prior & 0.2 & 5.2 & -0.5 & 9.4 & -0.6 & 3.2 & 0.6 & 21.3 \\
+adaptive, minimax-regret prior & 0.2 & 4.2 & -1.0 & 4.6 & -0.6 & 3.0 & 0.0 & 16.4 \\
+learned, no $\phi$ & -4.3 & 0.6 & -7.3 & -0.3 & -6.1 & -1.8 & 0.7 & 31.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

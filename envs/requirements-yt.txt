@@ -1,0 +1,22 @@
+# YAWNING TITAN as pinned by the repository (environments/yt_linux.yml), without Weights & Biases and the GUI. Python 3.10.
+# gym 0.21.0 only builds with old packaging tools. Install in this order:
+#   python -m pip install "pip==24.0" "setuptools==65.5.0" "wheel==0.38.4"
+#   python -m pip install --no-build-isolation "gym==0.21.0" "numpy==1.26.4"
+#   python -m pip install -r envs/requirements-yt.txt
+#   python -m pip install --no-deps "stable-baselines3==1.6.2"
+numpy==1.26.4
+torch==1.13.1
+networkx==2.5.1
+platformdirs==2.5.2
+tinydb==4.7.0
+pandas==1.3.5
+matplotlib==3.6.2
+imageio==2.9.0
+importlib-metadata==4.13.0
+decorator==4.4.2
+cloudpickle
+tabulate
+typing_extensions
+scipy<1.16
+pyyaml
+pytest

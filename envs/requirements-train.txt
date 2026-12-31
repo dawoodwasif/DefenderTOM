@@ -1,0 +1,4 @@
+# Only to retrain the learned opponent models (dtom/robust/learn.py). The trained weights are shipped; using them needs numpy only.
+-r ../requirements.txt
+torch>=2.1
+scikit-learn==1.5.2

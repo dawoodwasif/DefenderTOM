@@ -1,0 +1,12 @@
+# Language-model grid of protocol v4. A1 = one decoy, A7 = two decoys. seeds: [first, ...]; n = seeds, each played by both opponent kinds.
+replay:                         # forecasts on fixed histories; every K and phi variant is scored on the same answers
+  seeds: [80000]
+  tuning: 20                    # the first 20 seeds choose the fixed phi and the reading of phi; the rest are for the tests
+  blocks:
+    - {id: A7, budget: 2, n: 180, models: [primary]}
+    - {id: A1, budget: 1, n: 60, models: [primary]}
+    - {id: A7x, budget: 2, n: 60, models: [second, third]}
+play:                           # closed loop, primary model only
+  seeds: [81000]
+  blocks:
+    - {id: A7, budget: 2, n: 40, methods: [adaptive, tuned, direct]}

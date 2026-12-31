@@ -1,0 +1,21 @@
+# External public environments. Frozen before the report runs; part of every result's fingerprint.
+# Tuning used seeds 700000-702499 only. Report seeds start at 800000 and were never looked at before the freeze.
+keep: 1.0                 # evidence about phi kept from step to step (results/tuning/external_keep.txt)
+gte:
+  commit: 3f8cfc937e9cbd7b8717d0bec68b1096dfd82fb0
+  seeds: [800000, 1000]
+  opponents: [low, medium, high]          # the released risk attitude of the attacker; all other traits as in the catalogue
+  methods: [native, native_est, random, constant, k0, k1, k2, kH, kA]
+  watch: 1000                             # games on which the estimators only watch the released defender play
+  constant: [Elicit, Personas]            # best single action on tuning seeds
+  llm: {watch: 200, seeds: 60, methods: [direct, llm1, llm2, llmA], models: [primary]}
+decept:
+  commit: 7da4b098e691ccb9d0528b7ea1722d3ad93893d2
+  seeds: [800000, 500]
+  opponents: [shortest, random, stealthy] # the three released attackers
+  methods: [none, random, degree, ppo, ppo_mix, ppo_hard, k0, k1, k2, kH, kA]
+yt:
+  commit: b9a04b39191dbe182bd67bcee1a472fd43f92961
+  seeds: [800000, 200]
+  opponents: [linear5_Blue_Red, linear5_Red_Blue, linear10_Blue_Red, linear10_Red_Blue, diamond4_Blue_Red, diamond4_Red_Blue]
+  methods: [none, random, react, ppo_s1, ppo_s2, ppo_s3, k0, k1, k2, kH, kA]
