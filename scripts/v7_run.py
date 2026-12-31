@@ -94,7 +94,8 @@ def _pilot(a):
         return
     sh = dict(adaptive=P.ADAPT) if strat else {**{k: x for k, x in zip(PHI, P.GRID)}, "adaptive": P.ADAPT}
     with attackers(20 if strat else None):
-        R = P.play(c, c["fixed"], c["s0"], 300, shadow=sh)
+        R = P.play(c, c["fixed"], c["s0"], 3000 if w == "new" and not strat else 300, shadow=sh)
+    R = [(q, dict(r, x={k: v[:300] for k, v in r["x"].items() if k != "feat"}, trace={k: v[:300] for k, v in r["trace"].items()}, shadow={k: {n: v[:300] for n, v in x.items()} for k, x in r["shadow"].items()})) for q, r in R]
     on, fa = rates(c)
     p = G.params()
     out = {k: [] for k in ("hitsB", "alertsN", "stepsN")}

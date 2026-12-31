@@ -72,7 +72,8 @@ def replay(c, z, B, A, s0):
 def one(a):
     from dtom.adapt.alloc import schedule
     which, c, fixed, s0, n = a
-    R = P.play(c, fixed, s0, n, shadow=dict(adaptive=P.ADAPT))
+    R = P.play(c, fixed, s0, 3000 if which == "new" else n, shadow=dict(adaptive=P.ADAPT))         # the replication pilots are the first 300 games of blocks of 3,000
+    R = [(q, dict(x={k: v[:n] for k, v in r["x"].items() if k != "feat"}, shadow=dict(adaptive=dict(dec=r["shadow"]["adaptive"]["dec"][:n])))) for q, r in R]
     o = dict(kappa=0.0, only_a=0.0, only_b=0.0, crit=0.0, exact=0.0, cred=0.0, open=0.0)
     cnt = dict(notice=0, epochs=0, noticed=0, attempts=0, later=0)
     num = den = 0.0

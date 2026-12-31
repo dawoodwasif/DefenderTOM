@@ -32,3 +32,6 @@ Known rule with 512 and 2,048 particles instead of 128, adaptive policy, seeds 6
 ## E7 Measurable conditions
 From each pilot: relevance (loss at stake between the phi = 0 and phi = 1 plans), timing (share of the loss after phi is within 0.25 of the type), decision (share of epochs in which the adaptive plan differs), calibration (Brier score of phi). Rule: benefit if relevance, timing and decision exceed their cut-offs and the Brier score is below its cut-off; harm if relevance and decision exceed theirs and the Brier score does not; otherwise negligible. Cut-offs: grid of development quintiles, highest balanced accuracy on the 60 development configurations; ties broken by the first in order. Then applied once to the 160.
 Timing and calibration need the type, so this is an explanation, not a tool for a live defender.
+
+## Notes added after the freeze
+- Before any result: the replication pilots are the first 300 games of blocks of 3,000 (stage v5). The random numbers of the particle filters depend on the block size, so the blocks are replayed whole and cut to 300 games. This returns the committed predictions exactly.
